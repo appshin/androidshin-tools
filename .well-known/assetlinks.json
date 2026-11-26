@@ -5,8 +5,8 @@
       "namespace": "android_app",
       "package_name": "com.appshin.ftn",
       "sha256_cert_fingerprints": [
-        "REPLACE_WITH_PLAY_APP_SIGNING_SHA256",
-        "REPLACE_WITH_UPLOAD_KEY_SHA256"
+        "19:A7:80:44:C2:C1:20:5A:C4:55:28:3E:2E:4D:CD:32:19:18:02:61:F1:12:69:31:AC:90:9A:4C:BD:0C:21:44",
+        "75:C1:1F:F0:27:9B:42:32:B7:07:94:45:5D:3C:57:70:13:F3:17:56:18:6C:91:3E:5A:C3:A2:C6:DB:1E:0D:04"
       ]
     }
   }
