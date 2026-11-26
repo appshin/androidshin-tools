@@ -76,6 +76,7 @@
       <tr><td>현장(근무지) 정보</td><td>현장 이름, 현장 코드, 소속 현장, 가입 일시</td></tr>
       <tr><td>대화 내용</td><td>보낸 메시지(텍스트·현장 상용구), 이용자가 첨부한 사진, 전송 일시, 메시지 언어</td></tr>
       <tr><td>안전 공지 확인 기록</td><td>확인한 사람의 표시 이름·언어·확인 일시</td></tr>
+      <tr><td>신고</td><td>이용자가 메시지·사용자를 신고한 경우에만 — 신고한 사람의 익명 ID, 신고 대상의 ID·표시 이름, 신고된 메시지 내용(텍스트·사진 주소), 신고 사유와 메모, 신고 일시</td></tr>
       <tr><td>현장 용어집</td><td>리더가 등록한 용어</td></tr>
       <tr><td>푸시 알림</td><td>알림 수신용 기기 토큰(Google Firebase Cloud Messaging이 관리)</td></tr>
       <tr><td>광고(무료 버전)</td><td>광고 ID, 기기·앱 정보, 대략적인 위치(IP 기반) 등 Google AdMob이 수집하는 정보</td></tr>
@@ -108,7 +109,8 @@
       <li>현장 메시지·사진·표시 이름은 <b>같은 현장 멤버에게만</b>, 1:1 대화는 <b>대화 당사자 두 사람에게만</b>, 회사 간 연결 채널은 <b>연결된 두 현장의 멤버에게만</b> 보입니다(서버 보안 규칙으로 제한).</li>
       <li>표시 이름·언어·FTN ID는 FTN ID로 나를 찾은 사람에게 보일 수 있습니다. 설정에서 'FTN ID로 찾기'를 끄면 검색되지 않습니다.</li>
       <li>안전 공지 확인 기록은 공지를 보낸 사람과 현장 리더가 볼 수 있고, CSV로 내보낼 수 있습니다.</li>
-      <li>개발자는 법령상 의무나 이용자의 요청(삭제·장애 처리 등)이 있는 경우 외에는 대화 내용을 열람하지 않습니다.</li>
+      <li>개발자는 법령상 의무나 이용자의 요청(삭제·장애 처리 등)이 있는 경우 외에는 대화 내용을 열람하지 않습니다. 단, 신고된 메시지는 운영자가 검토합니다.</li>
+      <li>신고 내용은 FTN 운영자만 볼 수 있으며, 신고된 사람에게 신고자가 누구인지 알리지 않습니다. 신고는 24시간 안에 검토하고, 정책을 위반한 사용자는 이용을 제한하거나 해당 콘텐츠를 삭제할 수 있습니다. 신고 기록은 검토 후 1년이 지나면 삭제합니다.</li>
       <li>개인정보를 판매하거나 광고 목적으로 제3자에게 제공하지 않습니다.</li>
     </ul>
 
@@ -181,6 +183,7 @@
       <tr><td>Workplace (site)</td><td>Site name, site code, membership, join time</td></tr>
       <tr><td>Conversations</td><td>Messages (text and quick phrases), photos you choose to attach, timestamps, message language</td></tr>
       <tr><td>Safety-notice confirmations</td><td>Display name, language and time of each confirmation</td></tr>
+      <tr><td>Reports</td><td>Only when you report a message or user: your anonymous ID, the reported person's ID and display name, the reported message (text and photo address), the reason and note, and the time</td></tr>
       <tr><td>Site glossary</td><td>Terms added by site leaders</td></tr>
       <tr><td>Push notifications</td><td>Device token managed by Google Firebase Cloud Messaging</td></tr>
       <tr><td>Ads (free version)</td><td>Advertising ID, device and app information, approximate location (from IP) collected by Google AdMob</td></tr>
@@ -209,7 +212,8 @@
       <li>Site messages, photos and display names are visible <b>only to members of the same site</b>; 1:1 chats <b>only to the two people in the chat</b>; shared channels <b>only to members of the two connected sites</b> – all enforced by server security rules.</li>
       <li>Your display name, language and FTN ID may be shown to people who look you up by FTN ID. Turn off "Others can find me by FTN ID" in Settings to stop this.</li>
       <li>Safety-notice confirmation records are visible to the sender and the site's leaders, who can export them as CSV.</li>
-      <li>We do not read conversations except where required by law or at your request (for deletion or troubleshooting).</li>
+      <li>We do not read conversations except where required by law or at your request (for deletion or troubleshooting). Reported messages are reviewed by the operator.</li>
+      <li>Reports are visible only to the FTN operator; the reported person is never told who reported them. Reports are reviewed within 24 hours, and we may remove content or restrict users who break our rules. Report records are deleted one year after review.</li>
       <li>We do not sell personal information or share it with third parties for their advertising.</li>
     </ul>
 
