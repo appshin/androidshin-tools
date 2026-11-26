@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538545944696357" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debugging log: "InflateException: Binary XML file line #N" | Mr.AndroidShin</title>
+<meta name="description" content="The app crashed while inflating a layout with android.view.InflateException: Binary XML file line #N, error inflating class. What really fails during inflation — the theme, a vector on old APIs, a missing custom-view constructor — and how to read the chained cause to the real error.">
+<meta name="theme-color" content="#0B0E14">
+<link rel="canonical" href="https://androidshin.dev/debug-inflateexception-binary-xml">
+<meta property="og:title" content="Debugging log: InflateException — Binary XML file line #N">
+<meta property="og:description" content="What actually fails during layout inflation, and how to read the chained cause to the real error.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E14;--surface:#151A24;--surface2:#1E2531;--line:#2A3444;
+    --text:#E7EAF0;--muted:#8B94A7;--accent:#FFB454;--accent-2:#7CC5FF;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --disp:"Space Grotesk",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.68;font-size:16px}
+  a{color:var(--accent-2);text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,14,20,.85);backdrop-filter:blur(8px);z-index:10}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;font-size:1.05rem;color:var(--text)}
+  .brand span{color:var(--accent)}
+  nav a{color:var(--muted);font-size:.9rem;margin-left:18px}nav a:hover{color:var(--text);text-decoration:none}
+  main{padding:44px 0 20px}
+  .eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+  h1{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.12;margin:0 0 18px}
+  h2{font-family:var(--disp);font-weight:600;font-size:1.35rem;margin:34px 0 8px;letter-spacing:-.01em}
+  h3{font-family:var(--disp);font-weight:600;font-size:1.08rem;margin:22px 0 6px}
+  p,li{color:#C7CDDA;margin:0 0 16px}
+  ul,ol{padding-left:20px}li{margin-bottom:8px}
+  code{font-family:var(--mono);background:var(--surface);border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-size:.88em;color:var(--accent)}
+  pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-family:var(--mono);font-size:.9rem;color:#D7DCE6;line-height:1.55}
+  .callout{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;background:var(--surface);padding:14px 16px;margin:18px 0}
+  .callout p{margin:0;color:var(--text)}
+  .callout p + p{margin-top:8px}
+  .note{color:var(--muted);font-size:.9rem}
+  .related{border-top:1px solid var(--line);margin-top:30px;padding-top:18px}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.85rem;margin-top:20px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" style="text-decoration:none">Mr<span>.</span>AndroidShin <span style="color:var(--muted);font-weight:500">/ Dev Tools</span></a>
+    <nav><a href="/#tools">Tools</a><a href="/#log">Log</a><a href="/about">About</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">Debugging log · Layouts</p>
+  <h1>InflateException: "Binary XML file line #N"</h1>
+
+  <p>The screen died the instant it tried to show, with <code>android.view.InflateException: Binary XML file line #42, error inflating class ...</code>. The layout rendered perfectly in Android Studio's preview, which made the crash feel unfair. The trap in this one is that the message points at the inflation step and a line number — but the <i>real</i> error is almost always further down the stack trace, in the "Caused by" that explains why that particular view couldn't be built.</p>
+
+  <div class="callout">
+    <p><b>The short version:</b> inflating the layout failed on one view. The top line tells you <i>where</i> (the line number and class), not <i>why</i>. Read down to the <b>"Caused by"</b> — that's the actual failure: a theme/attribute the view needs, a vector on an old API, a missing custom-view constructor, or a bad resource. Fix that, not the inflation.</p>
+  </div>
+
+  <h2>The error</h2>
+<pre>android.view.InflateException: Binary XML file line #42:
+  Binary XML file line #42: Error inflating class ...
+Caused by: java.lang.reflect.InvocationTargetException
+Caused by: ...   &lt;-- the real reason is here</pre>
+  <p>Always scroll to the bottom-most "Caused by." The line number (#42) tells you which element in the XML to look at; the bottom cause tells you what went wrong building it. Together they usually point straight at the fix.</p>
+
+  <h2>Cause 1 — the wrong theme (AppCompat/Material)</h2>
+  <p>Many widgets require an AppCompat or Material theme to inflate — they read theme attributes that only those themes define. If the Activity (or a dialog/bottom sheet) is using a plain theme, inflation of a Material component fails. The giveaway in the cause is a message about a missing theme attribute. The fix is to give the context the right theme — this is the same root problem as the "You need to use a Theme.AppCompat theme" crash, and it bites especially with dialogs and custom contexts that don't inherit the Activity theme.</p>
+
+  <h2>Cause 2 — a vector drawable on an old API</h2>
+  <p>A <code>app:srcCompat</code> vector, or a vector referenced somewhere the platform can't inflate directly on older versions, can fail during inflation on those devices while working on your newer test device. Make sure vector support is enabled and that you reference vectors in the compat-friendly way, or provide a raster/alternative for the old API. If the crash only happens on older devices, suspect this first.</p>
+
+  <h2>Cause 3 — a custom view missing the right constructor</h2>
+  <p>When you write a custom <code>View</code>, the inflater creates it by reflection using the <b>two-argument</b> <code>(Context, AttributeSet)</code> constructor. If your class only defines <code>(Context)</code>, inflation throws — which is why the cause is often an <code>InvocationTargetException</code> or a "no such constructor" further down:</p>
+<pre>class MyView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : View(context, attrs, defStyleAttr) {
+    // @JvmOverloads gives you the (Context, AttributeSet) the inflater needs
+}</pre>
+  <p>Also make sure the fully-qualified class name in the XML matches the real package, and that R8 isn't stripping the view (keep rules for reflectively instantiated classes).</p>
+
+  <div class="callout">
+    <p>Why the preview lies: Android Studio's layout renderer and a real device don't fail in the same places. The preview can tolerate a theme or API issue that a device won't. So "it renders in the preview" is not evidence the layout is fine — the device's stack trace is the source of truth.</p>
+  </div>
+
+  <h2>Debugging routine</h2>
+  <ul>
+    <li><b>Read to the bottom "Caused by"</b> — that's the real error, not the InflateException line.</li>
+    <li><b>Open the XML at line #N</b> — it names the exact element that failed to inflate.</li>
+    <li><b>Material/AppCompat widget?</b> Check the context's theme.</li>
+    <li><b>Old devices only?</b> Suspect a vector/attribute needing a compat path.</li>
+    <li><b>Custom view?</b> Confirm the <code>(Context, AttributeSet)</code> constructor exists and the class name/keep rules are right.</li>
+  </ul>
+
+  <p class="note">Line numbers, class and package names above are illustrative — use the ones from your own stack trace and layout.</p>
+
+  <div class="related">
+    <p>Related: <a href="/debug-need-theme-appcompat">You need to use a Theme.AppCompat theme</a> · <a href="/debug-compose-preview-render-error">@Preview fails but the app runs</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr"></span> Mr.AndroidShin · Dev Tools</div>
+    <div><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/contact">Contact</a></div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<!-- GoatCounter analytics + total visitor counter -->
+<script data-goatcounter="https://androidshin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  fetch("https://androidshin.goatcounter.com/counter/TOTAL.json")
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if(!d) return;
+      var n = d.count_unique || d.count; if(!n) return;
+      var el=document.createElement('div');
+      el.style.cssText='text-align:center;color:#8B94A7;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;letter-spacing:.04em;padding:4px 0 26px';
+      el.textContent='◉ '+n+' total visitors';
+      document.body.appendChild(el);
+    }).catch(function(){});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538545944696357" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debugging log: "ANR — Application Not Responding" | Mr.AndroidShin</title>
+<meta name="description" content="The app froze and users got an 'Application Not Responding' dialog — or Play Console flagged ANRs. What causes the main thread to block past the limit, how to read the ANR trace, and how to move the work off the UI thread.">
+<meta name="theme-color" content="#0B0E14">
+<link rel="canonical" href="https://androidshin.dev/debug-anr-application-not-responding">
+<meta property="og:title" content="Debugging log: ANR — Application Not Responding">
+<meta property="og:description" content="What blocks the main thread past the limit, how to read the ANR trace, and how to move work off the UI thread.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E14;--surface:#151A24;--surface2:#1E2531;--line:#2A3444;
+    --text:#E7EAF0;--muted:#8B94A7;--accent:#FFB454;--accent-2:#7CC5FF;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --disp:"Space Grotesk",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.68;font-size:16px}
+  a{color:var(--accent-2);text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,14,20,.85);backdrop-filter:blur(8px);z-index:10}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;font-size:1.05rem;color:var(--text)}
+  .brand span{color:var(--accent)}
+  nav a{color:var(--muted);font-size:.9rem;margin-left:18px}nav a:hover{color:var(--text);text-decoration:none}
+  main{padding:44px 0 20px}
+  .eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+  h1{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.12;margin:0 0 18px}
+  h2{font-family:var(--disp);font-weight:600;font-size:1.35rem;margin:34px 0 8px;letter-spacing:-.01em}
+  h3{font-family:var(--disp);font-weight:600;font-size:1.08rem;margin:22px 0 6px}
+  p,li{color:#C7CDDA;margin:0 0 16px}
+  ul,ol{padding-left:20px}li{margin-bottom:8px}
+  code{font-family:var(--mono);background:var(--surface);border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-size:.88em;color:var(--accent)}
+  pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-family:var(--mono);font-size:.9rem;color:#D7DCE6;line-height:1.55}
+  .callout{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;background:var(--surface);padding:14px 16px;margin:18px 0}
+  .callout p{margin:0;color:var(--text)}
+  .callout p + p{margin-top:8px}
+  .note{color:var(--muted);font-size:.9rem}
+  .related{border-top:1px solid var(--line);margin-top:30px;padding-top:18px}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.85rem;margin-top:20px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" style="text-decoration:none">Mr<span>.</span>AndroidShin <span style="color:var(--muted);font-weight:500">/ Dev Tools</span></a>
+    <nav><a href="/#tools">Tools</a><a href="/#log">Log</a><a href="/about">About</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">Debugging log · Performance</p>
+  <h1>ANR — "Application Not Responding"</h1>
+
+  <p>Users started seeing the dreaded <b>Application Not Responding</b> dialog — the one that offers to close the app — and Play Console's Android vitals lit up with an ANR rate. There was no crash, no exception, no stack trace in the usual sense. The app wasn't broken; it was <i>busy</i>. The main thread sat blocked long enough that the system decided the app had hung.</p>
+
+  <div class="callout">
+    <p><b>The short version:</b> an ANR fires when the main (UI) thread is blocked too long — roughly 5 seconds for an unhandled input event. Something slow is running where it shouldn't: disk, network, a big loop, or a lock. Read the ANR trace to find what the main thread was doing, and move that work off it.</p>
+  </div>
+
+  <h2>What triggers an ANR</h2>
+  <p>Android watches the main thread because that thread draws the UI and handles taps. If it can't respond to an input event within about 5 seconds — or finish a BroadcastReceiver or Service lifecycle step within its own limit — the system raises an ANR. The cause is always the same shape: something that should have run in the background ran on the main thread and held it. Unlike a crash, there's no exception thrown; the symptom is a freeze, so you have to look at <i>what the main thread was stuck on.</i></p>
+
+  <h2>Read the ANR trace</h2>
+  <p>An ANR produces a trace (in Play Console's Android vitals, or on-device under <code>/data/anr/</code>, or via <code>adb bugreport</code>). Find the <b>"main" thread</b> in it and read its stack — the top frames show exactly what it was doing when it stalled. You're looking for one of a few tell-tales:</p>
+  <ul>
+    <li><b>I/O on main</b> — file reads, database queries, DataStore/SharedPreferences, network.</li>
+    <li><b>A lock</b> — the main thread waiting (<code>BLOCKED</code>/<code>waiting to lock</code>) on a monitor another thread holds.</li>
+    <li><b>Heavy computation</b> — a large loop, JSON parsing, bitmap work, sorting a big list.</li>
+  </ul>
+
+  <h2>Fix: move the slow work off the main thread</h2>
+  <p>Whatever the trace names, the fix is to run it in the background and only touch the UI when done. With coroutines:</p>
+<pre>lifecycleScope.launch {
+    val result = withContext(Dispatchers.IO) {
+        loadFromDatabase()   // the slow thing, off main
+    }
+    render(result)           // back on main
+}</pre>
+  <p>For CPU-heavy work use <code>Dispatchers.Default</code>; for disk/network use <code>Dispatchers.IO</code>. The principle is identical to avoiding the main-thread network and wrong-thread view crashes — keep the UI thread free to respond.</p>
+
+  <h2>Specific offenders worth hunting</h2>
+  <ul>
+    <li><b>Database/DataStore on main.</b> Room will warn; a raw query won't. Make them suspend or background them.</li>
+    <li><b>SharedPreferences <code>commit()</code></b> on main — use <code>apply()</code> (async) or move it off.</li>
+    <li><b>Large JSON parsing</b> in <code>onCreate</code> — defer and background it.</li>
+    <li><b>A lock held by a slow background task</b> that the main thread then waits on — rethink the locking.</li>
+    <li><b>Bitmap decoding / image work</b> on main — decode off-thread.</li>
+    <li><b>Too much in <code>onCreate</code>/<code>onResume</code></b> — these run on main; keep them light so the first frame is fast.</li>
+  </ul>
+
+  <div class="callout">
+    <p>An ANR isn't a bug with a line number — it's a budget you blew. Treat the 5-second window as a hard ceiling you should never come near: anything that <i>might</i> be slow (I/O, parsing, big loops) belongs off the main thread by default, not just when it happens to cross the line on a fast device.</p>
+  </div>
+
+  <h2>Catching it before users do</h2>
+  <ul>
+    <li><b>Enable StrictMode</b> in debug to flag disk/network on main while you develop.</li>
+    <li><b>Watch Android vitals</b> in Play Console — it aggregates real-world ANRs with traces.</li>
+    <li><b>Test on a slow device</b>, not just a flagship — a stall that's invisible on fast hardware becomes an ANR on budget phones.</li>
+  </ul>
+
+  <p class="note">Method names above are illustrative — use your own, and act on what your ANR trace's main thread is actually doing.</p>
+
+  <div class="related">
+    <p>Related: <a href="/debug-network-on-main-thread-exception">NetworkOnMainThreadException</a> · <a href="/debug-calledfromwrongthreadexception">Touched a view from the wrong thread</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr"></span> Mr.AndroidShin · Dev Tools</div>
+    <div><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/contact">Contact</a></div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<!-- GoatCounter analytics + total visitor counter -->
+<script data-goatcounter="https://androidshin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  fetch("https://androidshin.goatcounter.com/counter/TOTAL.json")
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if(!d) return;
+      var n = d.count_unique || d.count; if(!n) return;
+      var el=document.createElement('div');
+      el.style.cssText='text-align:center;color:#8B94A7;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;letter-spacing:.04em;padding:4px 0 26px';
+      el.textContent='◉ '+n+' total visitors';
+      document.body.appendChild(el);
+    }).catch(function(){});
+})();
+</script>
+</body>
+</html>

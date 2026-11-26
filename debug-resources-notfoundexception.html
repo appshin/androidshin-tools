@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538545944696357" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debugging log: "Resources$NotFoundException" at runtime | Mr.AndroidShin</title>
+<meta name="description" content="The app crashed with android.content.res.Resources$NotFoundException and a numeric resource id. What makes a resource go missing at runtime even though it compiled — resource shrinking, a vector/drawable on old APIs, locale/density mismatches — and how to fix each.">
+<meta name="theme-color" content="#0B0E14">
+<link rel="canonical" href="https://androidshin.dev/debug-resources-notfoundexception">
+<meta property="og:title" content="Debugging log: Resources$NotFoundException at runtime">
+<meta property="og:description" content="Why a resource goes missing at runtime though it compiled — shrinking, old-API drawables, density/locale — and the fix.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E14;--surface:#151A24;--surface2:#1E2531;--line:#2A3444;
+    --text:#E7EAF0;--muted:#8B94A7;--accent:#FFB454;--accent-2:#7CC5FF;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --disp:"Space Grotesk",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.68;font-size:16px}
+  a{color:var(--accent-2);text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,14,20,.85);backdrop-filter:blur(8px);z-index:10}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;font-size:1.05rem;color:var(--text)}
+  .brand span{color:var(--accent)}
+  nav a{color:var(--muted);font-size:.9rem;margin-left:18px}nav a:hover{color:var(--text);text-decoration:none}
+  main{padding:44px 0 20px}
+  .eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+  h1{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.12;margin:0 0 18px}
+  h2{font-family:var(--disp);font-weight:600;font-size:1.35rem;margin:34px 0 8px;letter-spacing:-.01em}
+  h3{font-family:var(--disp);font-weight:600;font-size:1.08rem;margin:22px 0 6px}
+  p,li{color:#C7CDDA;margin:0 0 16px}
+  ul,ol{padding-left:20px}li{margin-bottom:8px}
+  code{font-family:var(--mono);background:var(--surface);border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-size:.88em;color:var(--accent)}
+  pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-family:var(--mono);font-size:.9rem;color:#D7DCE6;line-height:1.55}
+  .callout{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;background:var(--surface);padding:14px 16px;margin:18px 0}
+  .callout p{margin:0;color:var(--text)}
+  .callout p + p{margin-top:8px}
+  .note{color:var(--muted);font-size:.9rem}
+  .related{border-top:1px solid var(--line);margin-top:30px;padding-top:18px}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.85rem;margin-top:20px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" style="text-decoration:none">Mr<span>.</span>AndroidShin <span style="color:var(--muted);font-weight:500">/ Dev Tools</span></a>
+    <nav><a href="/#tools">Tools</a><a href="/#log">Log</a><a href="/about">About</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">Debugging log · Resources</p>
+  <h1>Resources$NotFoundException at runtime</h1>
+
+  <p>The app compiled clean and ran fine on my phone, then crashed on a user's device with <code>android.content.res.Resources$NotFoundException</code> and a bare numeric resource id like <code>0x7f08007a</code>. The resource obviously existed — the build referenced it by a real <code>R</code> name. The confusing part is that a resource can be <i>referenceable at compile time</i> and still be <i>unresolvable at runtime</i> on a particular device, and the id in the message is no help until you translate it back.</p>
+
+  <div class="callout">
+    <p><b>The short version:</b> the resource id was valid at build but couldn't be loaded on that device at that moment. Usual causes: resource shrinking removed it, a vector/attribute isn't supported on the device's API level, or the right configuration variant (density, locale, night mode) is missing. Translate the hex id to a name first, then match it to one of these.</p>
+  </div>
+
+  <h2>The error</h2>
+<pre>android.content.res.Resources$NotFoundException:
+  Resource ID #0x7f08007a</pre>
+  <p>That hex is a packed resource id, not something you can read directly. Find it in <code>R.txt</code> (in your build outputs) or with the APK Analyzer to see which resource name it maps to. Knowing the actual resource — a drawable, a string, a layout — tells you which of the causes below applies.</p>
+
+  <h2>Cause 1 — resource shrinking removed it</h2>
+  <p>If you have <code>shrinkResources</code> on for release, the build strips resources it thinks are unused. When a resource is referenced only indirectly — by name through <code>getIdentifier()</code>, or from reflection, or a library loads it dynamically — the shrinker can't see the reference and removes it. The app then crashes when it finally asks for it at runtime. This is the classic "works in debug, crashes in release" version of this error.</p>
+  <p>The fix is to tell the shrinker to keep it, via a <code>keep.xml</code>:</p>
+<pre>&lt;!-- res/raw/keep.xml --&gt;
+&lt;resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/dynamically_used_*,@string/looked_up_by_name" /&gt;</pre>
+  <p>Prefer referencing resources statically where you can, so the shrinker sees them; use <code>keep.xml</code> for the genuinely dynamic ones. This is the resource-level cousin of R8 keep rules for code.</p>
+
+  <h2>Cause 2 — the resource isn't supported on that API level</h2>
+  <p>Some resources only resolve on new enough APIs. A vector drawable used directly as a background, a drawable that uses an attribute introduced in a later platform version, or a theme attribute the device doesn't know — these can crash on older devices while working on your newer test phone. The fix depends on the specific resource: enable the compat path for vectors (and reference them in ways the support library can inflate), or provide an API-specific alternative under a versioned resource folder (e.g. a <code>drawable-v24</code> variant) so old devices get something they can load.</p>
+
+  <h2>Cause 3 — a missing configuration variant</h2>
+  <p>Resources resolve per-configuration: density, locale, orientation, night mode. If a resource exists for some configurations but not the one the device is in, the lookup can fail. Common shapes: a drawable present only in one density bucket, a string missing from the default (unqualified) values so a device in an unlisted locale finds nothing, or a <code>-night</code> resource with no day-mode fallback. Make sure every resource has a sensible <b>default</b> variant (the unqualified folder) so there's always something to fall back to.</p>
+
+  <div class="callout">
+    <p>The debugging order that saves time: <b>translate the hex id to a name</b>, then ask "is this release-only?" If yes, suspect resource shrinking first. If it's device-specific, suspect API level or a missing configuration variant. Chasing the fix before you know the resource name is how this one eats an afternoon.</p>
+  </div>
+
+  <h2>Checklist</h2>
+  <ul>
+    <li><b>Map the id → name</b> via <code>R.txt</code> or APK Analyzer before anything else.</li>
+    <li><b>Release-only crash?</b> Check <code>shrinkResources</code> and add a <code>keep.xml</code> for dynamically referenced resources.</li>
+    <li><b>Old devices only?</b> Check for vectors/attributes that need a compat path or a versioned variant.</li>
+    <li><b>Specific locale/density/night mode?</b> Ensure a default variant exists.</li>
+  </ul>
+
+  <p class="note">Resource ids and names above are examples — use the ones from your own crash and <code>R.txt</code>.</p>
+
+  <div class="related">
+    <p>Related: <a href="/debug-release-crash-proguard-r8-keep-rules">Debug works, release crashes (R8 keep rules)</a> · <a href="/debug-merge-resources-failed">Merge resources failed</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr"></span> Mr.AndroidShin · Dev Tools</div>
+    <div><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/contact">Contact</a></div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<!-- GoatCounter analytics + total visitor counter -->
+<script data-goatcounter="https://androidshin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  fetch("https://androidshin.goatcounter.com/counter/TOTAL.json")
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if(!d) return;
+      var n = d.count_unique || d.count; if(!n) return;
+      var el=document.createElement('div');
+      el.style.cssText='text-align:center;color:#8B94A7;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;letter-spacing:.04em;padding:4px 0 26px';
+      el.textContent='◉ '+n+' total visitors';
+      document.body.appendChild(el);
+    }).catch(function(){});
+})();
+</script>
+</body>
+</html>
