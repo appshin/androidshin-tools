@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["REPLACE_TEAMID.com.appshin.ftn"],
+        "components": [{ "/": "/ftn-join*", "comment": "FTN invite links" }]
+      }
+    ]
+  }
+}
