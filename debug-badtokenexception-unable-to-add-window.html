@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538545944696357" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debugging log: "BadTokenException: Unable to add window" (leaked dialog) | Mr.AndroidShin</title>
+<meta name="description" content="A dialog crashed the app with android.view.WindowManager$BadTokenException: Unable to add window — token is not valid; is your activity running? It means you showed a dialog on an Activity that was already finishing or gone. Why it happens and how to tie dialogs to a live Activity and lifecycle.">
+<meta name="theme-color" content="#0B0E14">
+<link rel="canonical" href="https://androidshin.dev/debug-badtokenexception-unable-to-add-window">
+<meta property="og:title" content="Debugging log: BadTokenException — Unable to add window">
+<meta property="og:description" content="Showing a dialog on an Activity that's already gone. Why it crashes and how to tie dialogs to the lifecycle.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E14;--surface:#151A24;--surface2:#1E2531;--line:#2A3444;
+    --text:#E7EAF0;--muted:#8B94A7;--accent:#FFB454;--accent-2:#7CC5FF;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --disp:"Space Grotesk",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.68;font-size:16px}
+  a{color:var(--accent-2);text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,14,20,.85);backdrop-filter:blur(8px);z-index:10}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;font-size:1.05rem;color:var(--text)}
+  .brand span{color:var(--accent)}
+  nav a{color:var(--muted);font-size:.9rem;margin-left:18px}nav a:hover{color:var(--text);text-decoration:none}
+  main{padding:44px 0 20px}
+  .eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+  h1{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.12;margin:0 0 18px}
+  h2{font-family:var(--disp);font-weight:600;font-size:1.35rem;margin:34px 0 8px;letter-spacing:-.01em}
+  h3{font-family:var(--disp);font-weight:600;font-size:1.08rem;margin:22px 0 6px}
+  p,li{color:#C7CDDA;margin:0 0 16px}
+  ul,ol{padding-left:20px}li{margin-bottom:8px}
+  code{font-family:var(--mono);background:var(--surface);border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-size:.88em;color:var(--accent)}
+  pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-family:var(--mono);font-size:.9rem;color:#D7DCE6;line-height:1.55}
+  .callout{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;background:var(--surface);padding:14px 16px;margin:18px 0}
+  .callout p{margin:0;color:var(--text)}
+  .callout p + p{margin-top:8px}
+  .note{color:var(--muted);font-size:.9rem}
+  .related{border-top:1px solid var(--line);margin-top:30px;padding-top:18px}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.85rem;margin-top:20px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" style="text-decoration:none">Mr<span>.</span>AndroidShin <span style="color:var(--muted);font-weight:500">/ Dev Tools</span></a>
+    <nav><a href="/#tools">Tools</a><a href="/#log">Log</a><a href="/about">About</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="eyebrow">Debugging log · Lifecycle</p>
+  <h1>BadTokenException: "Unable to add window"</h1>
+
+  <p>A network call finished, my code showed a success dialog, and now and then the app crashed with <code>android.view.WindowManager$BadTokenException: Unable to add window — token … is not valid; is your activity running?</code> The dialog code was correct. The timing wasn't: by the time the response came back, the user had sometimes already left the screen, so I was attaching a dialog to an Activity that no longer existed.</p>
+
+  <div class="callout">
+    <p><b>The short version:</b> you showed a dialog (or other window) using the context of an Activity that was already finishing or destroyed. A window needs a <i>live</i> Activity token to attach to. Tie dialogs to a running Activity, check before showing, and prefer lifecycle-aware components so this can't race.</p>
+  </div>
+
+  <h2>The error</h2>
+<pre>android.view.WindowManager$BadTokenException:
+  Unable to add window -- token android.os.BinderProxy@…
+  is not valid; is your activity running?</pre>
+  <p>"Is your activity running?" is the actual diagnosis, phrased as a question. The window manager is telling you the Activity whose token you used is no longer valid — it has finished, or it was never a real Activity context in the first place.</p>
+
+  <h2>Why a window needs a live token</h2>
+  <p>Every dialog, toast target, or popup is a window the system attaches to an Activity via that Activity's <b>window token</b>. When the Activity finishes, its token is invalidated. If an async callback fires after that — a network response, a delayed <code>Handler</code>, a background job — and tries to show a dialog with the dead Activity's context, there's nothing valid to attach to, so the framework throws rather than leaking a window onto a destroyed screen. It's the add-time twin of the "Activity has leaked window" message you see when a dialog outlives its Activity.</p>
+
+  <h2>Cause 1 — using the wrong context</h2>
+  <p>A dialog must be built with an <b>Activity</b> context, not the application context. The application context has no window to host a dialog, so it fails immediately:</p>
+<pre>// Don't: AlertDialog.Builder(applicationContext)  // no window
+// Do:
+AlertDialog.Builder(this)   // 'this' = the Activity
+    .setMessage("Done")
+    .show()</pre>
+
+  <h2>Cause 2 — the Activity is already gone (the race)</h2>
+  <p>This is the intermittent one. An async result returns after the user left, and you show the dialog on a finishing Activity. Guard it, and don't touch UI past the point the Activity is valid:</p>
+<pre>fun onResult(msg: String) {
+    if (isFinishing || isDestroyed) return   // Activity gone — bail
+    AlertDialog.Builder(this).setMessage(msg).show()
+}</pre>
+  <p>Better still, drive the UI from a lifecycle-aware holder so the callback simply doesn't deliver after the view is gone — collect a flow in <code>repeatOnLifecycle(STARTED)</code>, or use a <code>DialogFragment</code>, which the <code>FragmentManager</code> ties to the lifecycle and re-creates correctly across rotation.</p>
+
+  <div class="callout">
+    <p>Why it passes testing and crashes in the wild: on your fast device the response returns before you can leave the screen, so the Activity is always alive when the dialog shows. A real user on a slow network backs out first — and the callback lands on a dead Activity. Treat "the screen might be gone by the time this returns" as the default for every async UI update.</p>
+  </div>
+
+  <h2>Checklist</h2>
+  <ul>
+    <li><b>Use an Activity context</b> for dialogs, never <code>applicationContext</code>.</li>
+    <li><b>Guard async UI</b> with <code>isFinishing</code>/<code>isDestroyed</code>, or scope it to the lifecycle.</li>
+    <li><b>Prefer <code>DialogFragment</code></b> so the framework manages show/dismiss across config changes.</li>
+    <li><b>Dismiss dialogs</b> in <code>onDestroy</code>/<code>onStop</code> to avoid the "leaked window" twin.</li>
+  </ul>
+
+  <p class="note">Messages and method names above are illustrative — apply the pattern to your own dialogs and callbacks.</p>
+
+  <div class="related">
+    <p>Related: <a href="/debug-calledfromwrongthreadexception">Touched a view from the wrong thread</a> · <a href="/debug-inflateexception-binary-xml">InflateException: Binary XML file line #N</a></p>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr"></span> Mr.AndroidShin · Dev Tools</div>
+    <div><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/contact">Contact</a></div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<!-- GoatCounter analytics + total visitor counter -->
+<script data-goatcounter="https://androidshin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  fetch("https://androidshin.goatcounter.com/counter/TOTAL.json")
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if(!d) return;
+      var n = d.count_unique || d.count; if(!n) return;
+      var el=document.createElement('div');
+      el.style.cssText='text-align:center;color:#8B94A7;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;letter-spacing:.04em;padding:4px 0 26px';
+      el.textContent='◉ '+n+' total visitors';
+      document.body.appendChild(el);
+    }).catch(function(){});
+})();
+</script>
+</body>
+</html>

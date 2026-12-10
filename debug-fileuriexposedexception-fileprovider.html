@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538545944696357" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debugging log: "FileUriExposedException" sharing a file (FileProvider) | Mr.AndroidShin</title>
+<meta name="description" content="Sharing or opening a file crashed with android.os.FileUriExposedException: file:///... exposed beyond app through Intent. Why Android blocks file:// URIs across apps since Android 7, and how to fix it the right way with a FileProvider and content:// URIs.">
+<meta name="theme-color" content="#0B0E14">
+<link rel="canonical" href="https://androidshin.dev/debug-fileuriexposedexception-fileprovider">
+<meta property="og:title" content="Debugging log: FileUriExposedException — share files with FileProvider">
+<meta property="og:description" content="Why Android blocks file:// URIs across apps, and the right fix: a FileProvider and content:// URIs.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E14;--surface:#151A24;--surface2:#1E2531;--line:#2A3444;
+    --text:#E7EAF0;--muted:#8B94A7;--accent:#FFB454;--accent-2:#7CC5FF;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --disp:"Space Grotesk",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.68;font-size:16px}
+  a{color:var(--accent-2);text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,14,20,.85);backdrop-filter:blur(8px);z-index:10}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;font-size:1.05rem;color:var(--text)}
+  .brand span{color:var(--accent)}
+  nav a{color:var(--muted);font-size:.9rem;margin-left:18px}nav a:hover{color:var(--text);text-decoration:none}
+  main{padding:44px 0 20px}
+  .eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+  h1{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.12;margin:0 0 18px}
+  h2{font-family:var(--disp);font-weight:600;font-size:1.35rem;margin:34px 0 8px;letter-spacing:-.01em}
+  h3{font-family:var(--disp);font-weight:600;font-size:1.08rem;margin:22px 0 6px}
+  p,li{color:#C7CDDA;margin:0 0 16px}
+  ul,ol{padding-left:20px}li{margin-bottom:8px}
+  code{font-family:var(--mono);background:var(--surface);border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-size:.88em;color:var(--accent)}
+  pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-family:var(--mono);font-size:.9rem;color:#D7DCE6;line-height:1.55}
+  .callout{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;background:var(--surface);padding:14px 16px;margin:18px 0}
+  .callout p{margin:0;color:var(--text)}
+  .callout p + p{margin-top:8px}
+  .note{color:var(--muted);font-size:.9rem}
+  .related{border-top:1px solid var(--line);margin-top:30px;padding-top:18px}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.85rem;margin-top:20px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" style="text-decoration:none">Mr<span>.</span>AndroidShin <span style="color:var(--muted);font-weight:500">/ Dev Tools</span></a>
+    <nav><a href="/#tools">Tools</a><a href="/#log">Log</a><a href="/about">About</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="eyebrow">Debugging log · Sharing</p>
+  <h1>FileUriExposedException when sharing a file</h1>
+
+  <p>I built a share button that attached a generated PDF to a chooser, tested it on an older device, shipped it — and it crashed on a newer phone with <code>android.os.FileUriExposedException</code> and a <code>file:///…</code> path "exposed beyond app through Intent." The file existed, the path was right, the intent looked fine. The problem wasn't my file; it was that I handed another app a raw <code>file://</code> URI, which Android has forbidden across app boundaries since Android 7.</p>
+
+  <div class="callout">
+    <p><b>The short version:</b> you put a <code>file://</code> Uri into an Intent that leaves your app (share, open, camera). Since Android 7 (API 24) that throws <code>FileUriExposedException</code> on purpose. Serve the file through a <b>FileProvider</b> and pass a <code>content://</code> Uri with a read permission grant instead.</p>
+  </div>
+
+  <h2>The error</h2>
+<pre>android.os.FileUriExposedException:
+  file:///storage/emulated/0/Android/data/…/report.pdf
+  exposed beyond app through Intent.getData()</pre>
+
+  <h2>Why Android blocks file:// URIs</h2>
+  <p>A raw <code>file://</code> path points at a location in your app's storage. When you hand that path to another app, that app would need direct filesystem access to your files to read it — which leaks your private storage and depends on world-readable files, an old and insecure pattern. Starting on API 24, passing a <code>file://</code> Uri outside your app triggers <code>FileUriExposedException</code> immediately, so the problem surfaces as a crash instead of a silent security hole. The sanctioned replacement is a <code>content://</code> Uri that you grant temporary read access to — the other app gets the bytes, not a path into your sandbox.</p>
+
+  <h2>The fix — declare a FileProvider</h2>
+  <p>In your manifest, inside <code>&lt;application&gt;</code>:</p>
+<pre>&lt;provider
+    android:name="androidx.core.content.FileProvider"
+    android:authorities="${applicationId}.fileprovider"
+    android:exported="false"
+    android:grantUriPermissions="true"&gt;
+    &lt;meta-data
+        android:name="android.support.FILE_PROVIDER_PATHS"
+        android:resource="@xml/file_paths" /&gt;
+&lt;/provider&gt;</pre>
+  <p>And <code>res/xml/file_paths.xml</code> describing which folders it may serve:</p>
+<pre>&lt;paths&gt;
+    &lt;external-files-path name="shared" path="." /&gt;
+&lt;/paths&gt;</pre>
+
+  <h2>Build the content:// Uri and grant access</h2>
+  <p>Replace <code>Uri.fromFile(file)</code> with a FileProvider Uri, and grant read permission on the intent:</p>
+<pre>val uri = FileProvider.getUriForFile(
+    this, "${BuildConfig.APPLICATION_ID}.fileprovider", file
+)
+val share = Intent(Intent.ACTION_SEND).apply {
+    type = "application/pdf"
+    putExtra(Intent.EXTRA_STREAM, uri)
+    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+}
+startActivity(Intent.createChooser(share, "Share report"))</pre>
+  <p>The <code>FLAG_GRANT_READ_URI_PERMISSION</code> is the part people forget — without it the receiving app gets the Uri but can't read it, and you trade the crash for a "can't open file" error.</p>
+
+  <div class="callout">
+    <p>Two files have to agree: the <b>authority string</b> in the manifest must match exactly the authority you pass to <code>getUriForFile</code>, and the file you share must live under a folder listed in <code>file_paths.xml</code>. A mismatch in either throws <code>IllegalArgumentException: Failed to find configured root</code> — a different error that means the same thing: the provider can't serve that path.</p>
+  </div>
+
+  <h2>Where it bites</h2>
+  <ul>
+    <li><b>Sharing</b> a generated image, PDF, or log via <code>ACTION_SEND</code>.</li>
+    <li><b>Opening</b> a downloaded file with <code>ACTION_VIEW</code> in another app.</li>
+    <li><b>Camera capture</b> — passing an output Uri to the camera app via <code>EXTRA_OUTPUT</code>.</li>
+    <li><b>Any intent that leaves your process</b> carrying a file location.</li>
+  </ul>
+
+  <p class="note">Authority, paths, and MIME type above are examples — use your own app's values and the real type of the file you're sharing.</p>
+
+  <div class="related">
+    <p>Related: <a href="/debug-cleartext-http-traffic-not-permitted">Cleartext HTTP traffic not permitted</a> · <a href="/debug-securityexception-permission-denial">SecurityException: Permission Denial</a></p>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr"></span> Mr.AndroidShin · Dev Tools</div>
+    <div><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/contact">Contact</a></div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<!-- GoatCounter analytics + total visitor counter -->
+<script data-goatcounter="https://androidshin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  fetch("https://androidshin.goatcounter.com/counter/TOTAL.json")
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if(!d) return;
+      var n = d.count_unique || d.count; if(!n) return;
+      var el=document.createElement('div');
+      el.style.cssText='text-align:center;color:#8B94A7;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;letter-spacing:.04em;padding:4px 0 26px';
+      el.textContent='◉ '+n+' total visitors';
+      document.body.appendChild(el);
+    }).catch(function(){});
+})();
+</script>
+</body>
+</html>

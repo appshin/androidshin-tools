@@ -541,6 +541,21 @@
       <h3>InflateException: Binary XML file line #N</h3>
       <p>The top line says where, not why. How to read down to the real "Caused by" — theme, a vector, or a missing custom-view constructor.</p>
     </a>
+    <a class="card" href="/debug-fileuriexposedexception-fileprovider">
+      <div class="k"><span class="pill">War story</span> Sharing</div>
+      <h3>FileUriExposedException sharing a file</h3>
+      <p>Android blocks file:// URIs across apps since Android 7. The right fix — a FileProvider and a content:// URI with a read grant.</p>
+    </a>
+    <a class="card" href="/debug-transactiontoolargeexception">
+      <div class="k"><span class="pill">War story</span> IPC</div>
+      <h3>TransactionTooLargeException</h3>
+      <p>The Binder buffer is ~1MB and shared. Passing a big list via Intent or saving it in onSaveInstanceState overflows it — pass a reference instead.</p>
+    </a>
+    <a class="card" href="/debug-badtokenexception-unable-to-add-window">
+      <div class="k"><span class="pill">War story</span> Lifecycle</div>
+      <h3>BadTokenException: Unable to add window</h3>
+      <p>A dialog shown on an Activity that's already gone. Use an Activity context, guard async UI, and tie dialogs to the lifecycle.</p>
+    </a>
   </div>
 
   <div class="section-label">Coming soon</div>
