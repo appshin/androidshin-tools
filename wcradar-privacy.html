@@ -42,7 +42,7 @@
 </header>
 <main>
   <h1>WC Radar 개인정보처리방침<br><span style="font-size:.7em;color:var(--muted)">Privacy Policy</span></h1>
-  <p class="meta">시행일 / Effective: 2026-11-08 · 앱 / App: WC Radar (com.appshin.wcradar) · 개발자 / Developer: Mr.AndroidShin</p>
+  <p class="meta">시행일 / Effective: 2026-12-21 · 앱 / App: WC Radar (com.appshin.wcradar) · 개발자 / Developer: Mr.AndroidShin</p>
   <nav class="lang"><a href="#ko">한국어</a><a href="#en">English</a></nav>
 
   <section class="policy" id="ko">
@@ -77,8 +77,16 @@
     </ul>
     <p>유럽경제지역·영국 등에서는 최초 실행 시 광고 맞춤화 동의 화면이 표시되며, 동의하지 않아도 앱을 사용할 수 있습니다. 기기 설정에서 광고 ID를 재설정하거나 맞춤 광고를 끌 수 있습니다.</p>
 
+    <h2>4-1. 현장 제보(선택 기능)</h2>
+    <p>사용자가 직접 ‘상태 제보’나 ‘도움됐어요’를 누를 때만 다음 정보가 Google Firebase(Cloud Firestore, 익명 인증)에 저장되어 다른 사용자에게 익명으로 표시됩니다.</p>
+    <ul>
+      <li>화장실 식별값과 그 화장실의 좌표(사용자의 위치가 아님), 제보 내용(이용 가능 여부, 청결도, 휴지·비누 유무), 제보 시각</li>
+      <li>앱 설치별로 무작위 생성되는 익명 ID(이름·이메일·전화번호와 연결되지 않음), 제보 시 화장실과 150m 이내였는지 여부(예/아니오)</li>
+    </ul>
+    <p>사용자의 실제 위치 좌표나 이동 기록은 서버로 전송·저장하지 않습니다. 이 정보는 실시간 화장실 상태 표시, 장난·중복 제보 방지에만 쓰입니다. 제공업체: <a href="https://firebase.google.com/support/privacy">Firebase 개인정보 보호</a></p>
+
     <h2>5. 보관 및 삭제</h2>
-    <p>앱이 기기에 저장한 정보(즐겨찾기, 설정, 캐시)는 앱을 삭제하거나 <em>설정 → 앱 → WC Radar → 저장공간 → 데이터 삭제</em>를 하면 모두 지워집니다. 개발자 서버에는 사용자 개인정보가 보관되지 않으므로 별도의 삭제 요청 절차가 필요하지 않습니다.</p>
+    <p>앱이 기기에 저장한 정보(즐겨찾기, 설정, 캐시)는 앱을 삭제하거나 <em>설정 → 앱 → WC Radar → 저장공간 → 데이터 삭제</em>를 하면 모두 지워집니다. 현장 제보는 작성 후 30일이 지나면 서버에서 자동 삭제됩니다. 그 전에도 앱의 <em>설정 → 내 제보 삭제</em>에서 언제든 직접 모두 삭제할 수 있습니다. 그 밖의 개인정보는 개발자 서버에 보관되지 않습니다.</p>
 
     <h2>6. 권한</h2>
     <p>위치 권한은 주변 화장실 표시와 레이더 길찾기에만 사용되며, 앱이 화면에 보이지 않을 때(백그라운드) 위치를 사용하지 않습니다. 권한을 거부해도 지도를 직접 움직여 화장실을 찾을 수 있습니다.</p>
@@ -92,7 +100,7 @@
 
   <section class="policy" id="en" lang="en">
     <h2>1. Overview</h2>
-    <p>WC Radar (“the App”) helps you find and navigate to the nearest public restroom. The App has no accounts, and the developer does not collect or store your name, contact details or location history on any server.</p>
+    <p>WC Radar (“the App”) helps you find and navigate to the nearest public restroom. The App has no accounts, and the developer does not collect or store your name, contact details or location history on any server. Optional on-site reports are shared anonymously as described in section 4-1.</p>
 
     <h2>2. Information processed and why</h2>
     <div class="tw"><table>
@@ -122,8 +130,16 @@
     </ul>
     <p>In the EEA, UK and similar regions a consent form is shown on first launch; the App works whether or not you consent. You can reset your advertising ID or opt out of personalized ads in your device settings.</p>
 
+    <h2>4-1. On-site reports (optional)</h2>
+    <p>Only when you tap “Report status” or “Helpful”, the following is stored in Google Firebase (Cloud Firestore with anonymous authentication) and shown anonymously to other users:</p>
+    <ul>
+      <li>The restroom identifier and that restroom’s coordinates (not your location), your report (usability, cleanliness, paper/soap) and the time of the report</li>
+      <li>A random anonymous ID created per app install (not linked to your name, email or phone number) and whether you were within 150 m of the restroom (yes/no)</li>
+    </ul>
+    <p>Your own location coordinates and movement history are never sent to or stored on a server. This data is used only to show live restroom status and to prevent spam or duplicate reports. Provider: <a href="https://firebase.google.com/support/privacy">Firebase Privacy</a></p>
+
     <h2>5. Retention and deletion</h2>
-    <p>Data stored by the App on your device (favorites, settings, cache) is removed when you uninstall the App or clear its data in <em>Settings → Apps → WC Radar → Storage → Clear data</em>. No personal data is kept on the developer’s servers, so no separate deletion request is needed.</p>
+    <p>Data stored by the App on your device (favorites, settings, cache) is removed when you uninstall the App or clear its data in <em>Settings → Apps → WC Radar → Storage → Clear data</em>. On-site reports are deleted from the server automatically 30 days after they are made. You can delete all of your reports at any time in <em>Settings → Delete my reports</em>. No other personal data is kept on the developer’s servers.</p>
 
     <h2>6. Permissions</h2>
     <p>Location permission is used only to show nearby restrooms and for the radar guide, and is not used while the App is in the background. If you deny it, you can still browse the map manually.</p>
