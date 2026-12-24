@@ -3,206 +3,233 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy – LiveSub: Live Video Translator | Mr.AndroidShin</title>
-<meta name="description" content="Privacy Policy for LiveSub: Live Video Translator (com.appshin.livesub). Audio is processed on your device and is never recorded or uploaded.">
+<title>LiveSub Privacy Policy · 개인정보처리방침 | androidshin.dev</title>
+<meta name="description" content="Privacy policy for LiveSub (Live Video Translator) on Android and iPhone by Mr.AndroidShin. LiveSub 실시간 번역 자막 개인정보처리방침.">
 <link rel="canonical" href="https://androidshin.dev/livesub-privacy">
 <meta name="robots" content="index,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0B0E14;--card:#121722;--line:#1F2633;--text:#E6E9EF;--muted:#9AA4B5;--amber:#FFB454}
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Space Grotesk","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
-  a{color:var(--amber)}
-  .wrap{max-width:820px;margin:0 auto;padding:28px 20px 80px}
-  header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:700}
-  .langs{margin-left:auto;display:flex;gap:6px}
-  .langs button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
-  .langs button.on{border-color:var(--amber);color:var(--amber)}
-  h1{font-size:30px;line-height:1.3;margin:8px 0 4px}
-  h2{font-size:19px;margin:30px 0 8px;color:var(--amber)}
-  .meta{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:20px 0}
-  table{width:100%;border-collapse:collapse;font-size:15px}
-  th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
-  th{color:var(--muted);font-weight:500}
-  ul{padding-left:20px}
-  footer{margin-top:48px;color:var(--muted);font-size:14px}
-  [data-lang="ko"]{display:none}
-  body.ko [data-lang="ko"]{display:block}
-  body.ko [data-lang="en"]{display:none}
+  :root { --bg:#0B0E14; --card:#121722; --line:#1F2633; --text:#E6E9EF; --sub:#9AA3B2; --amber:#FFB454; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:'Space Grotesk', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; line-height:1.75; }
+  a { color:var(--amber); }
+  header { border-bottom:1px solid var(--line); }
+  .wrap { max-width:860px; margin:0 auto; padding:0 22px; }
+  .bar { display:flex; align-items:center; gap:12px; height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:700; }
+  .mark { width:30px; height:30px; border-radius:9px; background:var(--amber); color:#0B0E14; display:grid; place-items:center; font-weight:700; }
+  .lang { margin-left:auto; font-family:'JetBrains Mono', monospace; font-size:14px; }
+  .lang a { text-decoration:none; margin-left:12px; }
+  h1 { font-size:34px; line-height:1.25; margin:42px 0 8px; }
+  h2 { font-size:21px; margin:38px 0 8px; color:var(--amber); }
+  h3 { font-size:17px; margin:22px 0 4px; }
+  .meta { color:var(--sub); font-family:'JetBrains Mono', monospace; font-size:13px; }
+  .summary { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 22px; margin:26px 0; }
+  .summary li { margin:4px 0; }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; margin:12px 0; }
+  th, td { border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--card); }
+  .tag { display:inline-block; font-family:'JetBrains Mono', monospace; font-size:12px; border:1px solid var(--line); border-radius:6px; padding:0 6px; color:var(--sub); margin-right:4px; }
+  hr { border:0; border-top:1px solid var(--line); margin:60px 0; }
+  footer { color:var(--sub); font-size:13px; padding:40px 0 60px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <a class="brand" href="https://androidshin.dev/">
-    <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2C10 2 2 10 2 32s8 30 30 30 30-8 30-30S54 2 32 2z" fill="#FFB454"/><path d="M32 15 19 49h7l2.6-7.5h10.8L42 49h7L36 15h-4zm-1.4 20.5L34 25.4l3.4 10.1h-6.8z" fill="#0B0E14"/></svg>
-    Mr.AndroidShin
-  </a>
-  <div class="langs">
-    <button id="b-en" onclick="setLang('en')">English</button>
-    <button id="b-ko" onclick="setLang('ko')">한국어</button>
-  </div>
-</header>
+<header><div class="wrap bar">
+  <a class="brand" href="https://androidshin.dev"><span class="mark">A</span>androidshin.dev</a>
+  <div class="lang"><a href="#en">English</a><a href="#ko">한국어</a></div>
+</div></header>
 
-<!-- ========================= ENGLISH ========================= -->
-<main data-lang="en">
-<h1>Privacy Policy<br>LiveSub: Live Video Translator</h1>
-<p class="meta">Package: com.appshin.livesub · Developer: Mr.AndroidShin · Effective: October 14, 2026</p>
+<main class="wrap">
 
-<div class="card"><strong>In short:</strong> LiveSub listens to the sound of the video you are playing and turns it into translated subtitles <strong>entirely on your device</strong>. The audio is never recorded, saved, or sent to us or anyone else. We do not have a server, and we do not ask you to create an account. The app shows ads through Google AdMob and offers an optional in-app purchase through Google Play.</div>
+<section id="en">
+<h1>LiveSub Privacy Policy</h1>
+<p class="meta">LiveSub: Live Video Translator · Android (com.appshin.livesub) &amp; iPhone (com.appshin.livesub)<br>Developer: Mr.AndroidShin · Effective date: December 24, 2026 (previous version: October 14, 2026)</p>
+
+<div class="summary">
+<ul>
+  <li>Audio is turned into captions <b>on your device</b>. It is not recorded, and neither audio nor caption text is sent to the developer.</li>
+  <li>There is <b>no developer server and no account</b>.</li>
+  <li>The app does <b>not use the microphone</b>. Screen images are not saved.</li>
+  <li>Ads are provided by <b>Google AdMob</b>, which may collect device identifiers and ad interaction data.</li>
+  <li>Android offers an optional "Remove ads" purchase through Google Play. The iPhone version has no in-app purchases.</li>
+</ul>
+</div>
 
 <h2>1. Who we are</h2>
-<p>LiveSub (“the App”) is published by Mr.AndroidShin, an independent developer (“we”, “us”). Contact: <a href="mailto:contact@androidshin.dev">contact@androidshin.dev</a>.</p>
+<p>LiveSub is made by an independent developer, Mr.AndroidShin. Contact: <a href="mailto:contact@androidshin.dev">contact@androidshin.dev</a></p>
 
-<h2>2. Audio from other apps (Playback Capture)</h2>
-<ul>
-  <li>When you tap <em>Start live subtitles</em> and allow Android’s screen-sharing prompt, the App uses Android’s MediaProjection / Audio Playback Capture feature to receive the <strong>sound</strong> being played by other apps (for example, a video app or browser).</li>
-  <li>The App does <strong>not</strong> capture, record, or store images of your screen. The screen-sharing permission is required by Android only to access playback audio.</li>
-  <li>The audio is processed in real time, in your phone’s memory, by an on-device speech-recognition engine (Vosk) and translated by an on-device translation engine (Google ML Kit). Audio and recognized text are discarded immediately and are never written to storage or transmitted.</li>
-  <li>Capture runs only while subtitles are on. A persistent notification is shown during this time, and you can stop it at any time from the subtitle bar (✕) or the notification.</li>
-  <li>Android requires the “Record audio” permission for playback capture. The App does <strong>not</strong> use your microphone.</li>
-</ul>
+<h2>2. Sound from other apps</h2>
+<h3><span class="tag">Android</span></h3>
+<p>The app uses Android's MediaProjection / Audio Playback Capture to receive the sound that other apps play. Screen images are not captured. The sound is processed in real time in memory by the Vosk speech recognition engine and Google ML Kit translation, and is discarded immediately. Capture runs only while captions are on, with a persistent notification.</p>
+<h3><span class="tag">iPhone</span></h3>
+<p>iOS does not let an app read another app's sound directly, so LiveSub uses Apple's <b>Screen Broadcast (ReplayKit)</b> feature, which you start yourself by tapping Start Broadcast. The broadcast extension uses only the <b>app audio</b>. Video frames delivered by iOS are discarded immediately and never saved or transmitted. Microphone audio is not used.</p>
+<p>Speech is recognized with Apple's <b>Speech framework</b>. When your iPhone supports on-device recognition for the selected language, it runs entirely on the device. For some languages on some iPhones, Apple's speech recognition service may process the audio over the internet under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. The developer never receives this audio. Translation uses Apple's <b>Translation</b> framework on the device after the language has been downloaded.</p>
+<p>The translated captions are drawn in a Picture in Picture window. While captions run, the app and the extension exchange recognized text through storage that only LiveSub can access on your iPhone.</p>
 
-<h2>3. Other permissions</h2>
-<ul>
-  <li><strong>Display over other apps</strong> – to show the subtitle bar on top of the video app.</li>
-  <li><strong>Notifications</strong> – to show the running status and a Stop button.</li>
-  <li><strong>Internet</strong> – to download language models, show ads, and process purchases.</li>
-</ul>
+<h2>3. Caption history (iPhone)</h2>
+<p>Finished sentences (the translation and the original) from your latest caption session are saved inside the app on your iPhone so you can read them again. They are replaced when you start a new session and removed if you delete the app. They are copied or shared only when you tap Copy or Share. The developer never receives them.</p>
 
-<h2>4. Language model downloads</h2>
-<p>On first use, the App downloads a speech-recognition model from alphacephei.com (the publisher of the open-source Vosk project), translation models from Google (ML Kit), and, if you use automatic language detection, a language-identification model (OpenAI Whisper tiny) from huggingface.co. If you choose Thai, a Thai speech-recognition model (OpenAI Whisper small) is also downloaded from huggingface.co. As with any web download, these servers receive standard technical information such as your IP address. No audio, text, or personal information is sent. After download, recognition and translation work offline.</p>
-<p>Google ML Kit may send Google limited diagnostic and usage information about the ML Kit APIs (such as device model, app version, and performance metrics) under <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">Google’s ML Kit terms</a>. It does not include your audio or subtitle text.</p>
-
-<h2>5. Advertising (Google AdMob)</h2>
-<p>The free version shows ads (a banner on the settings screen, occasional full-screen ads when you stop subtitles in the app, and optional rewarded ads). Ads are <strong>never</strong> shown inside the subtitle bar. Google AdMob may collect and process data such as:</p>
-<ul>
-  <li>Device identifiers, including the Android Advertising ID</li>
-  <li>IP address and approximate location derived from it</li>
-  <li>Device and app information, and ad interaction data (views, clicks)</li>
-</ul>
-<p>This data is used by Google to deliver, measure, and (where permitted) personalize ads, and to prevent fraud. Users in the EEA, the UK, and Switzerland are asked for consent through Google’s consent message (UMP) and can change their choice anytime via <em>Ad privacy settings</em> in the App. You can also reset or delete your Advertising ID in your device settings. Learn more: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from apps that use its services</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
-
-<h2>6. In-app purchase (Google Play Billing)</h2>
-<p>The optional “Remove ads” purchase is processed entirely by Google Play. We do not receive or store your payment details. The App only checks with Google Play whether the purchase is active so that ads can be turned off.</p>
-
-<h2>7. Data stored on your device</h2>
-<p>The App stores only settings on your device: selected languages, subtitle style, subtitle bar position, onboarding status, ad-free period, and cached purchase status. Downloaded language models are stored in the App’s private storage. None of this is sent to us.</p>
-
-<h2>8. Summary of data handling</h2>
+<h2>4. Permissions</h2>
 <table>
-  <tr><th>Data</th><th>Collected by us?</th><th>Shared with</th><th>Purpose</th></tr>
-  <tr><td>Playback audio / subtitle text</td><td>No (on-device only, not stored)</td><td>No one</td><td>Live subtitles</td></tr>
-  <tr><td>Screen images</td><td>No (never captured)</td><td>No one</td><td>–</td></tr>
-  <tr><td>Advertising ID, IP, device info, ad interactions</td><td>No</td><td>Google AdMob</td><td>Advertising, analytics, fraud prevention</td></tr>
-  <tr><td>Purchase status</td><td>No</td><td>Google Play</td><td>Remove ads</td></tr>
-  <tr><td>ML Kit diagnostics</td><td>No</td><td>Google</td><td>API performance</td></tr>
-  <tr><td>App settings</td><td>No (stored on device)</td><td>No one</td><td>App functionality</td></tr>
+<tr><th>Platform</th><th>Permission</th><th>Why</th></tr>
+<tr><td>Android</td><td>Display over other apps</td><td>Show the caption bar over other apps</td></tr>
+<tr><td>Android</td><td>Notifications</td><td>Show capture status and a stop button</td></tr>
+<tr><td>Android</td><td>Internet</td><td>Model downloads, ads, purchases</td></tr>
+<tr><td>iPhone</td><td>Speech Recognition</td><td>Turn the sound of videos into text</td></tr>
+<tr><td>iPhone</td><td>Screen Broadcast (started by you each time)</td><td>Receive app audio while captions run</td></tr>
+<tr><td>iPhone</td><td>Allow Tracking (App Tracking Transparency)</td><td>Optional. Lets AdMob use the advertising identifier for more relevant ads</td></tr>
 </table>
 
-<h2>9. Children</h2>
-<p>The App is not directed to children under 13 and we do not knowingly collect personal information from children. If you believe a child has provided personal information through the App, please contact us.</p>
+<h2>5. Language downloads</h2>
+<p><span class="tag">Android</span> Speech and translation models are downloaded from alphacephei.com, Google ML Kit and huggingface.co. These servers receive standard technical data such as your IP address. Recognition works offline after download. ML Kit may send Google diagnostic and usage data, but not audio or caption text.</p>
+<p><span class="tag">iPhone</span> Translation languages are downloaded and managed by iOS (Apple).</p>
 
-<h2>10. Your choices and data deletion</h2>
-<p>Because we do not collect personal data on our servers, there is no account or server-side data to delete. You can stop audio capture at any time, change ad consent in <em>Ad privacy settings</em>, reset your Advertising ID in Android settings, and delete all App data by clearing the App’s storage or uninstalling it.</p>
-
-<h2>11. Security</h2>
-<p>Audio processing happens only on your device, and downloads use encrypted HTTPS connections.</p>
-
-<h2>12. Changes</h2>
-<p>We may update this policy. Changes will be posted on this page with a new effective date.</p>
-
-<h2>13. Contact</h2>
-<p>Mr.AndroidShin · <a href="mailto:contact@androidshin.dev">contact@androidshin.dev</a></p>
-</main>
-
-<!-- ========================= KOREAN ========================= -->
-<main data-lang="ko">
-<h1>개인정보처리방침<br>실시간 번역 자막 (LiveSub)</h1>
-<p class="meta">패키지: com.appshin.livesub · 개발자: Mr.AndroidShin · 시행일: 2026년 10월 14일</p>
-
-<div class="card"><strong>요약:</strong> 이 앱은 재생 중인 영상의 소리를 듣고 <strong>휴대폰 안에서만</strong> 번역 자막으로 바꿉니다. 소리는 녹음·저장되지 않으며 개발자나 다른 누구에게도 전송되지 않습니다. 개발자는 서버를 운영하지 않고, 회원가입도 요구하지 않습니다. 앱은 Google AdMob 광고를 표시하며, Google Play를 통한 선택적 인앱 구매를 제공합니다.</div>
-
-<h2>1. 개발자 정보</h2>
-<p>이 앱(“앱”)은 개인 개발자 Mr.AndroidShin(“개발자”)이 제공합니다. 문의: <a href="mailto:contact@androidshin.dev">contact@androidshin.dev</a></p>
-
-<h2>2. 다른 앱의 소리 (재생 오디오 캡처)</h2>
+<h2>6. Advertising (Google AdMob)</h2>
+<p>The free app shows ads from Google AdMob. Ads never appear inside the caption bar or caption window.</p>
 <ul>
-  <li>[실시간 자막 시작]을 누르고 안드로이드의 화면 공유 확인 창에서 허용하면, 앱은 안드로이드의 MediaProjection / 재생 오디오 캡처 기능으로 다른 앱(예: 동영상 앱, 브라우저)이 재생하는 <strong>소리</strong>를 받아옵니다.</li>
-  <li>앱은 화면 이미지를 캡처·녹화·저장하지 <strong>않습니다</strong>. 화면 공유 권한은 안드로이드가 재생 오디오에 접근하기 위해 요구하는 절차일 뿐입니다.</li>
-  <li>소리는 휴대폰 메모리 안에서 실시간으로 온디바이스 음성인식 엔진(Vosk)과 온디바이스 번역 엔진(Google ML Kit)으로 처리되며, 소리와 인식된 문장은 즉시 폐기되고 저장되거나 전송되지 않습니다.</li>
-  <li>캡처는 자막이 켜져 있는 동안에만 동작하며, 그동안 알림이 계속 표시됩니다. 자막띠의 ✕ 또는 알림의 [중지]로 언제든 끌 수 있습니다.</li>
-  <li>안드로이드는 재생 오디오 캡처에 ‘오디오 녹음’ 권한을 요구하지만, 앱은 마이크를 사용하지 <strong>않습니다</strong>.</li>
+  <li><b>Android:</b> banner, interstitial and rewarded ads.</li>
+  <li><b>iPhone:</b> banner, interstitial, rewarded, app open and native ads. Rewarded ads are optional and unlock 24 hours without ads or copying/sharing the caption history.</li>
+</ul>
+<p>AdMob may collect device identifiers (the Android Advertising ID, or on iPhone the IDFA only if you allow tracking), approximate location derived from your IP address, and ad interaction and diagnostic data, to serve, measure and limit ads and to prevent fraud. See <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</p>
+<ul>
+  <li>Users in the EEA, UK and Switzerland are shown a consent form, and can change their choice later in the app.</li>
+  <li>Android: reset or delete your advertising ID in Settings &gt; Google &gt; Ads.</li>
+  <li>iPhone: if you do not allow tracking, the IDFA is not used and only non-personalized ads are shown. You can change this in Settings &gt; Privacy &amp; Security &gt; Tracking.</li>
 </ul>
 
-<h2>3. 기타 권한</h2>
-<ul>
-  <li><strong>다른 앱 위에 표시</strong> – 영상 앱 위에 자막띠를 띄우기 위해 사용합니다.</li>
-  <li><strong>알림</strong> – 실행 상태와 중지 버튼을 표시합니다.</li>
-  <li><strong>인터넷</strong> – 언어 모델 다운로드, 광고 표시, 결제 처리에 사용합니다.</li>
-</ul>
+<h2>7. In-app purchase</h2>
+<p><span class="tag">Android</span> The optional "Remove ads" purchase is handled entirely by Google Play. The developer does not receive your payment details.</p>
+<p><span class="tag">iPhone</span> There are no in-app purchases.</p>
 
-<h2>4. 언어 모델 다운로드</h2>
-<p>처음 사용할 때 앱은 음성인식 모델을 alphacephei.com(오픈소스 Vosk 프로젝트 배포처)에서, 번역 모델을 Google(ML Kit)에서, 방송 언어 자동 감지를 쓰는 경우 언어 판별 모델(OpenAI Whisper tiny)을, 태국어를 고르면 태국어 음성인식 모델(OpenAI Whisper small)을 huggingface.co에서 내려받습니다. 일반적인 웹 다운로드와 마찬가지로 해당 서버는 IP 주소 등 기본 기술 정보를 받습니다. 소리, 문장, 개인정보는 전송되지 않으며, 다운로드 후에는 인터넷 없이 동작합니다.</p>
-<p>Google ML Kit는 <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">ML Kit 약관</a>에 따라 API 성능 관련 진단·사용 정보(기기 모델, 앱 버전, 성능 지표 등)를 Google에 보낼 수 있습니다. 여기에는 소리나 자막 문장이 포함되지 않습니다.</p>
+<h2>8. Data stored on your device</h2>
+<p>Settings (languages, caption style and position, onboarding status), the ad-free period, cached purchase status (Android), downloaded models (Android) and the caption history (iPhone) are kept in the app's private storage on your device. None of it is sent to the developer.</p>
 
-<h2>5. 광고 (Google AdMob)</h2>
-<p>무료 버전에는 광고(설정 화면 하단 배너, 앱에서 자막을 중지할 때 가끔 나오는 전면광고, 사용자가 선택하는 보상형 광고)가 표시됩니다. 자막띠 안에는 광고를 <strong>절대</strong> 표시하지 않습니다. Google AdMob은 다음과 같은 정보를 수집·처리할 수 있습니다.</p>
-<ul>
-  <li>Android 광고 ID를 포함한 기기 식별자</li>
-  <li>IP 주소 및 이를 통해 추정한 대략적인 위치</li>
-  <li>기기·앱 정보, 광고 상호작용 정보(노출, 클릭)</li>
-</ul>
-<p>이 정보는 Google이 광고 제공·측정·(허용되는 경우) 맞춤화 및 부정 사용 방지에 사용합니다. 유럽경제지역·영국·스위스 사용자에게는 Google 동의 메시지(UMP)로 동의를 받으며, 앱의 [광고 개인정보 설정]에서 언제든 변경할 수 있습니다. 광고 ID는 기기 설정에서 재설정하거나 삭제할 수 있습니다. 자세히 보기: <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener">Google 서비스를 사용하는 앱의 정보 사용 방식</a>, <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener">Google 개인정보처리방침</a></p>
-
-<h2>6. 인앱 구매 (Google Play 결제)</h2>
-<p>선택 상품인 ‘광고 영구 제거’ 결제는 전적으로 Google Play가 처리합니다. 개발자는 결제 정보를 받거나 저장하지 않으며, 광고를 끄기 위해 구매가 유효한지 여부만 Google Play에 확인합니다.</p>
-
-<h2>7. 기기에 저장되는 정보</h2>
-<p>앱은 휴대폰 안에 설정값만 저장합니다: 선택한 언어, 자막 스타일, 자막띠 위치, 첫 실행 안내 완료 여부, 광고 없음 기간, 구매 상태 캐시. 내려받은 언어 모델은 앱 전용 저장공간에 보관됩니다. 이 정보는 개발자에게 전송되지 않습니다.</p>
-
-<h2>8. 정보 처리 요약</h2>
+<h2>9. Summary table</h2>
 <table>
-  <tr><th>정보</th><th>개발자 수집 여부</th><th>제공 대상</th><th>목적</th></tr>
-  <tr><td>재생 오디오 / 자막 문장</td><td>아니오 (기기 내 처리, 저장 안 함)</td><td>없음</td><td>실시간 자막</td></tr>
-  <tr><td>화면 이미지</td><td>아니오 (캡처하지 않음)</td><td>없음</td><td>–</td></tr>
-  <tr><td>광고 ID, IP, 기기 정보, 광고 상호작용</td><td>아니오</td><td>Google AdMob</td><td>광고, 분석, 부정 사용 방지</td></tr>
-  <tr><td>구매 상태</td><td>아니오</td><td>Google Play</td><td>광고 제거</td></tr>
-  <tr><td>ML Kit 진단 정보</td><td>아니오</td><td>Google</td><td>API 성능</td></tr>
-  <tr><td>앱 설정</td><td>아니오 (기기에 저장)</td><td>없음</td><td>앱 기능</td></tr>
+<tr><th>Data</th><th>Collected by the developer?</th><th>Who may receive it</th><th>Purpose</th></tr>
+<tr><td>Audio from other apps</td><td>No</td><td>Nobody (iPhone: Apple's speech service for some languages)</td><td>Live captions</td></tr>
+<tr><td>Caption text / history</td><td>No</td><td>Nobody unless you share it</td><td>Showing and re-reading captions</td></tr>
+<tr><td>Screen images</td><td>No</td><td>Nobody (discarded immediately)</td><td>—</td></tr>
+<tr><td>Device / advertising identifiers</td><td>No</td><td>Google AdMob</td><td>Advertising, measurement, fraud prevention</td></tr>
+<tr><td>Ad interaction, diagnostics</td><td>No</td><td>Google AdMob</td><td>Advertising, measurement</td></tr>
+<tr><td>Approximate location (from IP)</td><td>No</td><td>Google AdMob</td><td>Ad delivery</td></tr>
+<tr><td>Payment details (Android)</td><td>No</td><td>Google Play</td><td>"Remove ads" purchase</td></tr>
 </table>
 
-<h2>9. 아동</h2>
-<p>이 앱은 만 13세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 고의로 수집하지 않습니다. 아동이 앱을 통해 개인정보를 제공했다고 생각되면 연락해 주세요.</p>
+<h2>10. Children</h2>
+<p>LiveSub is not directed at children under 13, and we do not knowingly collect their personal information.</p>
 
-<h2>10. 사용자의 선택과 데이터 삭제</h2>
-<p>개발자는 서버에 개인정보를 수집하지 않으므로 삭제할 계정이나 서버 데이터가 없습니다. 오디오 캡처는 언제든 중지할 수 있고, 광고 동의는 [광고 개인정보 설정]에서, 광고 ID는 안드로이드 설정에서 변경할 수 있으며, 앱 저장공간 삭제 또는 앱 삭제로 모든 앱 데이터를 지울 수 있습니다.</p>
+<h2>11. Your choices and deletion</h2>
+<p>The developer keeps no data about you on any server, so there is nothing to delete on our side. You can stop captions at any time, change your ad consent in the app, change tracking or advertising ID settings on your device, clear the app's storage, or uninstall the app to remove everything stored on the device.</p>
 
-<h2>11. 보안</h2>
-<p>오디오 처리는 기기 안에서만 이루어지며, 다운로드는 암호화된 HTTPS 연결을 사용합니다.</p>
+<h2>12. Security</h2>
+<p>Audio is processed on the device and is never sent to the developer. Downloads and ad requests use encrypted HTTPS connections.</p>
 
-<h2>12. 변경</h2>
-<p>이 방침은 변경될 수 있으며, 변경 시 이 페이지에 새 시행일과 함께 게시합니다.</p>
+<h2>13. Changes</h2>
+<p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
 
-<h2>13. 문의</h2>
+<h2>14. Contact</h2>
 <p>Mr.AndroidShin · <a href="mailto:contact@androidshin.dev">contact@androidshin.dev</a></p>
-</main>
+</section>
 
-<footer>© 2026 Mr.AndroidShin · <a href="https://androidshin.dev/">androidshin.dev</a></footer>
+<hr>
+
+<section id="ko">
+<h1>LiveSub 개인정보처리방침</h1>
+<p class="meta">LiveSub: 실시간 번역 자막 · 안드로이드(com.appshin.livesub) · 아이폰(com.appshin.livesub)<br>개발자: Mr.AndroidShin · 시행일: 2026년 12월 24일 (이전 버전: 2026년 10월 14일)</p>
+
+<div class="summary">
+<ul>
+  <li>소리는 <b>기기 안에서</b> 자막으로 바뀌며, 녹음하지 않고 소리와 자막 글자를 개발자에게 보내지 않습니다.</li>
+  <li>개발자 <b>서버와 회원가입이 없습니다</b>.</li>
+  <li><b>마이크를 사용하지 않으며</b>, 화면 이미지를 저장하지 않습니다.</li>
+  <li>광고는 <b>Google AdMob</b>이 제공하며, AdMob은 기기 식별자와 광고 상호작용 정보를 수집할 수 있습니다.</li>
+  <li>안드로이드는 Google Play를 통한 선택형 '광고 제거' 구매가 있고, 아이폰 버전에는 앱 내 구입이 없습니다.</li>
+</ul>
 </div>
-<script>
-function setLang(l){
-  document.body.classList.toggle('ko', l==='ko');
-  document.documentElement.lang = l;
-  document.getElementById('b-en').classList.toggle('on', l!=='ko');
-  document.getElementById('b-ko').classList.toggle('on', l==='ko');
-}
-var q=new URLSearchParams(location.search).get('lang');
-setLang(q ? q : ((navigator.language||'').toLowerCase().indexOf('ko')===0 ? 'ko' : 'en'));
-</script>
+
+<h2>1. 개발자</h2>
+<p>LiveSub는 개인 개발자 Mr.AndroidShin이 만들었습니다. 연락처: <a href="mailto:contact@androidshin.dev">contact@androidshin.dev</a></p>
+
+<h2>2. 다른 앱의 소리</h2>
+<h3><span class="tag">안드로이드</span></h3>
+<p>안드로이드의 MediaProjection / 오디오 재생 캡처 기능으로 다른 앱이 재생하는 소리를 받습니다. 화면 이미지는 받지 않습니다. 소리는 Vosk 음성인식 엔진과 Google ML Kit 번역으로 메모리 안에서 실시간 처리된 뒤 바로 버려집니다. 소리 받기는 자막을 켠 동안에만, 상태 알림이 표시된 상태로 동작합니다.</p>
+<h3><span class="tag">아이폰</span></h3>
+<p>iOS는 앱이 다른 앱의 소리를 직접 읽지 못하게 하므로, LiveSub는 사용자가 [방송 시작]을 눌러 직접 시작하는 Apple의 <b>화면 방송(ReplayKit)</b> 기능을 사용합니다. 방송 확장 프로그램은 <b>앱 소리만</b> 사용하며, iOS가 함께 전달하는 화면 영상은 즉시 버리고 저장하거나 전송하지 않습니다. 마이크 소리는 사용하지 않습니다.</p>
+<p>음성인식은 Apple의 <b>음성 인식(Speech) 프레임워크</b>를 사용합니다. 선택한 언어를 아이폰이 기기 내 인식으로 지원하면 모든 처리가 기기 안에서 이루어집니다. 일부 기기의 일부 언어는 <a href="https://www.apple.com/kr/legal/privacy/">Apple 개인정보 처리방침</a>에 따라 Apple의 음성인식 서비스가 인터넷으로 소리를 처리할 수 있으며, 이 소리는 개발자에게 전달되지 않습니다. 번역은 언어를 내려받은 뒤 기기 안에서 Apple의 <b>번역(Translation)</b> 프레임워크로 처리합니다.</p>
+<p>번역된 자막은 화면 속 화면(PiP) 창에 표시됩니다. 자막이 실행되는 동안 앱과 방송 확장은 아이폰 안에서 LiveSub만 접근할 수 있는 저장 공간으로 인식된 글자를 주고받습니다.</p>
+
+<h2>3. 자막 기록 (아이폰)</h2>
+<p>가장 최근 자막 세션에서 확정된 문장(번역과 원문)은 다시 볼 수 있도록 아이폰의 앱 안에 저장됩니다. 새 세션을 시작하면 새 기록으로 바뀌고, 앱을 삭제하면 함께 지워집니다. 사용자가 [복사]나 [공유]를 눌렀을 때만 복사·공유되며, 개발자에게는 전달되지 않습니다.</p>
+
+<h2>4. 권한</h2>
+<table>
+<tr><th>플랫폼</th><th>권한</th><th>사용 목적</th></tr>
+<tr><td>안드로이드</td><td>다른 앱 위에 표시</td><td>다른 앱 위에 자막띠 표시</td></tr>
+<tr><td>안드로이드</td><td>알림</td><td>소리 받기 상태와 중지 버튼 표시</td></tr>
+<tr><td>안드로이드</td><td>인터넷</td><td>모델 다운로드, 광고, 구매</td></tr>
+<tr><td>아이폰</td><td>음성 인식</td><td>영상 소리를 글자로 변환</td></tr>
+<tr><td>아이폰</td><td>화면 방송 (매번 사용자가 직접 시작)</td><td>자막 실행 중 앱 소리 받기</td></tr>
+<tr><td>아이폰</td><td>추적 허용 (앱 추적 투명성)</td><td>선택 사항. AdMob이 광고 식별자로 관련성 높은 광고를 보여줌</td></tr>
+</table>
+
+<h2>5. 언어 다운로드</h2>
+<p><span class="tag">안드로이드</span> 음성·번역 모델은 alphacephei.com, Google ML Kit, huggingface.co에서 내려받습니다. 이 서버들은 IP 주소 같은 일반적인 기술 정보를 받습니다. 내려받은 뒤에는 오프라인으로 인식합니다. ML Kit은 Google에 진단·사용 정보를 보낼 수 있지만 소리나 자막 글자는 보내지 않습니다.</p>
+<p><span class="tag">아이폰</span> 번역 언어는 iOS(Apple)가 내려받고 관리합니다.</p>
+
+<h2>6. 광고 (Google AdMob)</h2>
+<p>무료 앱에는 Google AdMob 광고가 표시됩니다. 자막띠와 자막창 안에는 광고가 나오지 않습니다.</p>
+<ul>
+  <li><b>안드로이드:</b> 배너, 전면, 보상형 광고</li>
+  <li><b>아이폰:</b> 배너, 전면, 보상형, 앱 오픈, 네이티브 광고. 보상형 광고는 선택 사항이며, 보면 24시간 광고 없음 또는 자막 기록 복사·공유를 이용할 수 있습니다.</li>
+</ul>
+<p>AdMob은 광고 제공·측정·빈도 제한과 부정 행위 방지를 위해 기기 식별자(안드로이드 광고 ID, 아이폰은 추적을 허용한 경우에만 IDFA), IP 주소로 추정한 대략적 위치, 광고 상호작용·진단 정보를 수집할 수 있습니다. 자세한 내용은 <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google 서비스를 사용하는 사이트 또는 앱에서 Google이 정보를 사용하는 방법</a>을 참고하세요.</p>
+<ul>
+  <li>유럽경제지역·영국·스위스 사용자에게는 동의 창이 표시되며, 나중에 앱에서 선택을 바꿀 수 있습니다.</li>
+  <li>안드로이드: 설정 &gt; Google &gt; 광고에서 광고 ID를 재설정하거나 삭제할 수 있습니다.</li>
+  <li>아이폰: 추적을 허용하지 않으면 IDFA를 사용하지 않고 맞춤형이 아닌 광고만 표시합니다. 설정 &gt; 개인정보 보호 및 보안 &gt; 추적에서 바꿀 수 있습니다.</li>
+</ul>
+
+<h2>7. 앱 내 구매</h2>
+<p><span class="tag">안드로이드</span> 선택형 '광고 제거' 구매는 전적으로 Google Play가 처리하며, 개발자는 결제 정보를 받지 않습니다.</p>
+<p><span class="tag">아이폰</span> 앱 내 구입이 없습니다.</p>
+
+<h2>8. 기기에 저장되는 정보</h2>
+<p>설정(언어, 자막 스타일·위치, 사용법 안내 여부), 광고 없음 기간, 구매 상태 캐시(안드로이드), 내려받은 모델(안드로이드), 자막 기록(아이폰)은 기기의 앱 전용 저장 공간에 보관되며 개발자에게 전송되지 않습니다.</p>
+
+<h2>9. 한눈에 보기</h2>
+<table>
+<tr><th>정보</th><th>개발자 수집</th><th>받을 수 있는 곳</th><th>목적</th></tr>
+<tr><td>다른 앱의 소리</td><td>없음</td><td>없음 (아이폰: 일부 언어는 Apple 음성인식 서비스)</td><td>실시간 자막</td></tr>
+<tr><td>자막 글자·자막 기록</td><td>없음</td><td>사용자가 공유하지 않으면 없음</td><td>자막 표시·다시 보기</td></tr>
+<tr><td>화면 이미지</td><td>없음</td><td>없음 (즉시 폐기)</td><td>—</td></tr>
+<tr><td>기기·광고 식별자</td><td>없음</td><td>Google AdMob</td><td>광고, 측정, 부정 행위 방지</td></tr>
+<tr><td>광고 상호작용·진단 정보</td><td>없음</td><td>Google AdMob</td><td>광고, 측정</td></tr>
+<tr><td>대략적 위치 (IP 기반)</td><td>없음</td><td>Google AdMob</td><td>광고 제공</td></tr>
+<tr><td>결제 정보 (안드로이드)</td><td>없음</td><td>Google Play</td><td>'광고 제거' 구매</td></tr>
+</table>
+
+<h2>10. 아동</h2>
+<p>LiveSub는 13세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다.</p>
+
+<h2>11. 선택과 삭제</h2>
+<p>개발자는 서버에 사용자 정보를 보관하지 않으므로 개발자 쪽에서 삭제할 정보가 없습니다. 언제든 자막을 끄고, 앱에서 광고 동의를 바꾸고, 기기에서 추적·광고 ID 설정을 바꾸고, 앱 저장 공간을 지우거나 앱을 삭제해 기기에 저장된 모든 정보를 지울 수 있습니다.</p>
+
+<h2>12. 보안</h2>
+<p>소리는 기기 안에서 처리되며 개발자에게 전송되지 않습니다. 다운로드와 광고 요청은 암호화된 HTTPS 연결을 사용합니다.</p>
+
+<h2>13. 변경</h2>
+<p>이 방침이 바뀌면 새 시행일과 함께 이 페이지에 게시합니다.</p>
+
+<h2>14. 문의</h2>
+<p>Mr.AndroidShin · <a href="mailto:contact@androidshin.dev">contact@androidshin.dev</a></p>
+</section>
+
+</main>
+<footer><div class="wrap">© 2026 Mr.AndroidShin · <a href="https://androidshin.dev">androidshin.dev</a></div></footer>
 </body>
 </html>
