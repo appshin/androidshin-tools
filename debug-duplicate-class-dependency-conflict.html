@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Gradle</p>
   <h1>"Duplicate class" — the same library showed up twice</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-08">July 8, 2026</time> · Updated <time datetime="2026-12-25">December 25, 2026</time></p>
 
-  <p>I added one new dependency and the build died with a wall of <b>Duplicate class</b> errors naming classes I'd never heard of. The new library wasn't the problem itself — it was that the same underlying library was now arriving through <b>two different paths</b>, and Gradle can't put the same class into the app twice.</p>
+  <p>Adding one new dependency can fail the build with a wall of <b>Duplicate class</b> errors naming classes you've never heard of. The new library isn't the problem by itself — the same underlying library is now arriving through <b>two different paths</b>, and Gradle can't put the same class into the app twice.</p>
 
   <div class="callout">
     <p><b>The short version:</b> two of your dependencies each pull in the same library (often at different versions). Find which two, then <b>exclude</b> the duplicate from one of them, or pin both to one version so only a single copy makes it into the build.</p>
@@ -112,10 +113,16 @@ configurations.all {
     <li>Change one exclude or force at a time — stacking several makes it impossible to tell which one actually mattered.</li>
   </ul>
 
+  <h2>The same clash at dex time: "Program type already present"</h2>
+<pre>Program type already present: com.example.util.Foo
+  ... com.android.tools.r8.errors...</pre>
+  <p>This is the same root cause caught at a later stage. By the time dexing runs, everything has compiled and the tool is merging all classes into the app's dex files. If the same fully-qualified class arrives from two paths, there's no way to keep both. Two common shapes: a library that <b>embeds</b> (fat-jars) another library you also depend on directly, or the same artifact pulled in under an old and a new coordinate, such as a renamed group.</p>
+  <p>The toolkit is identical: search the dependency tree for the class's library, then exclude one copy or force one version. If the class is something generic (a JSON or annotations helper), the culprit is often a heavy SDK that bundled its own copy. Clean and rebuild afterwards — dexing works on merged output, so stale artifacts can keep reporting the old clash.</p>
+
   <p class="note">Group, module and version names above are placeholders — read the two module names in your own error and target those.</p>
 
   <div class="related">
-    <p>Related: <a href="/debug-kotlin-metadata-version-firebase-bom">Firebase broke my build with a Kotlin error</a> · <a href="/debug-inconsistent-jvm-target-compatibility">Inconsistent JVM-target compatibility</a></p>
+    <p>Related: <a href="/debug-kotlin-metadata-version-firebase-bom">Kotlin version error after a Firebase update</a> · <a href="/debug-inconsistent-jvm-target-compatibility">Inconsistent JVM-target compatibility</a></p>
   </div>
 </main>
 

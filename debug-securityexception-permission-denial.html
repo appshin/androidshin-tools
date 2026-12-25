@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Permissions</p>
   <h1>"SecurityException: Permission Denial" at runtime</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-10-08">October 8, 2026</time></p>
 
-  <p>I added the permission to the manifest, ran the app, called the API — and it crashed with <code>SecurityException: Permission Denial</code>. My first reaction was "but I declared it!" And that's the exact misunderstanding the modern permission model is built around: for sensitive permissions, declaring is only half the job. The user has to actually grant it, at runtime, and until they do, the call fails.</p>
+  <p>The permission is in the manifest, the app calls the API — and it crashes with <code>SecurityException: Permission Denial</code>. For sensitive permissions, declaring is only half the job. The user has to actually grant it, at runtime, and until they do, the call fails.</p>
 
   <div class="callout">
     <p><b>The short version:</b> since Android 6 (API 23), "dangerous" permissions need two things — a manifest declaration <b>and</b> a runtime grant from the user. Declaring alone isn't enough. Check at call time, request if needed, and only act once granted.</p>

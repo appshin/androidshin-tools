@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Networking</p>
   <h1>SSLHandshakeException: "Trust anchor for certification path not found"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-11-14">November 14, 2026</time></p>
 
-  <p>An HTTPS call failed before it sent anything, with <code>SSLHandshakeException</code> and <b>Trust anchor for certification path not found</b>. The URL worked fine in my laptop's browser, which made it baffling. The device couldn't <i>verify</i> the server's certificate — not because the server is insecure, but because the chain that proves its certificate didn't fully reach a certificate authority the device trusts.</p>
+  <p>An HTTPS call fails before it sends anything, with <code>SSLHandshakeException</code> and <b>Trust anchor for certification path not found</b>, even though the same URL opens in a desktop browser. The device can't <i>verify</i> the server's certificate — not necessarily because the server is insecure, but because the chain that proves its certificate doesn't fully reach a certificate authority the device trusts.</p>
 
   <div class="callout">
     <p><b>The short version:</b> the device couldn't build a trusted chain from the server's certificate up to a root CA it knows. Usually the server is missing an intermediate certificate, or it uses a private/self-signed CA, or the device is too old to know a newer root. Fix the server's chain or trust the right CA properly — never disable certificate checking.</p>

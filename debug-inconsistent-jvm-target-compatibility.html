@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Gradle</p>
   <h1>"Inconsistent JVM-target compatibility" — when Java and Kotlin disagree</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-07">July 7, 2026</time></p>
 
-  <p>After updating my toolchain, a project that had built fine for months suddenly refused to compile with a message about <b>JVM-target compatibility</b> between <code>compileJava</code> and <code>compileKotlin</code>. Nothing in my code had changed. If you just bumped Android Gradle Plugin, the JDK, or Kotlin and got hit with this, here's what's going on and how to make it stop for good.</p>
+  <p>After a toolchain update, a project that used to build can refuse to compile with a message about <b>JVM-target compatibility</b> between <code>compileJava</code> and <code>compileKotlin</code>. If you just bumped Android Gradle Plugin, the JDK, or Kotlin and got hit with this, here's what's going on and how to make it stop for good.</p>
 
   <div class="callout">
     <p><b>The short version:</b> the Java compiler and the Kotlin compiler are targeting <b>different JVM bytecode versions</b>. Pin them both to the same target — ideally with a single Java toolchain — and the error disappears.</p>
@@ -108,7 +109,7 @@
 <pre>kotlin {
     jvmToolchain(17)
 }</pre>
-  <p>This tells Gradle to compile both Java and Kotlin against JDK 17, downloading it if needed, regardless of which JDK you happen to be running Gradle with. I switched to this and stopped seeing the error entirely — there's simply no second number left to fall out of step.</p>
+  <p>This tells Gradle to compile both Java and Kotlin against JDK 17, downloading it if needed, regardless of which JDK you happen to be running Gradle with. There's no second number left to fall out of step.</p>
 
   <div class="callout">
     <p>Rule of thumb: <b>one JVM target, declared once.</b> A toolchain is the single source of truth; two hand-maintained numbers will eventually disagree.</p>
@@ -124,7 +125,7 @@
   <p class="note">Version numbers here are illustrative; use whatever target your project actually needs, and keep both compilers on it.</p>
 
   <div class="related">
-    <p>Related: <a href="/debug-kotlin-metadata-version-firebase-bom">Firebase broke my build with a Kotlin error</a> · <a href="/minsdk-targetsdk-compilesdk">minSdk vs targetSdk vs compileSdk</a></p>
+    <p>Related: <a href="/debug-kotlin-metadata-version-firebase-bom">Kotlin version error after a Firebase update</a> · <a href="/minsdk-targetsdk-compilesdk">minSdk vs targetSdk vs compileSdk</a></p>
   </div>
 </main>
 

@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Gradle</p>
   <h1>"SDK location not found" on a fresh clone</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-17">July 17, 2026</time></p>
 
-  <p>I cloned one of my own projects onto a second machine, opened it, hit build — and Gradle stopped immediately complaining it couldn't find the Android SDK. Nothing was wrong with the code; it built fine on the machine I'd just come from. The missing piece was a small file that, by design, never travels with the repository.</p>
+  <p>Clone a project onto a second machine, open it, hit build — and Gradle stops immediately, complaining it can't find the Android SDK. Nothing is wrong with the code. The missing piece is a small file that, by design, never travels with the repository.</p>
 
   <div class="callout">
     <p><b>The short version:</b> Gradle finds your SDK through <code>local.properties</code> (or the <code>ANDROID_HOME</code> environment variable). That file is machine-specific and is deliberately excluded from Git, so a fresh clone has no idea where your SDK lives. Point it at the SDK on <i>this</i> machine and the build proceeds.</p>

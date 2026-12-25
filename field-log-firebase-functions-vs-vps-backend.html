@@ -7,11 +7,11 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Field log: Firebase Functions vs a cheap VPS for a small app backend | Mr.AndroidShin</title>
+<title>Firebase Functions vs a cheap VPS for a small app backend | Mr.AndroidShin</title>
 <meta name="description" content="Does your Android app need a server, and if so, Firebase Functions or a small VPS? An honest comparison from someone who ships both — where serverless wins, where a $4–6 VPS is the better call, and how to decide without over-engineering.">
 <meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://androidshin.dev/field-log-firebase-functions-vs-vps-backend">
-<meta property="og:title" content="Field log: Firebase Functions vs a cheap VPS for a small app backend">
+<meta property="og:title" content="Firebase Functions vs a cheap VPS for a small app backend">
 <meta property="og:description" content="When serverless is the right call, when a small VPS wins, and how to choose without over-building.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,26 +66,27 @@
 </header>
 
 <main class="wrap">
-  <p class="eyebrow">Field log · Backend</p>
+  <p class="eyebrow">In depth · Backend</p>
   <h1>Firebase Functions vs a cheap VPS for a small app backend</h1>
-  <p class="lede">Most of my Android apps need a tiny bit of server: a proxy that holds an API key, a webhook, a scheduled job. For years I reached for Firebase Functions by reflex. Then a couple of cases pushed me to a small VPS instead, and the honest answer turned out to be "it depends" — but on things you can actually reason about.</p>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-08-06">August 6, 2026</time></p>
+  <p class="lede">Many Android apps need a tiny bit of server: a proxy that holds an API key, a webhook, a scheduled job. Firebase Functions is the reflex choice, and a small VPS is sometimes the better one. The honest answer is "it depends" — but on things you can actually reason about.</p>
 
   <p>First, the question before the question: <b>does your app even need a server?</b> A surprising number don't. If your app only talks to Firebase (Auth, Firestore, Analytics) and a couple of well-behaved public APIs, you can often ship with no backend of your own at all. You start needing one the moment you have a <i>secret</i> the client shouldn't hold — a paid API key — or logic that has to run away from the device: a webhook receiver, a nightly job, server-side validation. That's the trigger. Until then, adding a server is over-engineering.</p>
 
-  <p>Once you do cross that line, the two options I actually use are <b>Firebase Cloud Functions</b> (serverless) and a <b>small VPS</b> (a plain Linux box). Here's how I choose.</p>
+  <p>Once you do cross that line, two practical options are <b>Firebase Cloud Functions</b> (serverless) and a <b>small VPS</b> (a plain Linux box). Here's how to choose.</p>
 
   <h2>Where Firebase Functions wins</h2>
-  <p>For the apps I ship, serverless is the default for good reasons:</p>
+  <p>For a typical small app, serverless is the default for good reasons:</p>
   <ul>
     <li><b>Zero servers to run.</b> No OS to patch, no process to keep alive, no firewall to configure. You deploy a function and it exists.</li>
-    <li><b>It's already in the stack.</b> My apps use Firebase Auth and Firestore anyway, so a Function that checks <code>context.auth</code> and reads Firestore is a few lines with no extra plumbing.</li>
+    <li><b>It may already be in the stack.</b> If your app uses Firebase Auth and Firestore anyway, a Function that checks <code>context.auth</code> and reads Firestore is a few lines with no extra plumbing.</li>
     <li><b>Scale-to-zero pricing.</b> A proxy that gets called a few thousand times a month costs approximately nothing. You pay per invocation, and low traffic means a low bill.</li>
-    <li><b>Fast to ship.</b> One <code>onCall</code> handler, one deploy, done. Perfect for the "hide an API key behind a proxy" job that most of my backends actually are.</li>
+    <li><b>Fast to ship.</b> One <code>onCall</code> handler, one deploy, done. Perfect for the "hide an API key behind a proxy" job that many small backends actually are.</li>
   </ul>
-  <p>If your need is "a small, bursty, event-driven endpoint tied to Firebase," Functions is almost always the right call and I don't overthink it.</p>
+  <p>If your need is "a small, bursty, event-driven endpoint tied to Firebase," Functions is almost always the right call.</p>
 
   <h2>Where a small VPS wins</h2>
-  <p>But serverless has edges that a VPS doesn't, and a few of them pushed me over:</p>
+  <p>But serverless has limits that a VPS doesn't:</p>
   <ul>
     <li><b>Long-running or always-on work.</b> Functions are built for short, stateless bursts. If you need a persistent connection, a long-running process, a queue worker, or anything that shouldn't cold-start, a VPS running a normal server process is simpler and cheaper than fighting timeouts.</li>
     <li><b>Predictable flat cost.</b> Serverless is cheap at low volume but its bill moves with usage. A VPS is a flat monthly number no matter how many requests hit it — which, past a certain steady traffic, is both cheaper and easier to reason about.</li>
@@ -95,7 +96,7 @@
   </ul>
 
   <div class="callout">
-    <p><b>My rule of thumb:</b> reach for Firebase Functions when the work is <i>short, event-driven, and Firebase-adjacent</i>. Reach for a VPS when the work is <i>always-on, steady-traffic, or needs full control of the machine</i>. The API-key proxy? Functions. A persistent worker or a service that has to stay warm and predictable? VPS.</p>
+    <p><b>Rule of thumb:</b> reach for Firebase Functions when the work is <i>short, event-driven, and Firebase-adjacent</i>. Reach for a VPS when the work is <i>always-on, steady-traffic, or needs full control of the machine</i>. The API-key proxy? Functions. A persistent worker or a service that has to stay warm and predictable? VPS.</p>
   </div>
 
   <h2>The honest cost picture</h2>
@@ -110,7 +111,7 @@
   <p>The trap people fall into is picking the VPS "to save money" while running a workload that serverless would host for pennies — and then paying in ops time to babysit a box they didn't need. The reverse trap is forcing an always-on workload into functions and fighting timeouts and cold starts forever. Match the shape of the work, not the sticker price.</p>
 
   <h2>If you land on a VPS</h2>
-  <p>For a small app backend, you don't need much: a basic Linux instance with a couple of shared CPUs and a bit of RAM handles a proxy or a small API comfortably, and the entry tiers are only a few dollars a month. I've been running small services on DigitalOcean's Droplets because the pricing is flat and legible and the setup is unfussy — you can read more in my <a href="/digitalocean-hosting-guide">hosting guide</a>, or start a Droplet directly through my referral link below.</p>
+  <p>For a small app backend, you don't need much: a basic Linux instance with a couple of shared CPUs and a bit of RAM handles a proxy or a small API comfortably, and the entry tiers are only a few dollars a month. DigitalOcean's Droplets are one option, with flat pricing — you can read more in the <a href="/digitalocean-hosting-guide">hosting guide</a>, or start a Droplet directly through the referral link below.</p>
 
   <div class="disclosure">When you use the services featured on this page, we earn a referral fee at no additional cost to you.</div>
 
@@ -121,7 +122,7 @@
   <p class="note">Pricing tiers, free quotas, and platform features change over time; confirm current specs and costs on the providers' own pages before committing.</p>
 
   <div class="related">
-    <p>Related: <a href="/field-log-llm-api-key-android-proxy">Calling an LLM without shipping your key</a> · <a href="/digitalocean-hosting-guide">When to move off free hosting</a> · <a href="/field-log-target-api-36-ten-apps">Migrating 10 apps to target API 36</a></p>
+    <p>Related: <a href="/field-log-llm-api-key-android-proxy">Calling an LLM without shipping your key</a> · <a href="/digitalocean-hosting-guide">When to move off free hosting</a> · <a href="/field-log-target-api-36-ten-apps">Migrating several apps to target API 36</a></p>
   </div>
 </main>
 

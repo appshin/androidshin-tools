@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Resources</p>
   <h1>"AAPT2 error: check logs for details"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-19">July 19, 2026</time> · Updated <time datetime="2026-12-25">December 25, 2026</time></p>
 
-  <p>This one used to send me straight to a search engine, because the message is almost aggressively unhelpful. "Check logs for details" — which logs? The truth is the real error is right there in the build output; AAPT2 just buries the useful line under a generic headline. Once you know where to look, these are usually a two-minute fix.</p>
+  <p>This message is almost aggressively unhelpful. "Check logs for details" — which logs? The real error is right there in the build output; AAPT2 just buries the useful line under a generic headline. Once you know where to look, these are usually a quick fix.</p>
 
   <div class="callout">
     <p><b>The short version:</b> AAPT2 compiles your resources (XML, images, <code>strings.xml</code>, drawables). The "check logs" line is a summary — the actual cause is a more specific <code>error:</code> line a bit above or below it, naming a file and often a line number. Find that line and the fix is usually obvious: malformed XML, an invalid resource name, or a broken image.</p>
@@ -108,6 +109,20 @@ Execution failed for task ':app:processDebugResources'.
 
   <h2>If the path points at a library, not your code</h2>
   <p>Occasionally the failing resource lives in a dependency — usually because a newer library expects a higher <code>compileSdk</code> than your project targets. If the error line points into a cached AAR rather than your <code>res/</code>, bumping <code>compileSdk</code> to match the library's requirement is the usual fix.</p>
+
+  <h2>The same causes under "mergeDebugResources"</h2>
+<pre>Execution failed for task ':app:mergeDebugResources'.</pre>
+  <p>Sometimes the build stops one step earlier, at the merge task. Gradle merges every resource from your app and its libraries into one set, and a single invalid file halts it. The causes are the ones above; scroll past the headline to the <code>Caused by:</code> line, which names the file.</p>
+
+  <h2>Case-insensitive filesystem clashes</h2>
+  <p>On macOS and Windows the filesystem is case-insensitive, so <code>Background.png</code> and <code>background.png</code> collide as duplicates even though they look distinct. If the error mentions two files that differ only in case, that's the cause — pick one name.</p>
+
+  <h2>A fast way to narrow it down</h2>
+  <ul>
+    <li><b>Think about what changed.</b> This error usually appears right after you added or edited a resource — start with that file.</li>
+    <li><b>Clean and rebuild</b> once you've fixed it, so stale merged outputs don't keep reporting the old failure.</li>
+    <li><b>Check <code>res/</code> for odd names</b> — capitals, hyphens, spaces — if the message is vague; these are the silent, common causes.</li>
+  </ul>
 
   <p class="note">Paths and line numbers above are examples — your real error line names the exact file to open.</p>
 

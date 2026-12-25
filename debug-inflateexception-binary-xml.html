@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Layouts</p>
   <h1>InflateException: "Binary XML file line #N"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-11-27">November 27, 2026</time></p>
 
-  <p>The screen died the instant it tried to show, with <code>android.view.InflateException: Binary XML file line #42, error inflating class ...</code>. The layout rendered perfectly in Android Studio's preview, which made the crash feel unfair. The trap in this one is that the message points at the inflation step and a line number — but the <i>real</i> error is almost always further down the stack trace, in the "Caused by" that explains why that particular view couldn't be built.</p>
+  <p>A screen crashes as soon as it tries to show, with <code>android.view.InflateException: Binary XML file line #42, error inflating class ...</code>, even when the layout renders correctly in Android Studio's preview. The trap is that the message points at the inflation step and a line number — but the <i>real</i> error is almost always further down the stack trace, in the "Caused by" that explains why that particular view couldn't be built.</p>
 
   <div class="callout">
     <p><b>The short version:</b> inflating the layout failed on one view. The top line tells you <i>where</i> (the line number and class), not <i>why</i>. Read down to the <b>"Caused by"</b> — that's the actual failure: a theme/attribute the view needs, a vector on an old API, a missing custom-view constructor, or a bad resource. Fix that, not the inflation.</p>

@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Install</p>
   <h1>INSTALL_FAILED_INSUFFICIENT_STORAGE</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-10-29">October 29, 2026</time></p>
 
-  <p>I tried to install a build and it failed with <code>INSTALL_FAILED_INSUFFICIENT_STORAGE</code> — on an emulator that, as far as I could tell, had gigabytes free. The error seems to be lying, and that's what makes it confusing. "Space" here doesn't always mean what the device's storage screen shows, and the usual cause isn't a genuinely full disk.</p>
+  <p>An install fails with <code>INSTALL_FAILED_INSUFFICIENT_STORAGE</code> on a device or emulator that appears to have gigabytes free. The error seems to be lying, and that's what makes it confusing. "Space" here doesn't always mean what the device's storage screen shows, and the usual cause isn't a genuinely full disk.</p>
 
   <div class="callout">
     <p><b>The short version:</b> the installer couldn't get the room it needed, which on a dev emulator or test device is usually leftover junk, a too-small emulator image, or a stale install state — not a literally full drive. Clear app data, wipe or enlarge the emulator, or uninstall the old copy, and it installs.</p>

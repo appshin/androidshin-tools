@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Compose</p>
   <h1>Compose @Preview fails, but the app runs fine</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-13">July 13, 2026</time></p>
 
-  <p>My screen built, launched and worked perfectly on a device. But the Android Studio <b>preview pane</b> just showed a red render error. It's a strange feeling — the code is clearly fine, yet the tool that's supposed to show it a design-time snapshot refuses. The reason is that a preview is not your app, and it can reach things a running app quietly provides.</p>
+  <p>A screen can build, launch and work perfectly on a device while the Android Studio <b>preview pane</b> shows only a red render error. The reason is that a preview is not your app: it is a design-time snapshot, and it doesn't have everything a running app quietly provides.</p>
 
   <div class="callout">
     <p><b>The short version:</b> a <code>@Preview</code> renders your composable in isolation, with no real Activity, no ViewModel graph and no live data. If the composable needs any of those to draw, the preview crashes while the real app is fine. The fix is to make previews use fake data and avoid the app's runtime plumbing.</p>

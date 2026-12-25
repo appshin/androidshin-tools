@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Debugging log: "incompatible version of Kotlin" after adding Firebase | Mr.AndroidShin</title>
-<meta name="description" content="The build broke with 'Module was compiled with an incompatible version of Kotlin' right after I bumped the Firebase BoM. What the metadata version numbers mean, why the BoM triggered it, and how to line the versions back up.">
+<meta name="description" content="The build breaks with 'Module was compiled with an incompatible version of Kotlin' right after a Firebase BoM update. What the metadata version numbers mean, why the BoM triggers it, and how to line the versions back up.">
 <meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://androidshin.dev/debug-kotlin-metadata-version-firebase-bom">
 <meta property="og:title" content="Debugging log: 'incompatible version of Kotlin' after adding Firebase">
@@ -62,9 +62,10 @@
 
 <main class="wrap">
   <p class="eyebrow">Debugging log · Gradle</p>
-  <h1>"Incompatible version of Kotlin" — the day Firebase broke my build</h1>
+  <h1>"Incompatible version of Kotlin" after a Firebase BoM update</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-06">July 6, 2026</time></p>
 
-  <p>I added Firebase to a game I was building, bumped the Firebase BoM to the latest while I was at it, hit Sync — and the whole project stopped compiling. The error wasn't about Firebase at all. It was a wall of red about <b>Kotlin metadata versions</b>. If you've just updated a dependency and suddenly nothing builds, this is probably what bit you too.</p>
+  <p>Add Firebase to a project or bump the Firebase BoM, hit Sync, and the whole project can stop compiling. The error doesn't mention Firebase at all. It's a wall of red about <b>Kotlin metadata versions</b>. If you've just updated a dependency and suddenly nothing builds, this is a likely cause.</p>
 
   <div class="callout">
     <p><b>The short version:</b> a library you pulled in was compiled with a <b>newer Kotlin</b> than your project's Kotlin plugin understands. The fix is to line the versions up — usually by raising your Kotlin (and Compose compiler) version, or by pinning the dependency to one built for the Kotlin you're on.</p>
@@ -78,9 +79,9 @@ expected version is 1.9.0.</pre>
   <p>Two numbers matter here. <b>"binary version … is X"</b> is the Kotlin the <i>dependency</i> was built with. <b>"expected version is Y"</b> is what <i>your</i> Kotlin toolchain can read. When X is newer than Y, your compiler is being handed bytecode it doesn't fully understand, so it refuses.</p>
 
   <h2>Why the Firebase BoM set it off</h2>
-  <p>The Firebase BoM (Bill of Materials) is a single version that pins <b>all</b> the Firebase libraries together. When I bumped the BoM, it quietly pulled in newer Firebase artifacts — and some of those, along with their transitive Kotlin/AndroidX dependencies, were compiled with a newer Kotlin than my project's Kotlin Gradle plugin. Nothing in my own code changed; the metadata mismatch came in through the dependency graph. That's what makes this confusing: the thing you changed (the BoM) isn't the thing named in the error (Kotlin).</p>
+  <p>The Firebase BoM (Bill of Materials) is a single version that pins <b>all</b> the Firebase libraries together. Bumping it quietly pulls in newer Firebase artifacts — and some of those, along with their transitive Kotlin/AndroidX dependencies, may be compiled with a newer Kotlin than the project's Kotlin Gradle plugin. The metadata mismatch comes in through the dependency graph, not through your code. That's what makes this confusing: the thing you changed (the BoM) isn't the thing named in the error (Kotlin).</p>
 
-  <h2>How I fixed it</h2>
+  <h2>How to fix it</h2>
   <p>The goal is simple: make your Kotlin at least as new as whatever the noisiest dependency was built with.</p>
 
   <h3>1. Read the numbers, don't guess</h3>
@@ -111,7 +112,7 @@ kotlin = "2.x.x"   // at least as new as the dependency's metadata</pre>
   <p class="note">Version numbers here are illustrative; use the exact ones from your own error output and the library's release notes.</p>
 
   <div class="related">
-    <p>Related: <a href="/minsdk-targetsdk-compilesdk">minSdk vs targetSdk vs compileSdk</a> · <a href="/debug-aab-english-only-language-split">My app shipped in English only</a></p>
+    <p>Related: <a href="/minsdk-targetsdk-compilesdk">minSdk vs targetSdk vs compileSdk</a> · <a href="/field-log-aab-language-split-english-only">App ships in English only</a></p>
   </div>
 </main>
 

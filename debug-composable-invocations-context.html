@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Compose</p>
   <h1>"@Composable invocations can only happen from the context of a @Composable function"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-19">July 19, 2026</time></p>
 
-  <p>Early on with Jetpack Compose I tried to show a dialog straight from a button's <code>onClick</code> and the compiler stopped me cold. The message is long and, the first time, a little cryptic — but it's pointing at the single most important mental shift Compose asks of you: you don't <i>call</i> UI in response to events, you change state and let the UI recompose.</p>
+  <p>Calling a dialog composable straight from a button's <code>onClick</code> is a common first step in Jetpack Compose, and the compiler rejects it. The message is long and a little cryptic — but it's pointing at the single most important mental shift Compose asks of you: you don't <i>call</i> UI in response to events, you change state and let the UI recompose.</p>
 
   <div class="callout">
     <p><b>The short version:</b> a <code>@Composable</code> function can only be called from another <code>@Composable</code> function (or a composable lambda). You're calling one from a place that isn't composable — an <code>onClick</code> handler, a coroutine, a <code>ViewModel</code>, or a plain helper function. The fix is almost never to force the call through; it's to drive the UI with state instead.</p>

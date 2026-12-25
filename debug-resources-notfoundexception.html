@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Resources</p>
   <h1>Resources$NotFoundException at runtime</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-11-27">November 27, 2026</time></p>
 
-  <p>The app compiled clean and ran fine on my phone, then crashed on a user's device with <code>android.content.res.Resources$NotFoundException</code> and a bare numeric resource id like <code>0x7f08007a</code>. The resource obviously existed — the build referenced it by a real <code>R</code> name. The confusing part is that a resource can be <i>referenceable at compile time</i> and still be <i>unresolvable at runtime</i> on a particular device, and the id in the message is no help until you translate it back.</p>
+  <p>The app compiles clean and runs fine on one phone, then crashes on another device with <code>android.content.res.Resources$NotFoundException</code> and a bare numeric resource id like <code>0x7f08007a</code>. The confusing part is that a resource can be <i>referenceable at compile time</i> and still be <i>unresolvable at runtime</i> on a particular device, and the id in the message is no help until you translate it back.</p>
 
   <div class="callout">
     <p><b>The short version:</b> the resource id was valid at build but couldn't be loaded on that device at that moment. Usual causes: resource shrinking removed it, a vector/attribute isn't supported on the device's API level, or the right configuration variant (density, locale, night mode) is missing. Translate the hex id to a name first, then match it to one of these.</p>
@@ -101,7 +102,7 @@
   <p class="note">Resource ids and names above are examples — use the ones from your own crash and <code>R.txt</code>.</p>
 
   <div class="related">
-    <p>Related: <a href="/debug-release-crash-proguard-r8-keep-rules">Debug works, release crashes (R8 keep rules)</a> · <a href="/debug-merge-resources-failed">Merge resources failed</a></p>
+    <p>Related: <a href="/debug-release-crash-proguard-r8-keep-rules">Debug works, release crashes (R8 keep rules)</a> · <a href="/debug-aapt2-error-check-logs">AAPT2 / merge resources errors</a></p>
   </div>
 </main>
 

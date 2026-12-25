@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Gradle</p>
   <h1>"…requires libraries to compile against version X or later"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-20">July 20, 2026</time></p>
 
-  <p>I bumped one AndroidX library to its latest version, synced, and the build stopped before it even compiled anything — complaining that the dependency needed a newer compile SDK than my project used. Nothing in my code had changed. This is one of those errors that looks alarming but is really just Gradle enforcing a version contract, and the fix is a single number.</p>
+  <p>Update one AndroidX library to its latest version, sync, and the build can stop before it compiles anything — complaining that the dependency needs a newer compile SDK than the project uses. This error looks alarming but is really just Gradle enforcing a version contract, and the fix is a single number.</p>
 
   <div class="callout">
     <p><b>The short version:</b> a library you depend on was built against a newer Android API level than your <code>compileSdk</code>. The <code>checkDebugAarMetadata</code> task enforces that your app compiles against at least that level. Raise <code>compileSdk</code> to the version the message asks for. This is a compile-time setting only — it does <i>not</i> change which devices your app runs on.</p>

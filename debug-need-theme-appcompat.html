@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Theming</p>
   <h1>"You need to use a Theme.AppCompat theme with this activity"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-10-02">October 2, 2026</time></p>
 
-  <p>The app compiled fine and then crashed the instant the activity appeared, with a message insisting I use a <b>Theme.AppCompat</b> theme. I hadn't touched theming — I'd just added an activity, or swapped a theme to something that looked nicer. The crash is the framework refusing to draw an AppCompat screen with a theme that doesn't give it what it needs.</p>
+  <p>The app compiles fine and then crashes the instant an activity appears, with a message insisting on a <b>Theme.AppCompat</b> theme. It typically follows adding an activity or swapping a theme. The crash is the framework refusing to draw an AppCompat screen with a theme that doesn't give it what it needs.</p>
 
   <div class="callout">
     <p><b>The short version:</b> an <code>AppCompatActivity</code> (and Material components) require the activity's theme to descend from <code>Theme.AppCompat</code> or <code>Theme.MaterialComponents</code>/<code>Theme.Material3</code>. Point the activity — or the whole app — at such a theme and the crash goes away.</p>

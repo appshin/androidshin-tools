@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Guide · Tooling</p>
   <h1>Fixing "adb device not found" and "unauthorized"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-09-04">September 4, 2026</time></p>
 
-  <p>You plug in a phone to test on real hardware, and either Android Studio can't see it, or <code>adb devices</code> lists it as <b>unauthorized</b> or <b>offline</b>. It's one of those problems with a dozen small causes and no single error message, so the fastest route is a checklist. Here's the order I run through, from most common to least.</p>
+  <p>You plug in a phone to test on real hardware, and either Android Studio can't see it, or <code>adb devices</code> lists it as <b>unauthorized</b> or <b>offline</b>. It's one of those problems with a dozen small causes and no single error message, so the fastest route is a checklist, from most common cause to least.</p>
 
   <div class="callout">
     <p><b>The short version:</b> run <code>adb devices</code> and read the status. Blank means it's not connecting at all (USB debugging, cable, driver). "unauthorized" means it's connecting but you haven't tapped <b>Allow</b> on the phone's prompt. "offline" usually clears with an adb server restart.</p>

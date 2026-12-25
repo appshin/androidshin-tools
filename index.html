@@ -20,10 +20,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
-<!-- ============================================================
-     ADSENSE: paste your loader script here after approval, e.g.
-     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
-     ============================================================ -->
 
 <style>
   :root{
@@ -68,7 +64,6 @@
   .pill{font-family:var(--mono);font-size:.62rem;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);letter-spacing:.08em}
   .pill.live{color:#7BE0A3;border-color:#7BE0A3}
 
-  .adslot{display:none} /* hidden until AdSense approval */
 
   .about{padding:10px 0 40px}
   .about h2{font-family:var(--disp);font-weight:600;font-size:1.3rem;margin:24px 0 8px}
@@ -173,55 +168,87 @@
     </a>
   </div>
 
-  <!-- ADSENSE SLOT (between sections) -->
-  <div class="adslot">Ad slot — insert your AdSense unit here</div>
 
-  <div class="section-label" id="fieldlog">Field log — long-form</div>
+  <div class="section-label" id="cases">Case files — from real projects</div>
+  <div class="grid">
+    <a class="card" href="/case-viewbinding-null-firebase-listener">
+      <div class="k"><span class="pill">Case</span> Firebase</div>
+      <h3>ViewBinding is null in a Firebase listener</h3>
+      <p>The crash was in the screen the user had already left. The real trace and two fixes.</p>
+    </a>
+    <a class="card" href="/case-firestore-field-not-a-number">
+      <div class="k"><span class="pill">Case</span> Firestore</div>
+      <h3>Field is not a java.lang.Number</h3>
+      <p>One field, two types. Why getLong() throws and how to read mixed data safely.</p>
+    </a>
+    <a class="card" href="/case-compose-permissions-activity-context">
+      <div class="k"><span class="pill">Case</span> Compose</div>
+      <h3>Permissions need an Activity context</h3>
+      <p>A language switcher replaced LocalContext and the app closed at launch.</p>
+    </a>
+    <a class="card" href="/case-play-rejection-hardcoded-price-currency">
+      <div class="k"><span class="pill">Case</span> Play Console</div>
+      <h3>Rejected: wrong price currency</h3>
+      <p>A paywall showed Korean won to every country. What the policy expects and the code to fix it.</p>
+    </a>
+    <a class="card" href="/case-mediaprojection-result-ok-minus-one">
+      <div class="k"><span class="pill">Case</span> Services</div>
+      <h3>RESULT_OK is -1</h3>
+      <p>A capture service quit after permission was granted, because of one default value.</p>
+    </a>
+    <a class="card" href="/case-cloudflare-pages-html-redirect-not-indexed">
+      <div class="k"><span class="pill">Case</span> Search Console</div>
+      <h3>13 pages not indexed</h3>
+      <p>Cloudflare Pages redirects .html. The sitemap and canonicals did not know.</p>
+    </a>
+  </div>
+
+  <div class="section-label" id="fieldlog">In depth — long-form</div>
   <div class="grid">
     <a class="card" href="/field-log-finding-12-testers-closed-testing">
-      <div class="k"><span class="pill">Field log</span> Play Console</div>
+      <div class="k"><span class="pill">In depth</span> Play Console</div>
       <h3>Where to actually find 12 testers</h3>
       <p>The hard part of the closed-testing rule isn't the number — it's finding twelve real opt-ins who stay. Where to look, and how to keep them.</p>
     </a>
     <a class="card" href="/field-log-firebase-functions-vs-vps-backend">
-      <div class="k"><span class="pill">Field log</span> Backend</div>
+      <div class="k"><span class="pill">In depth</span> Backend</div>
       <h3>Firebase Functions vs a cheap VPS</h3>
       <p>Does your app even need a server? And if so, when serverless wins, when a small VPS is the better call, and how to choose without over-building.</p>
     </a>
     <a class="card" href="/field-log-admob-low-revenue-volume">
-      <div class="k"><span class="pill">Field log</span> Monetization</div>
-      <h3>My AdMob revenue looked broken — it was volume</h3>
+      <div class="k"><span class="pill">In depth</span> Monetization</div>
+      <h3>AdMob revenue looks broken? Check volume first</h3>
       <p>The four dashboard numbers that prove your ads work, and why near-zero earnings are almost always traffic, not config.</p>
     </a>
     <a class="card" href="/field-log-llm-api-key-android-proxy">
-      <div class="k"><span class="pill">Field log</span> Security · AI</div>
+      <div class="k"><span class="pill">In depth</span> Security · AI</div>
       <h3>Calling an LLM without shipping your API key</h3>
       <p>Why a key in buildConfigField ends up in the APK, and the server-proxy pattern that keeps it out of users' hands.</p>
     </a>
     <a class="card" href="/field-log-arcore-child-height-who-percentile">
-      <div class="k"><span class="pill">Field log</span> ARCore</div>
+      <div class="k"><span class="pill">In depth</span> ARCore</div>
       <h3>Measuring a child's height with ARCore</h3>
       <p>Plane drift, the top-of-head problem, and why a humble calibration step carried more than any clever vision math.</p>
     </a>
     <a class="card" href="/field-log-target-api-36-ten-apps">
-      <div class="k"><span class="pill">Field log</span> Migration</div>
-      <h3>Migrating 10 apps to target API 36 in one weekend</h3>
-      <p>The full version chain, every error I actually hit, and the two that cost the most time even though neither was a code bug.</p>
+      <div class="k"><span class="pill">In depth</span> Migration</div>
+      <h3>Migrating several apps to target API 36 in one weekend</h3>
+      <p>The full version chain, the errors to expect, and two time-wasters that aren't code bugs at all.</p>
     </a>
     <a class="card" href="/field-log-closed-testing-12-testers-14-days">
-      <div class="k"><span class="pill">Field log</span> Play Console</div>
+      <div class="k"><span class="pill">In depth</span> Play Console</div>
       <h3>The 12-tester, 14-day gate: what resets the clock</h3>
       <p>What "opted in" really counts, the re-apply trap that restarts your 14 days, and the mistakes that quietly drop you below 12.</p>
     </a>
     <a class="card" href="/field-log-ble-brake-sensor-engine-vibration">
-      <div class="k"><span class="pill">Field log</span> Hardware · BLE</div>
+      <div class="k"><span class="pill">In depth</span> Hardware · BLE</div>
       <h3>Fighting engine vibration in a BLE brake sensor</h3>
       <p>Why a running engine breaks naive brake detection, and the signal-processing and mounting changes that finally made it reliable.</p>
     </a>
     <a class="card" href="/field-log-aab-language-split-english-only">
-      <div class="k"><span class="pill">Field log</span> Localization</div>
-      <h3>My app shipped English-only despite full translations</h3>
-      <p>How App Bundle per-language splits strand your translations, how I reproduced it locally, and the two reliable fixes.</p>
+      <div class="k"><span class="pill">In depth</span> Localization</div>
+      <h3>App ships English-only despite full translations</h3>
+      <p>How App Bundle per-language splits strand your translations, how to reproduce it locally, and the two reliable fixes.</p>
     </a>
   </div>
 
@@ -272,147 +299,122 @@
   <div class="section-label" id="log">Debugging log</div>
   <div class="grid">
     <a class="card" href="/debug-targetsdk-36-build-errors">
-      <div class="k"><span class="pill">War story</span> Build</div>
+      <div class="k"><span class="pill">Fix</span> Build</div>
       <h3>targetSdk 36 build errors, and their fixes</h3>
       <p>The real errors from bumping to API 36 — AGP/Gradle/Kotlin chain, lint-vital failures, a Windows file lock — each with the fix.</p>
     </a>
-    <a class="card" href="/debug-closed-testing-production-access-rejected">
-      <div class="k"><span class="pill">War story</span> Play Console</div>
-      <h3>Production access "needs more testing"</h3>
-      <p>Usually not a rejection — it's the 14-day clock restarting. Why it happens and how to stop re-triggering it.</p>
-    </a>
     <a class="card" href="/debug-internal-vs-closed-testing">
-      <div class="k"><span class="pill">War story</span> Play Console</div>
+      <div class="k"><span class="pill">Fix</span> Play Console</div>
       <h3>Internal vs closed testing: which counts</h3>
       <p>Only one track satisfies the 12-tester production requirement. What each is for, and the mistake of testing on the wrong one.</p>
     </a>
-    <a class="card" href="/debug-what-happens-not-target-api-36">
-      <div class="k"><span class="pill">War story</span> Play Console</div>
-      <h3>What if you miss the target API 36 deadline?</h3>
-      <p>Your live app stays up — you just can't ship updates. Exactly what's blocked, what isn't, and how to request an extension.</p>
-    </a>
-    <a class="card" href="/debug-play-billing-8-removed-apis-checklist">
-      <div class="k"><span class="pill">War story</span> Billing</div>
-      <h3>Play Billing 8: removed &amp; changed APIs checklist</h3>
-      <p>Grep your billing code against this list: what changed, what's gone, and the five things you don't need to touch.</p>
-    </a>
     <a class="card" href="/debug-target-api-level-36-requirement">
-      <div class="k"><span class="pill">War story</span> Play Console</div>
+      <div class="k"><span class="pill">Fix</span> Play Console</div>
       <h3>The target API 36 deadline (Aug 31)</h3>
-      <p>What the Android 16 requirement actually blocks, and the AGP/Gradle chain reaction one line sets off. From migrating ten apps.</p>
+      <p>What the Android 16 requirement actually blocks, and the AGP/Gradle chain reaction one line sets off. Plus what happens if you miss it.</p>
     </a>
     <a class="card" href="/debug-play-billing-library-8-migration">
-      <div class="k"><span class="pill">War story</span> Billing</div>
+      <div class="k"><span class="pill">Fix</span> Billing</div>
       <h3>Play Billing Library 8 migration</h3>
       <p>The one breaking change that touched every app: queryProductDetailsAsync now returns a result object, not a List.</p>
     </a>
     <a class="card" href="/debug-edge-to-edge-enforced-target-36">
-      <div class="k"><span class="pill">War story</span> UI</div>
+      <div class="k"><span class="pill">Fix</span> UI</div>
       <h3>Content hidden behind the status bar</h3>
       <p>Edge-to-edge is enforced on API 35/36. Enable it and consume window insets so your toolbar and buttons stop getting clipped.</p>
     </a>
     <a class="card" href="/debug-dependency-requires-compilesdk">
-      <div class="k"><span class="pill">War story</span> Gradle</div>
+      <div class="k"><span class="pill">Fix</span> Gradle</div>
       <h3>Requires compiling against a newer API</h3>
       <p>A library bump forced a compileSdk bump. What checkDebugAarMetadata enforces, and why raising compileSdk is safe.</p>
     </a>
     <a class="card" href="/debug-duplicate-meta-inf-packaging">
-      <div class="k"><span class="pill">War story</span> Build</div>
+      <div class="k"><span class="pill">Fix</span> Build</div>
       <h3>More than one file found with path META-INF/…</h3>
       <p>Two dependencies shipped the same metadata file. The packaging { resources { } } fix — and when not to pickFirst.</p>
     </a>
     <a class="card" href="/debug-gradle-out-of-memory-heap">
-      <div class="k"><span class="pill">War story</span> Gradle</div>
+      <div class="k"><span class="pill">Fix</span> Gradle</div>
       <h3>Gradle ran out of heap</h3>
       <p>"JVM heap space is exhausted." How to size org.gradle.jvmargs correctly instead of just cranking it to the max.</p>
     </a>
     <a class="card" href="/debug-cannot-fit-classes-single-dex">
-      <div class="k"><span class="pill">War story</span> Build</div>
+      <div class="k"><span class="pill">Fix</span> Build</div>
       <h3>Cannot fit classes in a single dex file</h3>
       <p>The 64K method-reference limit, when multidex is the fix, and why shrinking with R8 is often the better one.</p>
     </a>
     <a class="card" href="/debug-composable-invocations-context">
-      <div class="k"><span class="pill">War story</span> Compose</div>
+      <div class="k"><span class="pill">Fix</span> Compose</div>
       <h3>@Composable invocations can only happen from a @Composable</h3>
       <p>Why Compose rejects composable calls in onClick, coroutines and helpers — and the state-driven fix.</p>
     </a>
     <a class="card" href="/debug-aapt2-error-check-logs">
-      <div class="k"><span class="pill">War story</span> Resources</div>
+      <div class="k"><span class="pill">Fix</span> Resources</div>
       <h3>AAPT2 error: check logs for details</h3>
       <p>The message hides the real cause. How to surface the actual error line and fix the common culprits.</p>
     </a>
-    <a class="card" href="/debug-aab-english-only-language-split">
-      <div class="k"><span class="pill">War story</span> App Bundle</div>
-      <h3>My app shipped in English only</h3>
-      <p>Translations worked in debug but the released bundle served English. What I ruled out, the real cause, and the one-line fix.</p>
-    </a>
     <a class="card" href="/debug-real-admob-ids-in-testing">
-      <div class="k"><span class="pill">War story</span> AdMob</div>
+      <div class="k"><span class="pill">Fix</span> AdMob</div>
       <h3>Don't ship real AdMob IDs in a closed test</h3>
       <p>Closed-test taps on live ads are real traffic. Use demo units or test devices so you don't get flagged for invalid activity.</p>
     </a>
     <a class="card" href="/debug-kotlin-metadata-version-firebase-bom">
-      <div class="k"><span class="pill">War story</span> Gradle</div>
-      <h3>Firebase broke my build with a Kotlin error</h3>
+      <div class="k"><span class="pill">Fix</span> Gradle</div>
+      <h3>Kotlin version error after a Firebase update</h3>
       <p>What "incompatible version of Kotlin" means, why a Firebase BoM bump triggers it, and how to line the versions back up.</p>
     </a>
     <a class="card" href="/debug-inconsistent-jvm-target-compatibility">
-      <div class="k"><span class="pill">War story</span> Gradle</div>
+      <div class="k"><span class="pill">Fix</span> Gradle</div>
       <h3>Inconsistent JVM-target compatibility</h3>
-      <p>Gradle stopped my build because Java and Kotlin targeted different JVM versions. Why they drift, and the one-line toolchain fix.</p>
+      <p>Gradle stops the build because Java and Kotlin target different JVM versions. Why they drift, and the one-line toolchain fix.</p>
     </a>
     <a class="card" href="/debug-release-crash-proguard-r8-keep-rules">
-      <div class="k"><span class="pill">War story</span> Release build</div>
+      <div class="k"><span class="pill">Fix</span> Release build</div>
       <h3>Debug works, release crashes</h3>
-      <p>The release build crashed on launch while debug was fine. It was R8 stripping classes I use via reflection — and the keep rules that fixed it.</p>
+      <p>The release build crashes on launch while debug is fine. R8 may be stripping classes used via reflection — and the keep rules that fix it.</p>
     </a>
     <a class="card" href="/debug-duplicate-class-dependency-conflict">
-      <div class="k"><span class="pill">War story</span> Gradle</div>
+      <div class="k"><span class="pill">Fix</span> Gradle</div>
       <h3>"Duplicate class" found in modules</h3>
       <p>One new dependency pulled the same library in twice. How to find the two culprits and exclude the duplicate.</p>
     </a>
     <a class="card" href="/debug-install-failed-update-incompatible">
-      <div class="k"><span class="pill">War story</span> Install</div>
+      <div class="k"><span class="pill">Fix</span> Install</div>
       <h3>INSTALL_FAILED_UPDATE_INCOMPATIBLE</h3>
       <p>Android refused the install because the APK was signed with a different key than the copy on the device. Why, and the safe fixes.</p>
     </a>
     <a class="card" href="/debug-compose-preview-render-error">
-      <div class="k"><span class="pill">War story</span> Compose</div>
+      <div class="k"><span class="pill">Fix</span> Compose</div>
       <h3>@Preview fails but the app runs</h3>
       <p>The preview pane showed a render error while the app ran fine. Why previews break — ViewModels, context, real data — and the split that fixes it.</p>
     </a>
     <a class="card" href="/debug-default-firebaseapp-not-initialized">
-      <div class="k"><span class="pill">War story</span> Firebase</div>
+      <div class="k"><span class="pill">Fix</span> Firebase</div>
       <h3>Default FirebaseApp is not initialized</h3>
       <p>Firebase crashed on the first call. Usually the google-services plugin or config file is the missing piece — here's the checklist.</p>
     </a>
     <a class="card" href="/debug-manifest-merger-failed">
-      <div class="k"><span class="pill">War story</span> Manifest</div>
+      <div class="k"><span class="pill">Fix</span> Manifest</div>
       <h3>Manifest merger failed</h3>
-      <p>A library set the same attribute to a different value than my app. What the merged manifest is, and how tools:replace resolves it.</p>
+      <p>A library sets the same attribute to a different value than your app. What the merged manifest is, and how tools:replace resolves it.</p>
     </a>
     <a class="card" href="/debug-sdk-location-not-found">
-      <div class="k"><span class="pill">War story</span> Gradle</div>
+      <div class="k"><span class="pill">Fix</span> Gradle</div>
       <h3>SDK location not found</h3>
       <p>A fresh clone wouldn't build: local.properties never travels with the repo. Why that's correct, and the right way to fix it.</p>
     </a>
     <a class="card" href="/debug-cleartext-http-traffic-not-permitted">
-      <div class="k"><span class="pill">War story</span> Networking</div>
+      <div class="k"><span class="pill">Fix</span> Networking</div>
       <h3>Cleartext HTTP traffic not permitted</h3>
       <p>Android blocks plain HTTP by default. Why usesCleartextTraffic=true is the wrong fix, and how to scope it to a dev server.</p>
     </a>
     <a class="card" href="/debug-keystore-was-tampered-with-password-incorrect">
-      <div class="k"><span class="pill">War story</span> Signing</div>
+      <div class="k"><span class="pill">Fix</span> Signing</div>
       <h3>Keystore was tampered with</h3>
       <p>The scariest message in Android signing almost always just means a wrong password. How to tell which one, with keytool.</p>
     </a>
-    <a class="card" href="/debug-merge-resources-failed">
-      <div class="k"><span class="pill">War story</span> Resources</div>
-      <h3>mergeDebugResources failed</h3>
-      <p>The merge task fails because of one bad resource file — a name, some XML, a duplicate, or an image. How to find which and fix it.</p>
-    </a>
     <a class="card" href="/debug-kotlin-unresolved-reference">
-      <div class="k"><span class="pill">War story</span> Kotlin</div>
+      <div class="k"><span class="pill">Fix</span> Kotlin</div>
       <h3>Unresolved reference (not a typo)</h3>
       <p>The name exists but isn't visible: missing import, missing dependency, ungenerated code, or a stale sync. How to tell which.</p>
     </a>
@@ -422,137 +424,117 @@
       <p>Your phone won't show up for adb, or shows as unauthorized. A practical checklist to get it recognized for debugging.</p>
     </a>
     <a class="card" href="/debug-could-not-find-method-gradle">
-      <div class="k"><span class="pill">War story</span> Gradle</div>
+      <div class="k"><span class="pill">Fix</span> Gradle</div>
       <h3>Could not find method for arguments</h3>
       <p>Gradle rejects a method you use every day. Groovy vs Kotlin DSL, the wrong block, or an unapplied plugin — how to tell which.</p>
     </a>
-    <a class="card" href="/debug-program-type-already-present">
-      <div class="k"><span class="pill">War story</span> Build</div>
-      <h3>Program type already present</h3>
-      <p>The same class reached the dexer twice. How to find the two sources in your dependency graph and remove the collision.</p>
-    </a>
     <a class="card" href="/debug-kotlin-type-mismatch-nullable">
-      <div class="k"><span class="pill">War story</span> Kotlin</div>
+      <div class="k"><span class="pill">Fix</span> Kotlin</div>
       <h3>Type mismatch: String? vs String</h3>
       <p>Null safety doing its job: a nullable value can't go where non-null is required. The right fixes — and why not to use !!.</p>
     </a>
     <a class="card" href="/debug-namespace-not-specified">
-      <div class="k"><span class="pill">War story</span> Gradle</div>
+      <div class="k"><span class="pill">Fix</span> Gradle</div>
       <h3>Namespace not specified</h3>
       <p>After an AGP upgrade the build demands a namespace it never needed before. What it is, and how to set or migrate it.</p>
     </a>
     <a class="card" href="/debug-network-on-main-thread-exception">
-      <div class="k"><span class="pill">War story</span> Threading</div>
+      <div class="k"><span class="pill">Fix</span> Threading</div>
       <h3>NetworkOnMainThreadException</h3>
       <p>Android crashes network calls on the UI thread. How to move the work off it with coroutines — not a StrictMode override.</p>
     </a>
     <a class="card" href="/debug-need-theme-appcompat">
-      <div class="k"><span class="pill">War story</span> Theming</div>
+      <div class="k"><span class="pill">Fix</span> Theming</div>
       <h3>You need a Theme.AppCompat theme</h3>
       <p>An AppCompat activity crashes on a non-AppCompat theme. How to point the activity or app at the right parent theme.</p>
     </a>
     <a class="card" href="/debug-default-activity-not-found">
-      <div class="k"><span class="pill">War story</span> Manifest</div>
+      <div class="k"><span class="pill">Fix</span> Manifest</div>
       <h3>Default Activity not found</h3>
       <p>Android Studio won't run the app. A missing launcher intent-filter, an unmerged manifest, or a stale IDE — how to fix each.</p>
     </a>
     <a class="card" href="/debug-classnotfoundexception-didnt-find-class">
-      <div class="k"><span class="pill">War story</span> Runtime</div>
+      <div class="k"><span class="pill">Fix</span> Runtime</div>
       <h3>ClassNotFoundException at runtime</h3>
       <p>Compiled fine, crashed on launch. Missing multidex, an R8-stripped class, or a wrong manifest name — the triage question that names it.</p>
     </a>
     <a class="card" href="/debug-securityexception-permission-denial">
-      <div class="k"><span class="pill">War story</span> Permissions</div>
+      <div class="k"><span class="pill">Fix</span> Permissions</div>
       <h3>SecurityException: Permission Denial</h3>
       <p>Declaring a permission isn't enough since Android 6. How the runtime request flow works — declare, check, request, then act.</p>
     </a>
-    <a class="card" href="/debug-production-rejected-testers-not-using-app">
-      <div class="k"><span class="pill">War story</span> Play Console</div>
-      <h3>Rejected after 14 days — testing wasn't real</h3>
-      <p>Full term, 12 testers, still rejected. Often not a code problem: testers opted in but never used the app. Fix the engagement.</p>
-    </a>
     <a class="card" href="/debug-version-code-already-used">
-      <div class="k"><span class="pill">War story</span> Play Console</div>
+      <div class="k"><span class="pill">Fix</span> Play Console</div>
       <h3>Version code already used</h3>
       <p>Upload bounced. Every build needs a higher versionCode than any you've sent — even to deleted tracks. Bump it, then automate it.</p>
     </a>
     <a class="card" href="/debug-app-content-declarations-incomplete">
-      <div class="k"><span class="pill">War story</span> Play Console</div>
+      <div class="k"><span class="pill">Fix</span> Play Console</div>
       <h3>App content declarations incomplete</h3>
       <p>The build was fine but publish stayed blocked. Data safety, privacy policy, target audience, ads — how to clear each.</p>
     </a>
     <a class="card" href="/debug-lint-vital-release-aborted">
-      <div class="k"><span class="pill">War story</span> Build</div>
+      <div class="k"><span class="pill">Fix</span> Build</div>
       <h3>lintVitalRelease aborted the build</h3>
       <p>Release runs a stricter lint that debug never does. How to find the fatal issue in the report — and why not to switch it off.</p>
     </a>
     <a class="card" href="/debug-install-failed-insufficient-storage">
-      <div class="k"><span class="pill">War story</span> Install</div>
+      <div class="k"><span class="pill">Fix</span> Install</div>
       <h3>INSTALL_FAILED_INSUFFICIENT_STORAGE</h3>
       <p>Install failed for lack of space with gigabytes free. What "space" really means here, and how to clear it on an emulator.</p>
     </a>
     <a class="card" href="/debug-admob-invalid-traffic-suspended">
-      <div class="k"><span class="pill">War story</span> Monetization</div>
+      <div class="k"><span class="pill">Fix</span> Monetization</div>
       <h3>AdMob suspended for invalid traffic</h3>
       <p>Usually self-inflicted: testing with real ad IDs, self-clicks, or asking users to click. How to stop causing it — and appeal.</p>
     </a>
     <a class="card" href="/debug-could-not-resolve-dependency">
-      <div class="k"><span class="pill">War story</span> Gradle</div>
+      <div class="k"><span class="pill">Fix</span> Gradle</div>
       <h3>Could not resolve a dependency</h3>
       <p>Gradle couldn't find or download a library. Missing repository, typo'd coordinates, a non-existent version, or a network block.</p>
     </a>
     <a class="card" href="/debug-google-services-json-package-mismatch">
-      <div class="k"><span class="pill">War story</span> Firebase</div>
+      <div class="k"><span class="pill">Fix</span> Firebase</div>
       <h3>google-services.json package mismatch</h3>
       <p>"No matching client found for package name." The Firebase config and your applicationId disagree — often a debug suffix.</p>
     </a>
-    <a class="card" href="/debug-keystore-file-not-found-signing">
-      <div class="k"><span class="pill">War story</span> Signing</div>
-      <h3>Keystore file not found for signing</h3>
-      <p>Gradle looked for the keystore and nothing was there. Fix the path, supply it to CI, and keep secrets out of the repo.</p>
-    </a>
-    <a class="card" href="/debug-cannot-fit-requested-classes-dex">
-      <div class="k"><span class="pill">War story</span> Build</div>
-      <h3>Cannot fit classes in a single dex</h3>
-      <p>One more library pushed you past the 64K method limit. How multidex lifts the ceiling — and how to trim the count.</p>
-    </a>
     <a class="card" href="/debug-calledfromwrongthreadexception">
-      <div class="k"><span class="pill">War story</span> Threading</div>
+      <div class="k"><span class="pill">Fix</span> Threading</div>
       <h3>Touched a view from the wrong thread</h3>
       <p>Only the main thread can touch views. How to get back onto it with a coroutine, runOnUiThread, or a Handler.</p>
     </a>
     <a class="card" href="/debug-ssl-handshake-certpath-failed">
-      <div class="k"><span class="pill">War story</span> Networking</div>
+      <div class="k"><span class="pill">Fix</span> Networking</div>
       <h3>SSL handshake: trust anchor not found</h3>
       <p>The cert chain didn't validate on device — a missing intermediate, a private CA, or an old device. The right fix, not disabling TLS.</p>
     </a>
     <a class="card" href="/debug-anr-application-not-responding">
-      <div class="k"><span class="pill">War story</span> Performance</div>
+      <div class="k"><span class="pill">Fix</span> Performance</div>
       <h3>ANR — Application Not Responding</h3>
       <p>No crash, just a freeze. What blocks the main thread past the limit, how to read the ANR trace, and how to move the work off the UI thread.</p>
     </a>
     <a class="card" href="/debug-resources-notfoundexception">
-      <div class="k"><span class="pill">War story</span> Resources</div>
+      <div class="k"><span class="pill">Fix</span> Resources</div>
       <h3>Resources$NotFoundException at runtime</h3>
       <p>Compiled clean, crashed on a device. Resource shrinking, a vector on old APIs, or a missing config variant — and how to tell which.</p>
     </a>
     <a class="card" href="/debug-inflateexception-binary-xml">
-      <div class="k"><span class="pill">War story</span> Layouts</div>
+      <div class="k"><span class="pill">Fix</span> Layouts</div>
       <h3>InflateException: Binary XML file line #N</h3>
       <p>The top line says where, not why. How to read down to the real "Caused by" — theme, a vector, or a missing custom-view constructor.</p>
     </a>
     <a class="card" href="/debug-fileuriexposedexception-fileprovider">
-      <div class="k"><span class="pill">War story</span> Sharing</div>
+      <div class="k"><span class="pill">Fix</span> Sharing</div>
       <h3>FileUriExposedException sharing a file</h3>
       <p>Android blocks file:// URIs across apps since Android 7. The right fix — a FileProvider and a content:// URI with a read grant.</p>
     </a>
     <a class="card" href="/debug-transactiontoolargeexception">
-      <div class="k"><span class="pill">War story</span> IPC</div>
+      <div class="k"><span class="pill">Fix</span> IPC</div>
       <h3>TransactionTooLargeException</h3>
       <p>The Binder buffer is ~1MB and shared. Passing a big list via Intent or saving it in onSaveInstanceState overflows it — pass a reference instead.</p>
     </a>
     <a class="card" href="/debug-badtokenexception-unable-to-add-window">
-      <div class="k"><span class="pill">War story</span> Lifecycle</div>
+      <div class="k"><span class="pill">Fix</span> Lifecycle</div>
       <h3>BadTokenException: Unable to add window</h3>
       <p>A dialog shown on an Activity that's already gone. Use an Activity context, guard async UI, and tie dialogs to the lifecycle.</p>
     </a>
@@ -572,8 +554,6 @@
     <p>Every one of these started as a chore I hit while building and publishing my own Android apps — pasting a hex into a <code>Color(0xFF…)</code> literal, checking whether a color passed contrast, working out which Kotlin version a Compose compiler wants. Instead of searching each time, I turned them into small single-purpose pages that load fast, run entirely in your browser, and never ask you to sign in. New tools land here as I build them.</p>
   </section>
 
-  <!-- ADSENSE SLOT (end) -->
-  <div class="adslot">Ad slot — insert your AdSense unit here</div>
 
 </main>
 

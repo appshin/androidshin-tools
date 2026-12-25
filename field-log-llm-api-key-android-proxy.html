@@ -7,11 +7,11 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Field log: calling an LLM from an Android app without shipping your API key | Mr.AndroidShin</title>
-<meta name="description" content="Hardcoding an AI provider key in your app ships it to every user who decompiles the APK. The near-miss that taught me to route every LLM call through a server proxy — why buildConfigField isn't safe, and the Firebase Functions pattern I use instead.">
+<title>Calling an LLM from an Android app without shipping your API key | Mr.AndroidShin</title>
+<meta name="description" content="Hardcoding an AI provider key in your app ships it to every user who decompiles the APK. Why buildConfigField isn't safe, and how to route every LLM call through a server proxy with Firebase Functions instead.">
 <meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://androidshin.dev/field-log-llm-api-key-android-proxy">
-<meta property="og:title" content="Field log: calling an LLM from Android without shipping your API key">
+<meta property="og:title" content="Calling an LLM from Android without shipping your API key">
 <meta property="og:description" content="Why a key in buildConfigField ends up in the APK, and the server-proxy pattern that keeps it out of users' hands.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,9 +61,10 @@
 </header>
 
 <main class="wrap">
-  <p class="eyebrow">Field log · Security · AI</p>
+  <p class="eyebrow">In depth · Security · AI</p>
   <h1>Calling an LLM from Android without shipping your API key</h1>
-  <p class="lede">I build a lot of apps that talk to an AI model, and there's a mistake I made early that could have cost me real money: putting the provider's API key inside the app. It felt safe because it was "in the build config." It wasn't safe at all. Here's why, and the pattern I use now.</p>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-31">July 31, 2026</time></p>
+  <p class="lede">Apps that talk to an AI model invite one expensive mistake: putting the provider's API key inside the app. It feels safe because it's "in the build config." It isn't safe at all. Here's why, and the pattern to use instead.</p>
 
   <p>If your app calls an AI API — a chat companion, a tutor, an image describer — something in that request has to authenticate with the provider. The tempting shortcut is to drop the key into your Gradle config and read it from <code>BuildConfig</code> at runtime. It compiles, it works, and it quietly hands your secret to anyone who downloads the app.</p>
 
@@ -78,14 +79,14 @@ callProvider(key, prompt)</pre>
   <p>The problem is that <code>BuildConfig</code> constants are compiled into the APK as plain values. Anyone can pull your app from the store, run a standard decompiler, and read that string in a couple of minutes. There's no obfuscation setting that fixes this — the app has to have the key in a usable form to use it, so the key is extractable, full stop. Once it's out, someone can burn through your quota, run up a bill in your name, or abuse the provider under your account. This isn't theoretical; scanning APKs for leaked keys is an automated hobby for a lot of people.</p>
 
   <div class="callout">
-    <p><b>The rule I wish I'd started with:</b> a secret that ships inside the app is not a secret. If the client can read it, so can an attacker. The only place an AI provider key belongs is on a server you control — never in the APK, never in <code>BuildConfig</code>, never in a committed file.</p>
+    <p><b>The rule to start with:</b> a secret that ships inside the app is not a secret. If the client can read it, so can an attacker. The only place an AI provider key belongs is on a server you control — never in the APK, never in <code>BuildConfig</code>, never in a committed file.</p>
   </div>
 
   <h2>The fix: put a thin proxy between the app and the provider</h2>
   <p>The pattern is simple. Your app never talks to the AI provider directly. Instead it calls <i>your</i> endpoint, and that endpoint — running on a server, holding the real key — forwards the request to the provider and streams back the response. The key lives only in the server's environment.</p>
 <pre>Android app  ──►  your endpoint (holds the key)  ──►  AI provider
              ◄──  response                        ◄──</pre>
-  <p>I use Firebase Cloud Functions for this because it slots into the Firebase stack these apps already use, but the shape is the same on any serverless platform. The function reads the key from its environment config (not from code), calls the provider, and returns the result:</p>
+  <p>Firebase Cloud Functions is a natural fit if your app already uses the Firebase stack, but the shape is the same on any serverless platform. The function reads the key from its environment config (not from code), calls the provider, and returns the result:</p>
 <pre>// Cloud Function (sketch)
 export const chat = onCall(async (req) => {
   const key = process.env.AI_API_KEY;      // server-side only
@@ -111,12 +112,12 @@ val result = functions
   <h2>If you've already shipped a key</h2>
   <p>The uncomfortable but necessary steps, in order: <b>revoke the exposed key immediately</b> in the provider's console — assume it's compromised the moment it shipped. Generate a new one and put it only in your server environment. Move the call behind a proxy as above. Then release an app update that talks to the proxy instead of the provider. Revoking first is the important part; the leaked key can be abused for as long as it stays valid, and there's no way to claw it back out of the APKs already on people's phones.</p>
 
-  <p>The lesson cost me nothing in the end only because I caught it before it mattered. The fix is not much more work than the shortcut — a small function and one changed call site — and it converts "a secret every user can read" into "a secret only my server holds." For anything that costs money per request, that's not optional.</p>
+  <p>The fix is not much more work than the shortcut — a small function and one changed call site — and it converts "a secret every user can read" into "a secret only the server holds." For anything that costs money per request, that's not optional.</p>
 
   <p class="note">Platform APIs and pricing evolve; treat the code here as illustrative sketches, and follow your AI provider's and cloud platform's current security guidance for production use.</p>
 
   <div class="related">
-    <p>Related: <a href="/jwt-decoder">JWT decoder</a> · <a href="/field-log-admob-low-revenue-volume">My AdMob revenue looked broken</a> · <a href="/field-log-target-api-36-ten-apps">Migrating 10 apps to target API 36</a></p>
+    <p>Related: <a href="/jwt-decoder">JWT decoder</a> · <a href="/field-log-admob-low-revenue-volume">My AdMob revenue looked broken</a> · <a href="/field-log-target-api-36-ten-apps">Migrating several apps to target API 36</a></p>
   </div>
 </main>
 

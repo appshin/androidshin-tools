@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Gradle</p>
   <h1>Gradle "Out of memory" / "JVM heap space is exhausted"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-20">July 20, 2026</time></p>
 
-  <p>One of my larger projects started failing builds intermittently — fine one run, dead the next with a heap error, then a slow "expiring daemon" message. Intermittent memory failures are the worst kind because they feel random, but the cause is boringly consistent: the Gradle daemon's JVM simply doesn't have enough heap for what the build is asking of it.</p>
+  <p>Larger projects can start failing builds intermittently — fine one run, dead the next with a heap error, then a slow "expiring daemon" message. Intermittent memory failures feel random, but the usual cause is consistent: the Gradle daemon's JVM doesn't have enough heap for what the build is asking of it.</p>
 
   <div class="callout">
     <p><b>The short version:</b> the Gradle daemon runs in a JVM with a fixed maximum heap. A big project (lots of modules, R8, annotation processing) can exceed it. Give the daemon more heap via <code>org.gradle.jvmargs</code> in <code>gradle.properties</code> — but size it sensibly, don't just set it to your whole machine's RAM.</p>

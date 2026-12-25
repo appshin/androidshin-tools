@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Networking</p>
   <h1>"Cleartext HTTP traffic not permitted"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-17">July 17, 2026</time></p>
 
-  <p>I pointed an app at a local test server, ran it, and every request failed instantly — before it even left the device. The URL was fine, the server was up, and the same address worked in a browser. The difference was one letter: my URL started with <code>http://</code>, and modern Android refuses to send that by default.</p>
+  <p>Point an app at a local test server over plain HTTP and every request fails instantly — before it even leaves the device. The URL is right, the server is up, and the same address works in a browser. The difference is one letter: the URL starts with <code>http://</code>, and modern Android refuses to send that by default.</p>
 
   <div class="callout">
     <p><b>The short version:</b> since API 28, Android blocks unencrypted HTTP unless you explicitly allow it. Use <code>https://</code> wherever you can. If you truly need plain HTTP — a local dev server, for instance — allow it for <b>that host only</b> via a network security config, not globally.</p>

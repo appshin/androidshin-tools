@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Debugging log: "Your app must target Android 16 (API 36)" — the Aug 31, 2026 Play deadline | Mr.AndroidShin</title>
-<meta name="description" content="Google Play now requires app updates to target API level 36 (Android 16) from August 31, 2026. What the requirement actually blocks, why bumping targetSdk drags in AGP 8.9 and Gradle, and the exact steps I used across ten apps.">
+<meta name="description" content="Google Play requires app updates to target API level 36 (Android 16) from August 31, 2026. What the requirement blocks, what happens if you miss the deadline, how to request an extension, and why bumping targetSdk drags in AGP 8.9 and Gradle.">
 <meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://androidshin.dev/debug-target-api-level-36-requirement">
 <meta property="og:title" content="Debugging log: the target API level 36 (Android 16) Play deadline">
@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Play Console</p>
   <h1>"Your app must target Android 16 (API 36)" — the Aug 31 deadline</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-28">July 28, 2026</time> · Updated <time datetime="2026-12-25">December 25, 2026</time></p>
 
-  <p>I got the same Play Console notice on ten apps at once: an update can't be submitted unless it targets a recent enough Android version. The wording is bureaucratic, but the effect is concrete and dated — and once I started fixing it, a single one-line change quietly turned into a build-system upgrade. Here's what the requirement actually means and the chain reaction it sets off.</p>
+  <p>Play Console warns that an update can't be submitted unless it targets a recent enough Android version. The wording is bureaucratic, but the effect is concrete and dated — and a single one-line change can turn into a build-system upgrade. Here's what the requirement means, what happens if you miss it, and the chain reaction it sets off.</p>
 
   <div class="callout">
     <p><b>The short version:</b> from <b>August 31, 2026</b>, new apps and app <i>updates</i> must target <b>API level 36 (Android 16)</b> to be submitted to Google Play. It does <i>not</i> pull your live app from the store — it only blocks new uploads. Bumping <code>targetSdk</code> to 36 also requires <code>compileSdk</code> 36, which requires AGP 8.9+, which requires a newer Gradle. Plan for the whole chain, not just one number.</p>
@@ -85,7 +86,7 @@
   <p>If only it stopped there. The moment you set <code>compileSdk = 36</code>, the build wants tooling new enough to know about Android 16.</p>
 
   <h2>The chain reaction</h2>
-  <p>Across every project I touched, the same dependencies had to move together:</p>
+  <p>These dependencies generally have to move together:</p>
   <ul>
     <li><b>compileSdk 36</b> needs <b>Android Gradle Plugin 8.9.0+</b>. Older AGP simply doesn't recognize the API level. If you're on 8.6 or 8.7, you're bumping.</li>
     <li><b>AGP 8.9</b> needs a newer <b>Gradle</b> (8.11.1+). Update <code>gradle-wrapper.properties</code> or the build fails with a version-compatibility message.</li>
@@ -96,15 +97,38 @@
   <p>None of these is hard individually. The trap is expecting a one-line edit and getting a version-matrix puzzle. Do them in the order above and each error message points at the next step.</p>
 
   <h2>Behavior changes to actually test</h2>
-  <p>Targeting 36 opts your app into Android 16 behavior changes. The two that bit me most:</p>
+  <p>Targeting 36 opts your app into Android 16 behavior changes. Two are worth checking first:</p>
   <ul>
     <li><b>Edge-to-edge is enforced</b> — content draws behind the status and navigation bars unless you handle insets. If buttons end up under the system bars, that's this.</li>
     <li><b>Large-screen orientation override</b> — on screens ≥600dp, the system now ignores orientation and resizability restrictions for apps targeting 36. Good for tablets; worth checking your layouts don't assume portrait.</li>
   </ul>
 
   <div class="callout">
-    <p>Bump the <code>versionCode</code> with every rebuild before you upload — it's the easiest step to forget when you're batching ten apps, and Play rejects a duplicate version code immediately.</p>
+    <p>Bump the <code>versionCode</code> with every rebuild before you upload — it's the easiest step to forget when you're batching several apps, and Play rejects a duplicate version code immediately.</p>
   </div>
+
+  <h2>What happens if you miss the deadline</h2>
+  <h3>What does not happen</h3>
+  <ul>
+    <li><b>Your app is not removed from the Play Store.</b> The version you already published stays up.</li>
+    <li><b>Existing users keep the app.</b> Nobody's install is revoked, and the app keeps working.</li>
+    <li><b>New users can still install it</b> — with one caveat about device visibility below.</li>
+    <li><b>You are not banned or penalized.</b> Missing a target-API deadline is a publishing restriction, not a policy strike against your account.</li>
+  </ul>
+
+  <h3>What does happen</h3>
+  <p>The consequence is specific and it's all about <i>shipping changes</i>:</p>
+  <ul>
+    <li><b>You can't submit updates.</b> After the deadline, uploading a new release that targets an API level below the requirement is blocked at the Play Console. Bug fix, new feature, security patch — all of it is frozen until you comply.</li>
+    <li><b>New app submissions are blocked too.</b> A brand-new app must target the current requirement from day one.</li>
+  </ul>
+  <p>So the real cost of missing the date isn't losing your app — it's losing your ability to <i>maintain</i> it. For an app you're done with, that might be acceptable. For anything you still touch, it's a hard stop on your release pipeline.</p>
+
+  <h2>How to buy time: the extension</h2>
+  <p>If the deadline is genuinely going to catch you, look in the Play Console for the option to <b>request a deadline extension</b>. Google has historically offered a short grace window (often into early November) that you can request per app. It's not automatic and it's not forever, but it converts a hard wall into a few more weeks — enough to do the migration properly instead of in a panic. Request it before the date, not after.</p>
+
+  <h2>The separate "visibility" rule people confuse with this</h2>
+  <p>There's a related-but-different rule worth untangling, because it causes a lot of confusion. To keep an app <b>discoverable and installable on the newest devices</b>, it generally needs to target within a couple of API levels of the latest. An app that falls too far behind can stop being offered to users on the very newest Android versions, even though it stays available to everyone else. This is a gradual visibility effect, not the same thing as the hard upload block — but both push in the same direction: keep your target level current.</p>
 
   <p class="note">This touches Play policy and dates that can change; check the current requirement in the Play Console before your final upload.</p>
 

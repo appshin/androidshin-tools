@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Build</p>
   <h1>"Cannot fit requested classes in a single dex file"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-19">July 19, 2026</time> · Updated <time datetime="2026-12-25">December 25, 2026</time></p>
 
-  <p>One afternoon I added a couple of libraries to an app that had been building fine for months, hit run, and the build died at the dex step with a number I recognized instantly: 65536. That figure is the fingerprint of one of Android's oldest gotchas — the 64K method-reference limit — and the fix depends entirely on <i>why</i> you crossed it.</p>
+  <p>Adding a library or two can push a build that worked fine over a hard limit, and it fails at the dex step with a telling number: 65,536. That figure is the fingerprint of one of Android's oldest gotchas — the 64K method-reference limit — and the fix depends on <i>why</i> the app crossed it.</p>
 
   <div class="callout">
     <p><b>The short version:</b> a single <code>.dex</code> file can reference at most 65,536 methods. Your app plus all its transitive dependencies pushed past that. If your <code>minSdk</code> is 21 or higher, enabling multidex is trivial (often automatic); either way, the cleaner long-term fix is usually to <i>shrink</i> the method count with R8 rather than just splitting into more dex files.</p>
@@ -121,6 +122,13 @@ Execution failed for task ':app:mergeDexDebug'.
     <li><b>Check you edited the right module</b> — <code>multiDexEnabled</code> goes in the app module, not a library module.</li>
     <li><b>Pre-21 crash on launch?</b> You enabled multidex but skipped the <code>MultiDex.install</code> / <code>MultiDexApplication</code> step.</li>
     <li><b>Still ballooning?</b> Run a dependency report and look for one artifact contributing most of the references before reaching for more dex files.</li>
+  </ul>
+
+  <h2>How to see what's eating the budget</h2>
+  <ul>
+    <li><b>APK Analyzer</b> in Android Studio breaks down method counts per package, so you can see which library dominates.</li>
+    <li><b>Check your dependency tree</b> for heavy transitive SDKs you didn't add directly.</li>
+    <li><b>Confirm R8 is on for release</b> — a debug-only measurement overstates the count because debug doesn't shrink.</li>
   </ul>
 
   <p class="note">Version numbers above are examples — check for the current multidex release when you add it.</p>

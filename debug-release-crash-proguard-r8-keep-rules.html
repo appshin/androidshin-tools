@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Debugging log: debug works, release crashes — the R8 keep-rule trap | Mr.AndroidShin</title>
-<meta name="description" content="The app ran perfectly in debug and crashed on launch in the release build. The cause was R8 stripping and renaming classes I only touch through reflection (Gson, serialization). What broke, how to read the crash, and the keep rules that fixed it.">
+<meta name="description" content="The app runs perfectly in debug and crashes on launch in the release build. A common cause is R8 stripping and renaming classes only touched through reflection (Gson, serialization). What breaks, how to read the crash, and the keep rules that fix it.">
 <meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://androidshin.dev/debug-release-crash-proguard-r8-keep-rules">
 <meta property="og:title" content="Debugging log: debug works, release crashes — the R8 keep-rule trap">
@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Release build</p>
   <h1>It works in debug and crashes in release — the R8 keep-rule trap</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-07">July 7, 2026</time></p>
 
-  <p>The app ran flawlessly all through development. Then I built the release version, installed it, and it crashed on the first screen that loaded data. Same code, same device — only the build type changed. This is one of the most common "but it worked yesterday" traps in Android, and it almost always comes down to one thing: <b>R8</b>.</p>
+  <p>An app can run flawlessly all through development, then crash in the release version on the first screen that loads data. Same code, same device — only the build type changed. This is one of the most common "but it worked yesterday" traps in Android, and it very often comes down to one thing: <b>R8</b>.</p>
 
   <div class="callout">
     <p><b>The short version:</b> release builds run R8 (code shrinking + obfuscation). It removes code it thinks is unused and renames what's left. Anything you reach by <b>reflection</b> — Gson/Moshi models, serialization, class names loaded by string — gets stripped or renamed, and crashes. The fix is to add <b>keep rules</b> for exactly those pieces.</p>
@@ -82,7 +83,7 @@ com.google.gson.JsonSyntaxException / NullPointerException
   <p>Two tell-tale signs: a <code>ClassNotFoundException</code>/<code>NoSuchMethodException</code> for something you know exists, or a data model that parses to an object with <b>all fields null</b>. The second one is sneaky — it doesn't crash immediately; R8 renamed the fields, so Gson can't match the JSON keys, and everything comes back empty.</p>
 
   <h2>The fix: keep rules</h2>
-  <p>Tell R8 to leave the reflected pieces alone in your <code>proguard-rules.pro</code>. A few of the ones that saved me:</p>
+  <p>Tell R8 to leave the reflected pieces alone in your <code>proguard-rules.pro</code>. A few common ones:</p>
 
   <h3>Keep your data models</h3>
 <pre># Models parsed by Gson/Moshi — keep names and fields intact

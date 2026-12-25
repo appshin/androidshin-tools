@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Firebase</p>
   <h1>"Default FirebaseApp is not initialized in this process"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-13">July 13, 2026</time></p>
 
-  <p>I wired up a Firebase feature, ran the app, and it crashed on the first Firebase call with a message telling me to <code>call FirebaseApp.initializeApp(Context) first</code>. The confusing part: I never call that anywhere, and Firebase samples don't either. That's because it's normally supposed to happen <b>automatically</b> — and when it doesn't, one specific piece is missing.</p>
+  <p>The app crashes on its first Firebase call with a message telling you to <code>call FirebaseApp.initializeApp(Context) first</code>. The confusing part: most Firebase samples never call that. It's normally supposed to happen <b>automatically</b> — and when it doesn't, one specific piece is usually missing.</p>
 
   <div class="callout">
     <p><b>The short version:</b> Firebase auto-initializes from your <code>google-services.json</code> via the <code>google-services</code> Gradle plugin. If the plugin isn't applied, or the JSON is missing or in the wrong place, that automatic setup never runs — so the "default app" doesn't exist when you call it.</p>
@@ -114,7 +115,7 @@ FirebaseApp.initializeApp(Context) first.</pre>
   <p class="note">Package names and IDs above are placeholders — use your own project's values.</p>
 
   <div class="related">
-    <p>Related: <a href="/debug-kotlin-metadata-version-firebase-bom">Firebase broke my build with a Kotlin error</a> · <a href="/debug-manifest-merger-failed">Manifest merger failed</a></p>
+    <p>Related: <a href="/debug-kotlin-metadata-version-firebase-bom">Kotlin version error after a Firebase update</a> · <a href="/debug-manifest-merger-failed">Manifest merger failed</a></p>
   </div>
 </main>
 

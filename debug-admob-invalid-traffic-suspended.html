@@ -4,11 +4,11 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538545944696357" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Debugging log: AdMob suspended my account for "invalid traffic" | Mr.AndroidShin</title>
+<title>AdMob account suspended for "invalid traffic": causes and fixes | Mr.AndroidShin</title>
 <meta name="description" content="AdMob flagged invalid traffic and suspended ad serving. Usually it's not sabotage — it's testing with real ad unit IDs, tapping your own ads, or asking users to click. What counts as invalid traffic, how to stop causing it, and how an appeal works.">
 <meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://androidshin.dev/debug-admob-invalid-traffic-suspended">
-<meta property="og:title" content="Debugging log: AdMob suspended my account for 'invalid traffic'">
+<meta property="og:title" content="AdMob account suspended for 'invalid traffic': causes and fixes">
 <meta property="og:description" content="Usually self-inflicted: real ad IDs in testing, self-clicks, or asking users to click. How to stop and appeal.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,9 +59,10 @@
 
 <main class="wrap">
   <p class="eyebrow">Debugging log · Monetization</p>
-  <h1>AdMob suspended my account for "invalid traffic"</h1>
+  <h1>AdMob account suspended for "invalid traffic"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-10-29">October 29, 2026</time></p>
 
-  <p>One day the ads stopped and a message said my account was flagged for <b>invalid traffic</b> — ad serving limited or suspended. The instinct is to suspect a competitor or a bot attack, and occasionally that's real. But far more often, for a solo developer, the invalid traffic came from <i>us</i>: testing an ad-supported app the wrong way. This one is worth understanding before it happens, because prevention is far easier than appeal.</p>
+  <p>Ads stop serving and a message says the account is flagged for <b>invalid traffic</b> — ad serving limited or suspended. The instinct is to suspect a competitor or a bot attack, and occasionally that's real. But for a solo developer, a common source is the developer's own testing: running an ad-supported app with live ad units. This one is worth understanding before it happens, because prevention is far easier than appeal.</p>
 
   <div class="callout">
     <p><b>The short version:</b> "invalid traffic" means clicks or impressions Google's systems don't trust. The most common self-inflicted causes are testing with your <b>real</b> ad unit IDs, tapping your own ads, and asking users to click. Use test ads during development, never touch your own live ads, and never encourage clicks.</p>

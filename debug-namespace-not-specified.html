@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Gradle</p>
   <h1>"Namespace not specified" after an AGP upgrade</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-10-02">October 2, 2026</time></p>
 
-  <p>I bumped the Android Gradle Plugin on an older project, synced, and the build stopped with a flat demand for a <b>namespace</b> — something I'd never had to set before. The project had built for years without it. What changed is that newer AGP made explicit a value that used to be inferred quietly from the manifest, and now it wants you to state it.</p>
+  <p>Upgrade the Android Gradle Plugin on an older project, sync, and the build can stop with a flat demand for a <b>namespace</b> — something the project never needed before. What changed is that newer AGP made explicit a value that used to be inferred quietly from the manifest, and now it wants you to state it.</p>
 
   <div class="callout">
     <p><b>The short version:</b> AGP 8+ requires each module to declare a <code>namespace</code> in its <code>build.gradle</code>. It used to be taken from the <code>package</code> attribute in <code>AndroidManifest.xml</code>; now you set it in Gradle and remove it from the manifest. Android Studio can migrate it for you in one click.</p>

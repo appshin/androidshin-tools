@@ -60,6 +60,7 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Kotlin</p>
   <h1>"Unresolved reference" — when it isn't a typo</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-09-04">September 4, 2026</time></p>
 
   <p>Kotlin underlines a name in red and calls it an <b>unresolved reference</b>, but you can see the class or function right there, spelled correctly. When it's genuinely not a typo, the compiler is telling you it can't <i>find</i> the thing from where you're standing — and there are four everyday reasons for that, each with a different fix.</p>
 
@@ -86,7 +87,7 @@
   <p>Once the generated sources exist, the references resolve. If a Binding or a Room DAO is unresolved specifically, it's almost always this — build first, judge later.</p>
 
   <h2>Cause 4 — a stale IDE / Gradle sync</h2>
-  <p>Sometimes everything is declared correctly and the IDE just hasn't caught up. Its model of your project is out of date, so it can't see a dependency or generated class that really is there. Trigger a <b>Sync Project with Gradle Files</b>, and if that doesn't clear it, invalidate caches and restart. This is the "I changed nothing and it broke" case, and a sync is the reset button.</p>
+  <p>Sometimes everything is declared correctly and the IDE just hasn't caught up. Its model of your project is out of date, so it can't see a dependency or generated class that really is there. Trigger a <b>Sync Project with Gradle Files</b>, and if that doesn't clear it, invalidate caches and restart. This is the "nothing changed and it broke" case, and a sync is the reset button.</p>
 
   <div class="callout">
     <p>Order matters: check the import first (cheap), then the dependency, then build to generate code, then sync. Jumping straight to "invalidate caches" works often enough that people do it reflexively — but it hides which of the real causes it was, so you learn nothing for next time.</p>
@@ -103,7 +104,7 @@
   <p class="note">Package and library names above are placeholders — use your own.</p>
 
   <div class="related">
-    <p>Related: <a href="/debug-compose-preview-render-error">@Preview fails but the app runs</a> · <a href="/debug-kotlin-metadata-version-firebase-bom">Firebase broke my build with a Kotlin error</a></p>
+    <p>Related: <a href="/debug-compose-preview-render-error">@Preview fails but the app runs</a> · <a href="/debug-kotlin-metadata-version-firebase-bom">Kotlin version error after a Firebase update</a></p>
   </div>
 </main>
 

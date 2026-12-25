@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Debugging log: Play Billing Library 8 migration — the queryProductDetailsAsync callback change | Mr.AndroidShin</title>
-<meta name="description" content="Google Play requires Billing Library 8+ for updates after Aug 31, 2026. The one breaking change that touched every app I migrated: queryProductDetailsAsync now returns a QueryProductDetailsResult, not a List.">
+<meta name="description" content="Google Play requires Billing Library 8+ for updates after Aug 31, 2026. The main breaking change — queryProductDetailsAsync returns a QueryProductDetailsResult, not a List — plus a checklist of removed and unchanged APIs.">
 <meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://androidshin.dev/debug-play-billing-library-8-migration">
 <meta property="og:title" content="Debugging log: Play Billing Library 8 migration">
@@ -41,6 +41,7 @@
   p,li{color:#C7CDDA;margin:0 0 16px}
   ul,ol{padding-left:20px}li{margin-bottom:8px}
   code{font-family:var(--mono);background:var(--surface);border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-size:.88em;color:var(--accent)}
+  p code,li code{overflow-wrap:anywhere}
   pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-family:var(--mono);font-size:.9rem;color:#D7DCE6;line-height:1.55}
   .callout{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;background:var(--surface);padding:14px 16px;margin:18px 0}
   .callout p{margin:0;color:var(--text)}
@@ -62,9 +63,10 @@
 
 <main class="wrap">
   <p class="eyebrow">Debugging log · Billing</p>
-  <h1>Play Billing Library 8: the one change that touched every app</h1>
+  <h1>Play Billing Library 8 migration: what changed, what was removed</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-28">July 28, 2026</time> · Updated <time datetime="2026-12-25">December 25, 2026</time></p>
 
-  <p>Alongside the Android 16 deadline, Google Play also requires apps to use <b>Play Billing Library 8 or higher</b> for updates. I braced for a painful rewrite across seven apps with in-app purchases. It turned out to be far smaller than expected — in most projects a single callback and a version number. Here's the exact change so you can do it in minutes, not hours.</p>
+  <p>Alongside the Android 16 deadline, Google Play also requires apps to use <b>Play Billing Library 8 or higher</b> for updates. For an integration that is already on the modern <code>ProductDetails</code> API, the migration is small — often a single callback and a version number. Here's the exact change, followed by a checklist of what was removed and what you can leave alone.</p>
 
   <div class="callout">
     <p><b>The short version:</b> the breaking change that matters is <code>queryProductDetailsAsync</code>. Its callback used to hand you a <code>List&lt;ProductDetails&gt;</code>; in v8 it hands you a <code>QueryProductDetailsResult</code>, and you pull the list off it with <code>getProductDetailsList()</code>. Bump the dependency, fix that one call, and most integrations are done.</p>
@@ -105,7 +107,7 @@ client.queryProductDetailsAsync(params) { _, result -&gt;
   <p>That's the whole change in the common case. The <code>QueryProductDetailsResult</code> object also exposes an unfetched-products list if you want to detect product IDs that came back empty, but you don't need it to compile.</p>
 
   <h2>What you probably do NOT need to change</h2>
-  <p>This is where the time savings came from. If your integration is already modern (v6/v7 style), these were untouched in every app I migrated:</p>
+  <p>If your integration is already modern (v6/v7 style), these stay the same:</p>
   <ul>
     <li><code>enablePendingPurchases(PendingPurchasesParams…)</code> — the parameterized form is still correct. Only the old no-argument <code>enablePendingPurchases()</code> was removed.</li>
     <li><code>queryPurchasesAsync(QueryPurchasesParams, …)</code> — the params-object form is unchanged.</li>
@@ -114,11 +116,21 @@ client.queryProductDetailsAsync(params) { _, result -&gt;
   </ul>
 
   <h2>The removed APIs (only if you still use them)</h2>
-  <p>If your code is older, watch for these — they're gone in v8 and need replacing first: <code>querySkuDetailsAsync</code> (use <code>queryProductDetailsAsync</code>), <code>queryPurchaseHistoryAsync</code>, and the no-arg <code>enablePendingPurchases()</code>. If you're already on <code>ProductDetails</code>, you almost certainly don't touch any of these.</p>
+  <p>Search your project for each symbol below. If you hit any of them, replace it first — the code won't compile against v8. If you're already on <code>ProductDetails</code>, you almost certainly don't touch any of these.</p>
+  <table style="width:100%;border-collapse:collapse;margin:0 0 16px;font-size:.92rem;table-layout:fixed;overflow-wrap:anywhere">
+    <tr><th style="border:1px solid var(--line);padding:9px 11px;text-align:left">Removed API</th><th style="border:1px solid var(--line);padding:9px 11px;text-align:left">Replace with</th></tr>
+    <tr><td style="border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;color:#C7CDDA"><code>querySkuDetailsAsync</code> / <code>SkuDetails</code></td><td style="border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;color:#C7CDDA"><code>queryProductDetailsAsync</code> with <code>ProductDetails</code></td></tr>
+    <tr><td style="border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;color:#C7CDDA"><code>queryPurchaseHistoryAsync</code></td><td style="border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;color:#C7CDDA"><code>queryPurchasesAsync</code> (or drop it if you only needed current purchases)</td></tr>
+    <tr><td style="border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;color:#C7CDDA"><code>enablePendingPurchases()</code> (no arguments)</td><td style="border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;color:#C7CDDA"><code>enablePendingPurchases(PendingPurchasesParams…)</code></td></tr>
+    <tr><td style="border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;color:#C7CDDA">Old <code>launchBillingFlow</code> subscription-update fields (<code>setOldSkuPurchaseToken</code>, etc.)</td><td style="border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;color:#C7CDDA"><code>setOldPurchaseToken</code> + <code>setSubscriptionReplacementMode</code></td></tr>
+  </table>
 
   <div class="callout">
     <p>Billing is real money, so build a release and actually run a purchase and a restore on a device before you ship — a subscription upgrade, a consumable, and a restore-after-reinstall. A compile-clean migration is not the same as a tested one.</p>
   </div>
+
+  <h2>Before you call it done</h2>
+  <p>A compile-clean migration is not a tested migration, and this is real money. Build a release and actually run, on a device: a subscription purchase, a subscription upgrade/downgrade, a consumable purchase, and a restore after reinstall. The callback change is mechanical, but the only way to be sure your purchase flow still resolves products correctly is to watch a real one complete.</p>
 
   <p class="note">Library versions and Play requirements shift; confirm the current minimum billing version in the Play Console before uploading.</p>
 

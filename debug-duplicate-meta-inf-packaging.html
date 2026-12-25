@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Build</p>
   <h1>"More than one file found with OS independent path 'META-INF/…'"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-20">July 20, 2026</time></p>
 
-  <p>I added a networking library to a project that already had a couple of others, and the build got all the way to packaging before failing over a file I'd never heard of, buried in <code>META-INF</code>. The code was fine; two dependencies just happened to ship the same bookkeeping file, and the packager didn't know which one to keep.</p>
+  <p>The build gets all the way to packaging and then fails over an unfamiliar file buried in <code>META-INF</code>, often right after a networking or JSON library is added. The code is fine; two dependencies just happen to ship the same bookkeeping file, and the packager doesn't know which one to keep.</p>
 
   <div class="callout">
     <p><b>The short version:</b> two of your dependencies each include a file at the same path inside <code>META-INF/</code> (a license, a Kotlin module file, a service descriptor). The APK can only contain one copy, so packaging fails. Tell AGP how to resolve it in the <code>packaging { resources { } }</code> block — usually <code>pickFirst</code> or <code>excludes</code>.</p>

@@ -7,11 +7,11 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Field log: fighting engine vibration in a BLE brake-pedal sensor | Mr.AndroidShin</title>
-<meta name="description" content="Building a Bluetooth motion sensor that detects brake presses in a running car sounds simple until the engine's own vibration triggers false detections. The real story of tuning a BrakeDetector against noise — thresholds, mounting, and why I stopped trusting raw acceleration.">
+<title>Fighting engine vibration in a BLE brake-pedal sensor | Mr.AndroidShin</title>
+<meta name="description" content="A Bluetooth motion sensor that detects brake presses in a running car sounds simple until the engine's own vibration triggers false detections. Thresholds, mounting, and why orientation beats raw acceleration.">
 <meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://androidshin.dev/field-log-ble-brake-sensor-engine-vibration">
-<meta property="og:title" content="Field log: fighting engine vibration in a BLE brake-pedal sensor">
+<meta property="og:title" content="Fighting engine vibration in a BLE brake-pedal sensor">
 <meta property="og:description" content="Why a running engine breaks naive brake detection, and the signal-processing and mounting changes that finally made it reliable.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,42 +61,43 @@
 </header>
 
 <main class="wrap">
-  <p class="eyebrow">Field log · Hardware · BLE</p>
+  <p class="eyebrow">In depth · Hardware · BLE</p>
   <h1>Fighting engine vibration in a BLE brake-pedal sensor</h1>
-  <p class="lede">The idea was simple: strap a Bluetooth motion sensor to the brake pedal, detect when it's pressed, and log it as evidence. The idea stayed simple for exactly as long as the engine was off. This is the log of everything between "it works on my desk" and "it works in a running car."</p>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-28">July 28, 2026</time></p>
+  <p class="lede">The idea is simple: strap a Bluetooth motion sensor to the brake pedal, detect when it's pressed, and log it. It stays simple for exactly as long as the engine is off. This article covers the gap between "it works on a desk" and "it works in a running car."</p>
 
-  <p>The goal of the project was to record brake-pedal activity during unintended-acceleration incidents — a small BLE inertial sensor on the pedal, an Android app listening over Bluetooth Low Energy, and a timeline that could later be exported as a report. On a desk, detecting a "press" is almost embarrassingly easy: the sensor tilts and accelerates, you threshold the magnitude, done. Then you put it in a car, start the engine, and every naive assumption you made falls apart at once.</p>
+  <p>The setup is a small BLE inertial sensor on the pedal, an Android app listening over Bluetooth Low Energy, and a timeline of brake-pedal activity that can be exported as a report. On a desk, detecting a "press" is almost embarrassingly easy: the sensor tilts and accelerates, you threshold the magnitude, done. In a car with the engine running, those naive assumptions fall apart at once.</p>
 
   <h2>The problem: a running engine never sits still</h2>
-  <p>An idling engine transmits a constant, surprisingly strong vibration through the entire cabin, including the pedal. To an accelerometer, that vibration looks like a continuous stream of small accelerations in every axis. My first detector — threshold the acceleration magnitude, fire on a spike — turned into a machine gun of false positives the moment the engine turned over. The sensor couldn't tell "the driver pressed the pedal" apart from "the engine is running," because both produce acceleration. The signal I wanted was buried under a noise floor that only existed in the exact environment the device is meant for.</p>
+  <p>An idling engine transmits a constant, surprisingly strong vibration through the entire cabin, including the pedal. To an accelerometer, that vibration looks like a continuous stream of small accelerations in every axis. The naive detector — threshold the acceleration magnitude, fire on a spike — produces a stream of false positives the moment the engine turns over. The sensor can't tell "the driver pressed the pedal" apart from "the engine is running," because both produce acceleration. The signal is buried under a noise floor that only exists in the exact environment the device is meant for.</p>
 
   <div class="callout">
-    <p>The lesson that reframed the whole project: <b>the useful signal isn't the acceleration, it's the change in orientation.</b> Engine vibration jitters the readings but doesn't rotate the pedal. A real press swings the pedal through an arc. Once I started detecting the <i>rotation</i> instead of the raw acceleration magnitude, the engine noise stopped looking like a press.</p>
+    <p>The central lesson: <b>the useful signal isn't the acceleration, it's the change in orientation.</b> Engine vibration jitters the readings but doesn't rotate the pedal. A real press swings the pedal through an arc. Detect the <i>rotation</i> instead of the raw acceleration magnitude, and engine noise stops looking like a press.</p>
   </div>
 
-  <h2>Iterating the detector, paradigm by paradigm</h2>
-  <p>The <code>BrakeDetector</code> went through several complete rewrites, not just tuning passes. Each paradigm failed in an instructive way:</p>
+  <h2>Comparing detection approaches</h2>
+  <p>There are several ways to build a <code>BrakeDetector</code>, and each one's weakness is instructive:</p>
   <ul>
     <li><b>Raw magnitude threshold.</b> Simplest, and useless with the engine on. Vibration crosses any threshold low enough to catch a gentle press.</li>
     <li><b>High-pass filtering the acceleration.</b> Better at removing the constant component, but engine vibration isn't purely constant — it has structure that leaks through, and hard braking has low-frequency content that the filter also eats. You end up trading false positives for missed presses.</li>
-    <li><b>Angle-based detection.</b> Track the pedal's pitch angle over a short window and fire when it swings past a threshold and holds. This is what finally separated "pressed" from "vibrating," because a press is a sustained rotation and vibration is zero-mean jitter around a resting angle.</li>
+    <li><b>Angle-based detection.</b> Track the pedal's pitch angle over a short window and fire when it swings past a threshold and holds. This separates "pressed" from "vibrating," because a press is a sustained rotation and vibration is zero-mean jitter around a resting angle.</li>
     <li><b>Debounced state machine.</b> Wrap the angle detector in an explicit pressed/released state with hold times, so a single press produces exactly one event instead of a burst.</li>
   </ul>
-  <p>Even the angle approach needed a rest-angle baseline that adapts slowly — the pedal's neutral position isn't identical between mounts or between cars — while ignoring fast jitter. Slow adaptation for drift, fast rejection for vibration: those two requirements pull in opposite directions, and most of the tuning was finding a window length that honored both.</p>
+  <p>Even the angle approach needs a rest-angle baseline that adapts slowly — the pedal's neutral position isn't identical between mounts or between cars — while ignoring fast jitter. Slow adaptation for drift, fast rejection for vibration: those two requirements pull in opposite directions, and much of the tuning is finding a window length that honors both.</p>
 
-  <h2>The bug that hid in the timing</h2>
-  <p>One defect outlived several rewrites and I want to name it because it's the kind that makes you doubt your sensor rather than your code: an <b>alternating-detection period</b>. Under certain conditions the detector would catch one press, miss the next, catch the one after, miss again — a clean every-other-press pattern. A perfectly alternating failure is almost never a sensor problem; hardware noise is random, not tidy. It's a state-machine bug: the "released" transition wasn't completing before the next press arrived, so every second press landed while the machine still thought it was mid-press. Regular, rhythmic failure means logic, not physics. I eventually deferred the last of it, but the diagnosis — <i>tidiness implies code</i> — is the transferable part.</p>
+  <h2>A bug that hides in the timing</h2>
+  <p>One defect is worth naming because it makes you doubt the sensor rather than the code: an <b>alternating-detection period</b>. The detector catches one press, misses the next, catches the one after, misses again — a clean every-other-press pattern. A perfectly alternating failure is almost never a sensor problem; hardware noise is random, not tidy. It points at a state-machine bug: the "released" transition isn't completing before the next press arrives, so every second press lands while the machine still thinks it is mid-press. Regular, rhythmic failure means logic, not physics.</p>
 
   <h2>Mounting is part of the algorithm</h2>
-  <p>The part I underestimated most: how the sensor is physically attached changes the data more than any code. A loose mount adds its own resonance and turns a clean rotation into a smeared one. A mount that constrains the pedal's natural arc changes the very angle you're detecting. I spent real time on the mount design, and every change to it invalidated some of my threshold tuning, because I'd effectively changed the input distribution. With embedded sensing, the physical setup and the signal processing are not separate problems — they're one problem, and you can't finish the software while the hardware is still moving.</p>
+  <p>How the sensor is physically attached can change the data more than any code. A loose mount adds its own resonance and turns a clean rotation into a smeared one. A mount that constrains the pedal's natural arc changes the very angle you're detecting. Every change to the mount can invalidate threshold tuning, because it changes the input distribution. With embedded sensing, the physical setup and the signal processing are not separate problems — they're one problem, and you can't finish the software while the hardware is still moving.</p>
 
-  <h2>What I'd tell myself at the start</h2>
-  <p>Three things. First, <b>test in the real environment immediately</b> — a desk prototype for a car sensor validates almost nothing, because the entire difficulty is the environment you're not simulating. Second, <b>detect the physical quantity that noise doesn't corrupt</b> — here, orientation instead of acceleration; the right feature makes the filtering almost unnecessary. Third, <b>read the shape of your failures</b> — random misfires point at the physical world, but any regular, repeating pattern is your own state machine confessing. None of these is specific to brakes; they're what building any BLE motion product teaches you, usually the expensive way.</p>
+  <h2>Three principles</h2>
+  <p>Three things. First, <b>test in the real environment immediately</b> — a desk prototype for a car sensor validates almost nothing, because the entire difficulty is the environment you're not simulating. Second, <b>detect the physical quantity that noise doesn't corrupt</b> — here, orientation instead of acceleration; the right feature makes the filtering almost unnecessary. Third, <b>read the shape of your failures</b> — random misfires point at the physical world, but any regular, repeating pattern is your own state machine confessing. None of these is specific to brakes; they apply to any BLE motion product.</p>
 
-  <p class="note">This is an account of a personal engineering project, not automotive-safety advice. Anything intended to record vehicle behavior should be validated far more rigorously than a hobby build before it's relied on.</p>
+  <p class="note">This is general engineering information, not automotive-safety advice. Anything intended to record vehicle behavior should be validated rigorously before it's relied on.</p>
 
   <div class="related">
-    <p>Related: <a href="/field-log-target-api-36-ten-apps">Migrating 10 apps to target API 36</a> · <a href="/field-log-closed-testing-12-testers-14-days">The 12-tester, 14-day gate</a> · <a href="/about">About this site</a></p>
+    <p>Related: <a href="/field-log-target-api-36-ten-apps">Migrating several apps to target API 36</a> · <a href="/field-log-closed-testing-12-testers-14-days">The 12-tester, 14-day gate</a> · <a href="/about">About this site</a></p>
   </div>
 </main>
 

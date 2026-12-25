@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Manifest</p>
   <h1>"Manifest merger failed" — two components disagreed</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-13">July 13, 2026</time></p>
 
-  <p>I added a library, hit build, and got <b>Manifest merger failed</b> with a complaint about an attribute I'd never touched. I hadn't edited my manifest at all. The conflict was between my app's manifest and one buried inside the library I'd just pulled in — and Android's merger stops rather than guess which one wins.</p>
+  <p>Adding a library can end in <b>Manifest merger failed</b>, with a complaint about an attribute you never touched. The conflict is between your app's manifest and one buried inside the library you just pulled in — and Android's merger stops rather than guess which one wins.</p>
 
   <div class="callout">
     <p><b>The short version:</b> your final manifest is merged from your app plus every library. When two of them set the <b>same attribute to different values</b>, the merge fails. You resolve it by telling the merger which value wins, usually with <code>tools:replace</code> (or <code>tools:remove</code>).</p>

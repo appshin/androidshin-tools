@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Threading</p>
   <h1>NetworkOnMainThreadException</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-10-02">October 2, 2026</time></p>
 
-  <p>A quick test build crashed the instant it tried to fetch data, with <code>android.os.NetworkOnMainThreadException</code>. I'd written the network call inline where it was convenient — right in a click handler — and Android refused to run it there. This is one of the first threading lessons the platform teaches, and it teaches it with a hard crash rather than a warning.</p>
+  <p>An app crashes the instant it tries to fetch data, with <code>android.os.NetworkOnMainThreadException</code>. The usual reason is a network call written inline where it was convenient — right in a click handler — which Android refuses to run there. It's one of the first threading lessons the platform teaches, and it teaches it with a hard crash rather than a warning.</p>
 
   <div class="callout">
     <p><b>The short version:</b> Android forbids network calls on the main (UI) thread because they block the screen. The fix is to run the network work on a background thread and deliver the result back to the UI — with coroutines on <code>Dispatchers.IO</code>, or a background executor. Do <b>not</b> defeat the check with a thread policy override.</p>

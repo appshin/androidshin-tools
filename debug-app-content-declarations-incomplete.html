@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Debugging log: can't publish — App content declarations incomplete | Mr.AndroidShin</title>
-<meta name="description" content="The build was fine but Play Console wouldn't let me publish: the App content section had unfinished declarations — Data safety, privacy policy, target audience, ads. Why these block release and how to clear each one.">
+<meta name="description" content="The build is fine but Play Console won't let you publish: the App content section has unfinished declarations — Data safety, privacy policy, target audience, ads. Why these block release and how to clear each one.">
 <meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://androidshin.dev/debug-app-content-declarations-incomplete">
 <meta property="og:title" content="Can't publish — App content declarations incomplete">
@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Play Console</p>
   <h1>Can't publish — "App content" declarations incomplete</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-10-12">October 12, 2026</time></p>
 
-  <p>The AAB uploaded cleanly, the release looked ready, and the publish button was still greyed out — or the review kept coming back "not compliant." The code wasn't the issue at all. Play Console won't release an app until a set of <b>declarations</b> about the app are filled in, and a half-finished one quietly blocks the whole thing. For a first app, this is one of the most common "why can't I ship?" walls.</p>
+  <p>The AAB uploads cleanly, the release looks ready, and the publish button is still greyed out — or the review keeps coming back "not compliant." In that case the code usually isn't the issue. Play Console won't release an app until a set of <b>declarations</b> about the app are filled in, and a half-finished one quietly blocks the whole thing.</p>
 
   <div class="callout">
     <p><b>The short version:</b> the <b>App content</b> section (and Store settings) holds required declarations — Data safety, privacy policy, target audience, ads, content rating and a few others. Any one left incomplete blocks release. Work through the list until every item shows complete.</p>
@@ -103,7 +104,7 @@
   <p class="note">Play Console's section names and the exact set of required declarations change over time; the pattern — incomplete declarations block release, and they must match real behavior — is the stable part.</p>
 
   <div class="related">
-    <p>Related: <a href="/debug-production-rejected-testers-not-using-app">Production rejected: testers didn't really use the app</a> · <a href="/google-play-app-signing-explained">Play App Signing explained</a></p>
+    <p>Related: <a href="/field-log-closed-testing-12-testers-14-days">Production rejected: testers didn't really use the app</a> · <a href="/google-play-app-signing-explained">Play App Signing explained</a></p>
   </div>
 </main>
 

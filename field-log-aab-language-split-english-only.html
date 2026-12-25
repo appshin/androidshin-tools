@@ -7,11 +7,11 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Field log: my app shipped English-only even though I translated everything (AAB language splits) | Mr.AndroidShin</title>
-<meta name="description" content="Every string was translated, the locale folders were all there, yet users on the Play Store only saw English. The cause was the App Bundle's per-language splits and on-demand language delivery — here's how I found it and the two ways to fix it.">
+<title>App ships English-only despite full translations: AAB language splits | Mr.AndroidShin</title>
+<meta name="description" content="Every string is translated and the locale folders are all there, yet Play Store users only see English. The cause is often the App Bundle's per-language splits — how to confirm it, what to rule out, and two ways to fix it.">
 <meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://androidshin.dev/field-log-aab-language-split-english-only">
-<meta property="og:title" content="Field log: my app shipped English-only despite full translations">
+<meta property="og:title" content="App ships English-only despite full translations: AAB language splits">
 <meta property="og:description" content="Why AAB per-language splits can strand your translations, and the two reliable fixes.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,11 +61,12 @@
 </header>
 
 <main class="wrap">
-  <p class="eyebrow">Field log · Localization</p>
-  <h1>My app shipped English-only — and I'd translated everything</h1>
-  <p class="lede">Thirteen languages of <code>strings.xml</code>, every folder in place, the app perfect in every locale on my own device. On the Play Store, users kept seeing English. The bug wasn't in my translations at all — it was in how the App Bundle splits them.</p>
+  <p class="eyebrow">In depth · Localization</p>
+  <h1>App ships English-only despite full translations</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-28">July 28, 2026</time> · Updated <time datetime="2026-12-25">December 25, 2026</time></p>
+  <p class="lede">Every <code>strings.xml</code> is translated, every folder is in place, and the app is correct in every locale when run from Android Studio. On the Play Store, users still see English. The translations usually aren't the bug — the way the App Bundle splits them is.</p>
 
-  <p>This one is nasty precisely because everything looks correct. You do the localization work properly: <code>values-ko</code>, <code>values-ja</code>, <code>values-es</code>, a dozen more, every key translated. You switch your phone's language, launch the app, and it's flawless. You ship. Then a user messages you that the app is in English even though their phone is in Korean, and you have no idea how that's even possible, because you can see the Korean strings sitting right there in your project.</p>
+  <p>This problem is hard to spot because everything looks correct. The localization work is done properly: <code>values-ko</code>, <code>values-ja</code>, <code>values-es</code> and more, every key translated. Switching the phone's language works on a development build. The English fallback only appears on the copy delivered by the Store, even though the translated strings are sitting right there in the project.</p>
 
   <h2>The culprit: per-language splits in the App Bundle</h2>
   <p>When you publish an Android App Bundle, Google Play doesn't send every user your entire app. It generates optimized splits and delivers only what each device needs — the right screen density, the right ABI, and the right <b>language</b>. That last one is the trap. By default the bundle carries each locale as its own configuration split, and the Play Store delivers a device only the language split matching its system locale at install time.</p>
@@ -75,8 +76,8 @@
     <p>The tell that points straight at this: <b>it's perfect from Android Studio and wrong from the Store.</b> Any bug that only appears on the Play Store copy and never on your direct install is almost always an App Bundle split issue — language, density, or ABI. Same code, different delivered artifact.</p>
   </div>
 
-  <h2>How I confirmed it</h2>
-  <p>The confirmation is worth doing rather than guessing, because "the Store copy differs" has a few possible causes. The App Bundle format lets you build the exact APKs the Store would generate for a given device and install those instead of the universal build. When I generated the split APKs and installed the set for a Korean device configuration — rather than the all-languages universal APK — I reproduced the English fallback locally. That was the proof: the code was fine, the <i>delivered</i> APK set for that locale simply didn't contain, or didn't apply, the Korean split. Reproducing a Store-only bug on your own machine turns a mystery into a fixable defect.</p>
+  <h2>How to confirm it</h2>
+  <p>The confirmation is worth doing rather than guessing, because "the Store copy differs" has a few possible causes. The App Bundle format lets you build the APKs the Store would generate for a given device and install those instead of the universal build. Generate the split APKs, install the set for a Korean device configuration — rather than the all-languages universal APK — and see whether the English fallback appears locally. If it does, the code is fine and the <i>delivered</i> APK set for that locale simply doesn't contain, or doesn't apply, the Korean split. Reproducing a Store-only bug on your own machine turns a mystery into a fixable defect.</p>
 
   <h2>The fixes</h2>
   <p>There are two reliable directions, and which you want depends on how much you care about download size.</p>
@@ -89,17 +90,32 @@
         }
     }
 }</pre>
-  <p>Now every user gets all your translations regardless of their locale at install time, and the class of bug disappears. The cost is a slightly larger download, since everyone carries every language. For an app with modest string resources — which is most apps — that cost is tiny and the reliability is worth it. This is what I reach for first.</p>
+  <p>Now every user gets all your translations regardless of their locale at install time, and the class of bug disappears. The cost is a slightly larger download, since everyone carries every language. For an app with modest string resources — which is most apps — that cost is tiny and the reliability is worth it. This is the sensible default.</p>
   <h3>Option 2 — keep splits, deliver languages on demand</h3>
   <p>If you localize heavily and download size genuinely matters, keep the splits but handle language delivery deliberately: fetch additional languages at runtime through the Play delivery APIs when a user selects a locale you didn't ship by default, and make sure your in-app language switcher requests the split it needs before applying it. This keeps installs lean but adds real complexity, and it's only worth it when your translated resources are large enough to matter.</p>
 
   <h2>The takeaway</h2>
-  <p>The mental model that would have saved me hours: <b>with App Bundles, "it's in my project" and "it's on the user's device" are two different statements.</b> The bundle is a recipe, not the meal — Google Play cooks a per-device APK set from it, and anything that's optional (languages, densities, native libs) can be absent from a given device's serving. When something is present in your source but missing for real users, stop looking at your code and start looking at what the bundle actually delivered. For localization specifically, if you want certainty over a few hundred kilobytes, disabling the language split is the boring answer that just works.</p>
+  <p>The mental model to keep: <b>with App Bundles, "it's in the project" and "it's on the user's device" are two different statements.</b> The bundle is a recipe, not the meal — Google Play cooks a per-device APK set from it, and anything that's optional (languages, densities, native libs) can be absent from a given device's serving. When something is present in your source but missing for real users, stop looking at your code and start looking at what the bundle actually delivered. For localization specifically, if you want certainty over a few hundred kilobytes, disabling the language split is the boring answer that just works.</p>
+
+  <h2>What to rule out first</h2>
+  <ul>
+    <li><b>The <code>values-xx</code> folders.</b> All present, correctly named, no typos in the locale qualifiers.</li>
+    <li><b>The device locale.</b> The phone really is set to another language, and other apps localize correctly.</li>
+    <li><b>Missing keys.</b> Every string exists in every language file, so this isn't a per-string fallback.</li>
+    <li><b>Resource shrinking.</b> If you're minifying, make sure shrinking isn't removing localized resources it considers unused. Compare against a build with <code>minifyEnabled false</code>.</li>
+  </ul>
+
+  <h2>How to verify before you ship again</h2>
+  <p>Don't trust a debug build here. Reproduce the real delivery instead:</p>
+  <ul>
+    <li>Upload to an internal or closed testing track and install <b>through Play</b>, then switch your device language. That's the true end-to-end test.</li>
+    <li>Or generate the split APKs locally from your <code>.aab</code> with bundletool and install the set, so you exercise the same splitting Play does — not a single universal APK, which papers over the bug.</li>
+  </ul>
 
   <p class="note">Gradle DSL and Play delivery options evolve; verify the current bundle configuration syntax against the official Android documentation before relying on a specific snippet.</p>
 
   <div class="related">
-    <p>Related: <a href="/field-log-target-api-36-ten-apps">Migrating 10 apps to target API 36</a> · <a href="/debug-aab-english-only-language-split">AAB English-only language split</a> · <a href="/android-app-bundle-missing-translations">App Bundle missing translations</a></p>
+    <p>Related: <a href="/field-log-target-api-36-ten-apps">Migrating several apps to target API 36</a> · <a href="/android-app-bundle-missing-translations">App Bundle missing translations</a></p>
   </div>
 </main>
 

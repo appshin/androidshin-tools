@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Gradle</p>
   <h1>"Could not resolve" a dependency</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-11-06">November 6, 2026</time> · Updated <time datetime="2026-12-25">December 25, 2026</time></p>
 
-  <p>Gradle sync stopped with <b>Could not resolve com.example:library:1.0.0</b>. It had compiled yesterday; today it couldn't even find the library. "Resolve" here means "locate and download," and when it fails, the library either isn't where Gradle is looking, isn't named what you typed, or Gradle couldn't reach the internet to fetch it. Four causes, each with a quick check.</p>
+  <p>Gradle sync stops with <b>Could not resolve com.example:library:1.0.0</b>, sometimes in a project that compiled the day before. "Resolve" here means "locate and download," and when it fails, the library either isn't where Gradle is looking, isn't named what you typed, or Gradle couldn't reach the internet to fetch it. Four causes, each with a quick check.</p>
 
   <div class="callout">
     <p><b>The short version:</b> Gradle looked for the artifact in your declared repositories and didn't get it. Check, in order: is the repository declared, are the coordinates and version exactly right, does that version exist, and can your machine actually reach the repository. One of those four is almost always it.</p>
@@ -105,6 +106,21 @@
     <li><b>Everything correct and still failing?</b> → check network, proxy, and offline mode.</li>
     <li><b>Worked before, broke with no change?</b> → often a transient repo/network hiccup; retry, then check offline mode.</li>
   </ul>
+
+  <h2>Case: a library that isn't on Maven Central</h2>
+  <p>Nuvio's build stopped when Kakao login was added:</p>
+<pre>Execution failed for task ':app:dataBindingMergeDependencyArtifactsDebug'.
+&gt; Could not resolve all files for configuration ':app:debugCompileClasspath'.
+   &gt; Could not find com.kakao.sdk:v2-user:2.20.1.</pre>
+  <p>The coordinates were correct. Kakao publishes its SDK on its own server, so the repository has to be added in <code>settings.gradle</code>:</p>
+<pre>dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://devrepo.kakao.com/nexus/content/groups/public/' }
+    }
+}</pre>
+  <p>"Could not find" with a correct name and version usually means the right server isn't in the list. Check the library's own install page for a repository line.</p>
 
   <p class="note">Coordinates and versions above are examples — use the exact ones from your library's documentation.</p>
 

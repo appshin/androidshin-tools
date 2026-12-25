@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Firebase</p>
   <h1>google-services.json doesn't match the package</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-11-06">November 6, 2026</time></p>
 
-  <p>The build stopped at a Firebase task — <code>processDebugGoogleServices</code> — saying it found <b>no matching client</b> for my package name. The file was right there in the app folder; Firebase was set up. The problem was subtler: the package name <i>inside</i> <code>google-services.json</code> didn't match the <code>applicationId</code> the build was actually using, and the plugin refuses to proceed when they disagree.</p>
+  <p>The build stops at a Firebase task — <code>processDebugGoogleServices</code> — saying it found <b>no matching client</b> for the package name, even though the file is right there in the app folder. The package name <i>inside</i> <code>google-services.json</code> doesn't match the <code>applicationId</code> the build is actually using, and the plugin refuses to proceed when they disagree.</p>
 
   <div class="callout">
     <p><b>The short version:</b> the google-services plugin matches your build's <code>applicationId</code> against the package names registered in <code>google-services.json</code>. If they don't match — often because a debug suffix or a rename changed the id — it fails. Register the exact id in Firebase and use the fresh file, or align the id.</p>

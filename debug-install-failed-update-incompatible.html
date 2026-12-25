@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Install</p>
   <h1>INSTALL_FAILED_UPDATE_INCOMPATIBLE — the key changed</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-10">July 10, 2026</time></p>
 
-  <p>I tried to install a build on a test device and Android flatly refused it. The app was already there, the package name matched, the version was newer — and it still wouldn't go on. The error told me everything if I'd known how to read it: the copy on the device and the APK in my hand were <b>signed with different keys</b>.</p>
+  <p>Android refuses to install a build even though the app is already there, the package name matches, and the version is newer. The error says why, once you know how to read it: the copy on the device and the new APK are <b>signed with different keys</b>.</p>
 
   <div class="callout">
     <p><b>The short version:</b> Android only lets an app be replaced by a build signed with the <b>same</b> key. If the signature differs — even by accident — the install is blocked. Either sign with the original key, or uninstall the old copy first (which wipes its data).</p>

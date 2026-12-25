@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Build</p>
   <h1>lintVitalRelease aborted the release build</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-10-29">October 29, 2026</time> · Updated <time datetime="2026-12-25">December 25, 2026</time></p>
 
-  <p>Everything ran in debug. Then I went to build the release AAB and it failed at a task I rarely think about: <code>lintVitalRelease</code>, with "Lint found fatal errors." No code had changed — I'd just switched from assembling a debug build to a release one, and release turns on a stricter gate that debug never runs.</p>
+  <p>Everything runs in debug, and then the release AAB fails at an unfamiliar task: <code>lintVitalRelease</code>, with "Lint found fatal errors." No code needs to have changed. Switching from a debug build to a release one turns on a stricter gate that debug never runs.</p>
 
   <div class="callout">
     <p><b>The short version:</b> release builds run a "vital" lint pass that treats certain issues as fatal and stops the build. The fix is to open the lint report it points to, find the specific fatal issue, and fix that issue — not to switch lint off, which just ships the problem.</p>
@@ -101,10 +102,16 @@
     <li>Fix issues one at a time and re-check — a report can list several, and you want to know each is genuinely resolved.</li>
   </ul>
 
+  <h2>Case: a fatal error about a library the app doesn't use</h2>
+  <p>Klick, a Compose app, compiled fine for release and then stopped on one fatal lint error: <code>InvalidFragmentVersionForActivityResult</code>. The app has no Fragments. Its in-app update code uses the ActivityResult API, and an old <code>androidx.fragment</code> was being pulled in by another dependency.</p>
+  <p>The fix was to declare a current version so it wins the resolution:</p>
+<pre>implementation("androidx.fragment:fragment-ktx:1.8.5")</pre>
+  <p>The lint rule asks for Fragment 1.3.0 or newer, so any recent version satisfies it. Find who brings in the old one with <code>./gradlew app:dependencies</code>.</p>
+
   <p class="note">Paths and specific findings above are examples — act on the exact report and issue in your own build.</p>
 
   <div class="related">
-    <p>Related: <a href="/debug-release-crash-proguard-r8-keep-rules">Debug works, release crashes</a> · <a href="/debug-aab-english-only-language-split">My AAB shipped in English only</a></p>
+    <p>Related: <a href="/debug-release-crash-proguard-r8-keep-rules">Debug works, release crashes</a> · <a href="/field-log-aab-language-split-english-only">App ships in English only</a></p>
   </div>
 </main>
 

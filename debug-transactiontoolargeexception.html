@@ -59,8 +59,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · IPC</p>
   <h1>TransactionTooLargeException</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-12-10">December 10, 2026</time></p>
 
-  <p>This one crashed only sometimes, which made it maddening. A screen worked fine until the list got long, then rotating the device or sending the app to the background crashed it with <code>android.os.TransactionTooLargeException</code>. There was no obvious bad line — the stack trace pointed at system code, not mine. The cause: I was shipping too much data across a boundary that has a hard, shared size limit.</p>
+  <p>This crash is intermittent, which makes it hard to pin down. A screen works fine until the list gets long, then rotating the device or sending the app to the background crashes it with <code>android.os.TransactionTooLargeException</code>. The stack trace points at system code, so there's no obvious bad line. The cause is usually too much data being sent across a boundary that has a hard, shared size limit.</p>
 
   <div class="callout">
     <p><b>The short version:</b> every Binder transaction (Intent extras, <code>onSaveInstanceState</code>, service calls) shares a buffer of about <b>1MB</b> per process. Put a big list, bitmap, or blob into an Intent or saved state and you overflow it. The fix is never "make the buffer bigger" — it's to stop passing big data across the boundary and pass a reference instead.</p>

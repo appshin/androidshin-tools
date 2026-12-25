@@ -63,8 +63,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · UI</p>
   <h1>Content sliding under the status bar after targeting API 36</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-28">July 28, 2026</time></p>
 
-  <p>The first time I ran an app after bumping <code>targetSdk</code>, the top toolbar was half-hidden behind the clock and the bottom row of buttons sat under the navigation pill. Nothing in my layout had changed. This is edge-to-edge enforcement, and Play Console flags it as "some users may not see a wider screen." The fix is small once you know what changed.</p>
+  <p>After raising <code>targetSdk</code>, a top toolbar can end up half-hidden behind the clock and the bottom row of buttons under the navigation pill, even though nothing in the layout changed. This is edge-to-edge enforcement. The fix is small once you know what changed.</p>
 
   <div class="callout">
     <p><b>The short version:</b> when your app targets recent Android (35/36), the system draws your content <i>behind</i> the status and navigation bars by default. If you don't consume window insets, your own UI gets clipped by them. Enable edge-to-edge explicitly, then pad your content by the system-bar insets so nothing hides underneath.</p>
@@ -97,7 +98,7 @@
   <p>Applying this to the content root (or in <code>onContentChanged()</code> of a base activity) covers a whole app quickly. Including the display-cutout type keeps content clear of notches and punch-holes too.</p>
 
   <h2>Compose is usually already fine</h2>
-  <p>If your screen is Jetpack Compose and you called <code>enableEdgeToEdge()</code>, Material 3 <code>Scaffold</code> already applies the right insets to its slots — you rarely need to do more. The apps that broke for me were the View-based ones with hand-built toolbars.</p>
+  <p>If your screen is Jetpack Compose and you called <code>enableEdgeToEdge()</code>, Material 3 <code>Scaffold</code> already applies the right insets to its slots — you rarely need to do more. View-based screens with hand-built toolbars are the ones most likely to need work.</p>
 
   <h2>Drop the deprecated bar-color trick</h2>
   <p>While you're here, remove <code>android:statusBarColor</code> and <code>android:navigationBarColor</code> from your theme. In edge-to-edge they're deprecated and ignored, and Play Console reports them as "deprecated APIs or parameters for wider screens." If you want the bars tinted, do it by drawing your own background behind them instead.</p>

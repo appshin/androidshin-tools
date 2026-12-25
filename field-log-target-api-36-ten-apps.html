@@ -7,11 +7,11 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Field log: migrating 10 Android apps to target API 36 in one weekend | Mr.AndroidShin</title>
-<meta name="description" content="A complete, honest field log of moving ten published apps to target API level 36 (Android 16) before the Aug 31, 2026 Play deadline — the exact version chain, every error I hit (lint, file locks, billing, edge-to-edge, a transitive fragment), and what I'd do differently.">
+<title>Migrating several Android apps to target API 36 | Mr.AndroidShin</title>
+<meta name="description" content="How to move several published apps to target API level 36 (Android 16) before the Aug 31, 2026 Play deadline — the version chain, the common errors (lint, file locks, billing, edge-to-edge, a transitive fragment), and how to batch the work.">
 <meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://androidshin.dev/field-log-target-api-36-ten-apps">
-<meta property="og:title" content="Field log: migrating 10 Android apps to target API 36 in one weekend">
+<meta property="og:title" content="Migrating several Android apps to target API 36">
 <meta property="og:description" content="Every version bump, every error, every per-project quirk from moving ten real apps to Android 16 targeting — with the fixes that actually worked.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,32 +65,33 @@
 </header>
 
 <main class="wrap">
-  <p class="eyebrow">Field log · Migration</p>
-  <h1>Migrating 10 apps to target API 36 in one weekend</h1>
-  <p class="lede">A complete, unedited account of moving ten of my published apps to Android 16 targeting before the August 31, 2026 Play deadline — the exact version chain, every error I actually hit, and the two that cost me the most time even though neither was a code bug.</p>
+  <p class="eyebrow">In depth · Migration</p>
+  <h1>Migrating several apps to target API 36</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-28">July 28, 2026</time> · Updated <time datetime="2026-12-25">December 25, 2026</time></p>
+  <p class="lede">What it takes to move several published apps to Android 16 targeting before the August 31, 2026 Play deadline — the version chain, the errors to expect, and two time-wasters that aren't code bugs at all.</p>
 
-  <p>When the Play Console notice landed, it landed on ten apps at once. Each one said the same thing: I couldn't submit an update unless it targeted a recent enough Android version, with a hard date of August 31, 2026. Seven of the ten also carried a second notice — they had to move to Google Play Billing Library 8. I had a weekend, a to-do list of ten projects built at different times with different tooling, and a strong suspicion that "just bump one number" was a lie. It was.</p>
+  <p>If you maintain several apps, the Play Console notice tends to land on all of them at once: no update can be submitted unless it targets a recent enough Android version, with a hard date of August 31, 2026. Apps with in-app purchases also have to move to Google Play Billing Library 8. The notice makes it sound like bumping one number. For projects built at different times with different tooling, it usually isn't.</p>
 
-  <p>This is the field log. Not a tidy tutorial — the actual order I did things in, the errors in the order they appeared, and where I burned time. If you're staring at the same notice, you can skip the traps I walked into.</p>
+  <p>This article walks through the steps in order, with the errors in roughly the order they appear, so you can skip the traps.</p>
 
   <h2>The version chain nobody mentions up front</h2>
-  <p>The requirement reads as "set <code>targetSdk = 36</code>." What it actually means, once you follow the errors, is closer to a small tooling upgrade per project. Here's the chain I ended up applying to every app, because each link forces the next:</p>
+  <p>The requirement reads as "set <code>targetSdk = 36</code>." What it actually means, once you follow the errors, is closer to a small tooling upgrade per project. Here's the chain, because each link forces the next:</p>
   <ul>
     <li><code>targetSdk = 36</code> requires <code>compileSdk = 36</code> — you can't target an API you don't compile against.</li>
-    <li><code>compileSdk = 36</code> requires <b>Android Gradle Plugin 8.9.0+</b>. Anything older simply doesn't know Android 16 exists. My projects ranged from AGP 8.2.2 to 8.7.3; all of them had to move to 8.9.1.</li>
-    <li>AGP 8.9 requires <b>Gradle 8.11.1+</b>. Every wrapper that was on 8.2, 8.7, or 8.9 had to be bumped, or the build stopped with a plain version-mismatch message.</li>
-    <li>The oldest projects were on <b>Kotlin 1.9.x</b>, which the newer AGP complains about. Moving those to Kotlin 2.0.21 cleared it.</li>
+    <li><code>compileSdk = 36</code> requires <b>Android Gradle Plugin 8.9.0+</b>. Anything older simply doesn't know Android 16 exists, so projects on AGP 8.2 through 8.7 all have to move (8.9.1, for example).</li>
+    <li>AGP 8.9 requires <b>Gradle 8.11.1+</b>. A wrapper on 8.2, 8.7, or 8.9 has to be bumped, or the build stops with a plain version-mismatch message.</li>
+    <li>Older projects may be on <b>Kotlin 1.9.x</b>, which the newer AGP complains about. Moving to Kotlin 2.0.21 clears it.</li>
     <li>And of course the machine needs the <b>Android 16 SDK platform and Build-Tools 36</b> installed, plus <b>JDK 17</b> to run AGP 8.x.</li>
   </ul>
 
-  <p>The thing that made this tedious rather than hard: my ten projects used three different build styles. Some used Groovy <code>build.gradle</code> with a <code>buildscript</code> classpath. Some used Groovy with the <code>plugins {}</code> block. Two used Kotlin DSL <code>build.gradle.kts</code>, and one of those drove everything through a <code>libs.versions.toml</code> version catalog. The <i>edit</i> was the same idea each time, but <i>where</i> the version string lived moved around constantly. If you maintain more than a couple of apps, expect to context-switch between these formats and double-check you're editing the right file.</p>
+  <p>What makes this tedious rather than hard is mixed build styles. Some projects use Groovy <code>build.gradle</code> with a <code>buildscript</code> classpath. Some use Groovy with the <code>plugins {}</code> block. Others use Kotlin DSL <code>build.gradle.kts</code>, possibly driven by a <code>libs.versions.toml</code> version catalog. The <i>edit</i> is the same idea each time, but <i>where</i> the version string lives moves around. If you maintain more than a couple of apps, expect to context-switch between these formats and double-check you're editing the right file.</p>
 
   <div class="callout">
-    <p>My rule of thumb after ten of these: do the bumps in dependency order (SDK → AGP → Gradle → Kotlin), sync once after each, and let each error message tell you the next step. Trying to change everything at once just merges five error causes into one confusing stack trace.</p>
+    <p>Rule of thumb: do the bumps in dependency order (SDK → AGP → Gradle → Kotlin), sync once after each, and let each error message tell you the next step. Trying to change everything at once just merges five error causes into one confusing stack trace.</p>
   </div>
 
-  <h2>The billing change was smaller than I feared</h2>
-  <p>Seven apps needed Play Billing Library 8. I'd blocked out hours for this and it took minutes each, because my integrations were already on the modern <code>ProductDetails</code> API. In v8, exactly one thing broke in each app: the <code>queryProductDetailsAsync</code> callback used to hand back a <code>List&lt;ProductDetails&gt;</code>; now it hands back a <code>QueryProductDetailsResult</code>, and you pull the list off it.</p>
+  <h2>The billing change is small if you're already on ProductDetails</h2>
+  <p>For integrations already on the modern <code>ProductDetails</code> API, the move to Play Billing Library 8 is quick. In v8, the main break is this: the <code>queryProductDetailsAsync</code> callback used to hand back a <code>List&lt;ProductDetails&gt;</code>; now it hands back a <code>QueryProductDetailsResult</code>, and you pull the list off it.</p>
 <pre>// v7
 client.queryProductDetailsAsync(params) { _, list -&gt;
     list.forEach { /* ... */ }
@@ -99,26 +100,26 @@ client.queryProductDetailsAsync(params) { _, list -&gt;
 client.queryProductDetailsAsync(params) { _, result -&gt;
     result.productDetailsList.forEach { /* ... */ }
 }</pre>
-  <p>Everything else I use — <code>enablePendingPurchases(PendingPurchasesParams…)</code>, <code>queryPurchasesAsync(QueryPurchasesParams…)</code>, acknowledge, consume, subscription replacement — was untouched. The one variation worth noting: apps differed in how many call sites they had. Most had one; Nuvio had two (a subscription query with a nested top-up query), and Everwise had two identical blocks. If your billing code predates <code>ProductDetails</code> and still calls <code>querySkuDetailsAsync</code> or the no-argument <code>enablePendingPurchases()</code>, you have real removal work first — those are gone in v8.</p>
+  <p>The rest of a modern integration — <code>enablePendingPurchases(PendingPurchasesParams…)</code>, <code>queryPurchasesAsync(QueryPurchasesParams…)</code>, acknowledge, consume, subscription replacement — is untouched. One thing to watch: an app can have more than one call site, such as a subscription query with a nested top-up query, so search for all of them. If your billing code predates <code>ProductDetails</code> and still calls <code>querySkuDetailsAsync</code> or the no-argument <code>enablePendingPurchases()</code>, you have real removal work first — those are gone in v8.</p>
 
   <h2>The error that wasn't a code error #1: a lint wall on release</h2>
-  <p>This is where the weekend stopped being smooth. One app built fine in debug and then died assembling the release with a fatal lint error I hadn't seen in years:</p>
+  <p>An app can build fine in debug and then die assembling the release with a fatal lint error:</p>
 <pre>Error: "pro_active" is translated here but not found in
 default locale [ExtraTranslation]
     values-en/strings.xml
 2 errors, 0 warnings</pre>
-  <p>Two strings existed in the English translation file but not in the default <code>values/strings.xml</code>. Lint treats that as a crash risk — a lookup on any locale without the string would throw — and release builds run <code>lintVital</code>, which is fatal by default. The strings turned out to be dead leftovers from a "Pro" tier I'd removed long ago; nothing referenced them anywhere in code or layouts. The correct fix wasn't to suppress the check with a baseline, it was to delete the two orphaned strings. I then wrote a quick script to compare every locale's keys against the default across all my apps, so this couldn't ambush me again on the next one. It's the kind of pre-existing debt that stays invisible until a stricter release build drags it into the light.</p>
+  <p>Here, two strings exist in the English translation file but not in the default <code>values/strings.xml</code>. Lint treats that as a crash risk — a lookup on any locale without the string would throw — and release builds run <code>lintVital</code>, which is fatal by default. Check whether anything still references the strings. If they're leftovers from a removed feature, the correct fix isn't to suppress the check with a baseline, it's to delete the orphaned strings. With several apps, a quick script that compares every locale's keys against the default catches this before the next release build does.</p>
 
   <h2>The error that wasn't a code error #2: a file lock on Windows</h2>
-  <p>The one that genuinely made me question my changes turned out to have nothing to do with them:</p>
+  <p>This next one looks like it was caused by the migration, and has nothing to do with it:</p>
 <pre>:app:lintVitalAnalyzeRelease
 ...androidx.compose.runtime.lint.RuntimeIssueRegistry-....jar:
 The process cannot access the file because it is being used
 by another process</pre>
-  <p>It looks like a Compose lint failure. It isn't. It's Windows telling you another process is holding a lint-cache <code>.jar</code> — usually a stray Gradle daemon, an antivirus scan, or a file-sync client (OneDrive/Dropbox) watching the <code>build</code> folder. The fix has nothing to do with Kotlin or Compose: stop the daemons with <code>gradlew --stop</code>, clean, and rebuild; if it persists, close the IDE and delete the <code>app/build</code> folder, or just reboot. I lost twenty minutes reading Compose lint documentation before I actually read the second half of the error message. Read the whole line first — the interesting part is often at the end.</p>
+  <p>It looks like a Compose lint failure. It isn't. It's Windows telling you another process is holding a lint-cache <code>.jar</code> — usually a stray Gradle daemon, an antivirus scan, or a file-sync client (OneDrive/Dropbox) watching the <code>build</code> folder. The fix has nothing to do with Kotlin or Compose: stop the daemons with <code>gradlew --stop</code>, clean, and rebuild; if it persists, close the IDE and delete the <code>app/build</code> folder, or just reboot. Read the whole error line before opening the Compose lint documentation — the interesting part is often at the end.</p>
 
   <h2>Edge-to-edge: the visual surprise</h2>
-  <p>Targeting recent Android enforces edge-to-edge — the system draws your content behind the status and navigation bars. On my View-based game screens, toolbars slid under the clock and buttons sat under the navigation pill. The fix is to enable it explicitly and then consume the insets as padding:</p>
+  <p>Targeting recent Android enforces edge-to-edge — the system draws your content behind the status and navigation bars. On View-based screens, toolbars can slide under the clock and buttons can sit under the navigation pill. The fix is to enable it explicitly and then consume the insets as padding:</p>
 <pre>// once, ideally in a shared BaseActivity
 WindowCompat.setDecorFitsSystemWindows(window, false)
 
@@ -129,19 +130,33 @@ ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets -&gt;
     v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
     insets
 }</pre>
-  <p>The Compose screens were mostly fine — <code>Scaffold</code> already applies its insets once you call <code>enableEdgeToEdge()</code>. While I was in the themes, I also deleted <code>android:statusBarColor</code> and <code>android:navigationBarColor</code>, which are deprecated and ignored in edge-to-edge and which Play Console had been flagging as "deprecated parameters for wider screens."</p>
+  <p>Compose screens usually need less — <code>Scaffold</code> already applies its insets once you call <code>enableEdgeToEdge()</code>. While you're in the themes, you can also delete <code>android:statusBarColor</code> and <code>android:navigationBarColor</code>, which are deprecated and ignored in edge-to-edge and which Play Console may flag as deprecated parameters.</p>
 
-  <h2>The odd one out: a transitive dependency I didn't declare</h2>
-  <p>One app got a "your app uses an outdated SDK version (androidx.fragment 1.1.0)" notice. I don't use Fragments in that app — it's Compose. The old version was being pulled in transitively by a Google library. The fix was to declare a modern version explicitly so it wins the resolution:</p>
+  <h2>The odd one out: an undeclared transitive dependency</h2>
+  <p>An app can get a "your app uses an outdated SDK version (androidx.fragment 1.1.0)" notice even if it's a Compose app that never uses Fragments. The old version is being pulled in transitively by another library. The fix is to declare a modern version explicitly so it wins the resolution:</p>
 <pre>implementation("androidx.fragment:fragment:1.8.5")</pre>
   <p>That's a good reminder that Play Console reports on your <i>resolved</i> dependency graph, not just what you wrote in your build file. Sometimes the thing it flags is three libraries deep.</p>
 
-  <h2>What I'd do differently</h2>
-  <p>Two lessons stuck. First, <b>the tooling upgrade is the real work, not the target number</b> — if I'd bumped AGP/Gradle/Kotlin across all ten apps as a batch <i>first</i>, then flipped <code>targetSdk</code>, I'd have hit the version-matrix errors once instead of ten times. Second, <b>release lint surfaces years of small debt at once</b>. Orphaned translations, deprecated theme attributes, outdated transitive deps — none of them mattered until a stricter build cared. Budget time for that, not just for the migration itself.</p>
+  <h2>How to batch the work</h2>
+  <p>Two recommendations. First, <b>the tooling upgrade is the real work, not the target number</b> — bump AGP/Gradle/Kotlin across all the apps as a batch <i>first</i>, then flip <code>targetSdk</code>, so you meet the version-matrix errors once instead of once per app. Second, <b>release lint surfaces years of small debt at once</b>. Orphaned translations, deprecated theme attributes, outdated transitive deps — none of them matter until a stricter build cares. Budget time for that, not just for the migration itself.</p>
 
-  <p>Net result: ten apps compiling against API 36, seven of them on Billing 8, all with bumped version codes and ready to upload. The mandatory part — the target level and billing — was maybe 30% of the effort. The other 70% was pre-existing debt that the deadline finally forced me to pay down. Which, honestly, is not the worst outcome.</p>
+  <p>The mandatory part — the target level and billing — is often the smaller share of the effort. The rest is pre-existing debt that the deadline finally forces into the open.</p>
 
-  <p class="note">Versions, Play requirements, and deadlines change over time; treat the specifics here as a snapshot from my own migration and confirm the current numbers in the Play Console and official docs before you ship.</p>
+  <h2>Version changes in seven real projects</h2>
+  <p>These are the recorded changes from apps published under this site's developer account. All of them went from <code>compileSdk</code>/<code>targetSdk</code> 35 to 36.</p>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:0 0 16px;font-size:.9rem">
+    <tr><th style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">App</th><th style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">AGP</th><th style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">Gradle</th><th style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">Kotlin</th><th style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">Billing</th><th style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">Callbacks changed</th></tr>
+    <tr><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">Second Memories</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">8.2.2 → 8.9.1</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">8.2 → 8.11.1</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">—</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">7.1.1 → 8.0.0</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">1</td></tr>
+    <tr><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">Nuvio</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">8.7.3 → 8.9.1</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">8.9 → 8.11.1</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">—</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">7.1.1 → 8.0.0</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">2</td></tr>
+    <tr><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">Sapio</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">8.6.0 → 8.9.1</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">8.9 → 8.11.1</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">2.0.21</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">7.1.1 → 8.0.0</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">2</td></tr>
+    <tr><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">Everwise</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">8.7.3 → 8.9.1</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">8.9 → 8.11.1</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">2.0.21</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">7.1.1 → 8.0.0</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">2</td></tr>
+    <tr><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">Klick</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">8.7.3 → 8.9.1</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">8.9 → 8.11.1</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">2.0.21</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">7.0.0 → 8.0.0</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">1</td></tr>
+    <tr><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">NeuroTap</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">8.5.2 → 8.9.1</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">8.7 → 8.11.1</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">1.9.24 → 2.0.21</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">7.1.1 → 8.0.0</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">not recorded</td></tr>
+    <tr><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">HOOP RUSH</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">8.7.3 → 8.9.1</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">8.9 → 8.11.1</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">2.3.20</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">none</td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">none</td></tr>
+  </table></div>
+  <p>Three things stand out. The starting points differed, but the target was identical, so the edit can be scripted. Only one project needed a Kotlin change. And where it was recorded, the billing work was one or two callbacks per app; everything else in those integrations already used the current API.</p>
+
+  <p class="note">Versions, Play requirements, and deadlines change over time; treat the specifics here as a snapshot and confirm the current numbers in the Play Console and official docs before you ship.</p>
 
   <div class="related">
     <p>Related: <a href="/debug-target-api-level-36-requirement">The target API 36 requirement, explained</a> · <a href="/debug-play-billing-library-8-migration">Play Billing Library 8 migration</a> · <a href="/debug-edge-to-edge-enforced-target-36">Content hidden behind system bars</a></p>

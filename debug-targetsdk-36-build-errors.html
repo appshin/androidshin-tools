@@ -7,11 +7,11 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>targetSdk 36 build errors: the ones I actually hit, and their fixes | Mr.AndroidShin</title>
+<title>targetSdk 36 build errors and their fixes | Mr.AndroidShin</title>
 <meta name="description" content="A roundup of the real build errors that appear when you bump an Android app to compileSdk/targetSdk 36 — AGP too old, Gradle mismatch, Kotlin version, lint-vital failures, and a Windows file lock — each with the fix that worked.">
 <meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://androidshin.dev/debug-targetsdk-36-build-errors">
-<meta property="og:title" content="targetSdk 36 build errors: the ones I actually hit, and their fixes">
+<meta property="og:title" content="targetSdk 36 build errors and their fixes">
 <meta property="og:description" content="AGP/Gradle/Kotlin version chain, lint-vital failures, and a Windows file lock — the real errors from bumping to API 36 and how to clear each.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,9 +61,10 @@
 
 <main class="wrap">
   <p class="eyebrow">Debugging log · Build</p>
-  <h1>targetSdk 36 build errors: the ones I actually hit</h1>
+  <h1>targetSdk 36 build errors and their fixes</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-08-06">August 6, 2026</time></p>
 
-  <p>Bumping ten apps to <code>compileSdk</code>/<code>targetSdk</code> 36 produced a predictable sequence of build errors — the same few, in roughly the same order, across projects. If your build just went red after setting the target to 36, here's the roundup with the fix for each, so you can jump to yours. For the wider story, see <a href="/field-log-target-api-36-ten-apps">migrating 10 apps to target API 36</a>.</p>
+  <p>Bumping <code>compileSdk</code>/<code>targetSdk</code> to 36 tends to produce a predictable sequence of build errors. If your build just went red after setting the target to 36, here's the roundup with the fix for each, so you can jump to yours. For the wider picture, see <a href="/field-log-target-api-36-ten-apps">migrating several apps to target API 36</a>.</p>
 
   <h2>1. AGP doesn't know about API 36</h2>
   <p>Set <code>compileSdk = 36</code> on an older Android Gradle Plugin and the build refuses — it can't compile against an API level it's never heard of. The fix is to move to an AGP that supports Android 16:</p>
@@ -105,7 +106,7 @@ used by another process</pre>
   <p class="note">Tooling versions and Play requirements change over time; confirm the current AGP/Gradle/SDK combination and the target API requirement against the official Android and Play Console documentation before shipping.</p>
 
   <div class="related">
-    <p>Related: <a href="/field-log-target-api-36-ten-apps">Migrating 10 apps to target API 36</a> · <a href="/debug-target-api-level-36-requirement">The target API 36 requirement</a> · <a href="/debug-edge-to-edge-enforced-target-36">Content hidden behind system bars</a></p>
+    <p>Related: <a href="/field-log-target-api-36-ten-apps">Migrating several apps to target API 36</a> · <a href="/debug-target-api-level-36-requirement">The target API 36 requirement</a> · <a href="/debug-edge-to-edge-enforced-target-36">Content hidden behind system bars</a></p>
   </div>
 </main>
 

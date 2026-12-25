@@ -59,8 +59,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Lifecycle</p>
   <h1>BadTokenException: "Unable to add window"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-12-10">December 10, 2026</time></p>
 
-  <p>A network call finished, my code showed a success dialog, and now and then the app crashed with <code>android.view.WindowManager$BadTokenException: Unable to add window — token … is not valid; is your activity running?</code> The dialog code was correct. The timing wasn't: by the time the response came back, the user had sometimes already left the screen, so I was attaching a dialog to an Activity that no longer existed.</p>
+  <p>A network call finishes, the code shows a success dialog, and now and then the app crashes with <code>android.view.WindowManager$BadTokenException: Unable to add window — token … is not valid; is your activity running?</code> The dialog code is correct. The timing isn't: by the time the response comes back, the user may already have left the screen, so the dialog is being attached to an Activity that no longer exists.</p>
 
   <div class="callout">
     <p><b>The short version:</b> you showed a dialog (or other window) using the context of an Activity that was already finishing or destroyed. A window needs a <i>live</i> Activity token to attach to. Tie dialogs to a running Activity, check before showing, and prefer lifecycle-aware components so this can't race.</p>

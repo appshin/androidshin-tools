@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Gradle</p>
   <h1>"Could not find method implementation() for arguments"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-09-15">September 15, 2026</time></p>
 
-  <p>I pasted a dependency line from a README, synced, and Gradle rejected it — not with "unknown library" but with something stranger: it couldn't find the <i>method</i> <code>implementation()</code>. A method I use in every project. The build file wasn't broken so much as I'd written the right idea in the wrong dialect, or in the wrong place.</p>
+  <p>Paste a dependency line from a README, sync, and Gradle may reject it — not with "unknown library" but with something stranger: it can't find the <i>method</i> <code>implementation()</code>. The method exists; the line is usually written in the wrong DSL dialect, or sits in the wrong place in the build files.</p>
 
   <div class="callout">
     <p><b>The short version:</b> this means Gradle doesn't recognize the function you called <i>in that spot</i>. Three usual reasons: you mixed Groovy and Kotlin DSL syntax, you put the call in the wrong block, or the plugin that defines the method hasn't been applied yet. The fix is matching syntax and placement to your build file.</p>
@@ -108,7 +109,7 @@ implementation("androidx.core:core-ktx:1.12.0")</pre>
   <p class="note">Library names and versions above are examples — use your own.</p>
 
   <div class="related">
-    <p>Related: <a href="/debug-inconsistent-jvm-target-compatibility">Inconsistent JVM-target compatibility</a> · <a href="/debug-kotlin-metadata-version-firebase-bom">Firebase broke my build with a Kotlin error</a></p>
+    <p>Related: <a href="/debug-inconsistent-jvm-target-compatibility">Inconsistent JVM-target compatibility</a> · <a href="/debug-kotlin-metadata-version-firebase-bom">Kotlin version error after a Firebase update</a></p>
   </div>
 </main>
 

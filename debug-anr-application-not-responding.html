@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Performance</p>
   <h1>ANR — "Application Not Responding"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-11-27">November 27, 2026</time></p>
 
-  <p>Users started seeing the dreaded <b>Application Not Responding</b> dialog — the one that offers to close the app — and Play Console's Android vitals lit up with an ANR rate. There was no crash, no exception, no stack trace in the usual sense. The app wasn't broken; it was <i>busy</i>. The main thread sat blocked long enough that the system decided the app had hung.</p>
+  <p>An ANR shows up as the <b>Application Not Responding</b> dialog — the one that offers to close the app — or as an ANR rate in Play Console's Android vitals. There is no crash, no exception, no stack trace in the usual sense. The app isn't broken; it is <i>busy</i>. The main thread has been blocked long enough that the system decides the app has hung.</p>
 
   <div class="callout">
     <p><b>The short version:</b> an ANR fires when the main (UI) thread is blocked too long — roughly 5 seconds for an unhandled input event. Something slow is running where it shouldn't: disk, network, a big loop, or a lock. Read the ANR trace to find what the main thread was doing, and move that work off it.</p>

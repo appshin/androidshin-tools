@@ -7,11 +7,11 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Field log: my AdMob revenue looked broken — it wasn't, it was volume | Mr.AndroidShin</title>
-<meta name="description" content="Near-zero AdMob earnings feel like a bug. Before you tear apart your integration, read the four dashboard numbers that tell you whether it's actually broken or just low traffic — and how I confirmed mine was working perfectly.">
+<title>AdMob revenue looks broken? Check volume first | Mr.AndroidShin</title>
+<meta name="description" content="Near-zero AdMob earnings feel like a bug. Before you tear apart your integration, read the four dashboard numbers that tell you whether it's actually broken or just low traffic.">
 <meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://androidshin.dev/field-log-admob-low-revenue-volume">
-<meta property="og:title" content="Field log: my AdMob revenue looked broken — it was just volume">
+<meta property="og:title" content="AdMob revenue looks broken? Check volume first">
 <meta property="og:description" content="The four numbers that prove your AdMob is working, and why near-zero earnings are usually traffic, not config.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,17 +65,18 @@
 </header>
 
 <main class="wrap">
-  <p class="eyebrow">Field log · Monetization</p>
-  <h1>My AdMob revenue looked broken — it was just volume</h1>
-  <p class="lede">Opening the AdMob dashboard to a few cents after a month of work feels like something is wired wrong. I was convinced my integration was broken. It wasn't — and the four numbers that proved it are the same ones that tell you whether to touch your code at all.</p>
+  <p class="eyebrow">In depth · Monetization</p>
+  <h1>AdMob revenue looks broken? Check volume first</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-07-31">July 31, 2026</time></p>
+  <p class="lede">Opening the AdMob dashboard to a few cents after a month of work feels like something is wired wrong. Often nothing is — and four numbers on the dashboard tell you whether to touch your code at all.</p>
 
-  <p>Here's the scene: a handful of published apps, a full AdMob setup, and a home screen showing this month "US$0.11," last month "US$1.69." My first instinct was the same as everyone's — <i>the ads must not be working.</i> Wrong ad unit ID, a broken SDK call, a mediation misconfiguration, something. I almost started ripping the integration apart. Then I actually read the dashboard, and it told me, plainly, that everything was working. The problem was somewhere else entirely.</p>
+  <p>Take a dashboard for a handful of small apps showing far less than a dollar for the month. The first instinct is that <i>the ads must not be working</i>: a wrong ad unit ID, a broken SDK call, a mediation misconfiguration. Before ripping the integration apart, read the dashboard. It can tell you plainly whether everything is working and the problem is somewhere else.</p>
 
   <h2>The four numbers that settle "broken vs. low traffic"</h2>
-  <p>AdMob's activity card has four metrics that, read together, answer the only question that matters first: is this a <b>technical</b> problem or a <b>volume</b> problem? Here's how to read them, using my own numbers for a recent 7-day window.</p>
+  <p>AdMob's activity card has four metrics that, read together, answer the only question that matters first: is this a <b>technical</b> problem or a <b>volume</b> problem? Here's how to read them, using sample numbers for a 7-day window.</p>
   <table>
     <tr><th>Metric</th><th>Mine</th><th>What it proves</th></tr>
-    <tr><td>Requests</td><td>30</td><td>The SDK is asking for ads. If this is 0, your integration or initialization is broken.</td></tr>
+    <tr><td>Requests</td><td>50</td><td>The SDK is asking for ads. If this is 0, your integration or initialization is broken.</td></tr>
     <tr><td>Match rate</td><td>100%</td><td>Of the ads requested, this share got filled. High match rate means your ad units and config are fine.</td></tr>
     <tr><td>Impressions</td><td>10</td><td>Ads actually shown on screen. This is what you get paid for.</td></tr>
     <tr><td>eCPM</td><td>(low)</td><td>Earnings per 1,000 impressions. Depends on format, geography, and demand.</td></tr>
@@ -88,11 +89,11 @@
   <h2>Why 10 impressions can only ever be pennies</h2>
   <p>Ad revenue is almost insultingly simple math:</p>
 <pre>revenue ≈ impressions × eCPM ÷ 1000</pre>
-  <p>Plug in reality. If your eCPM is, say, $2, then ten impressions is <code>10 × 2 ÷ 1000 = $0.02</code>. There is no configuration on earth that turns ten impressions into real money. The number that was killing me wasn't a broken switch — it was the impression count, and impressions are a function of <b>how many people use your app and how often they see an ad</b>, not of your setup.</p>
-  <p>The mental model that fixed my thinking: the ad stack is a cash register. Mine was working perfectly — it rang up every sale correctly. But a perfect register in an empty shop still totals almost nothing. I'd been trying to fix the register when the actual issue was that almost nobody had walked in.</p>
+  <p>Plug in reality. If your eCPM is, say, $2, then ten impressions is <code>10 × 2 ÷ 1000 = $0.02</code>. There is no configuration on earth that turns ten impressions into real money. The limiting number isn't a broken switch — it's the impression count, and impressions are a function of <b>how many people use your app and how often they see an ad</b>, not of your setup.</p>
+  <p>A useful mental model: the ad stack is a cash register. It can ring up every sale correctly, but a perfect register in an empty shop still totals almost nothing. Fixing the register doesn't help when almost nobody has walked in.</p>
 
   <h2>When it IS worth touching the integration</h2>
-  <p>So config wasn't my problem — but it's fair to ask when it <i>is</i>. There are a few genuine levers, and they only matter once you have enough impressions for them to move anything:</p>
+  <p>So when <i>is</i> configuration the problem? There are a few genuine levers, and they only matter once you have enough impressions for them to move anything:</p>
   <ul>
     <li><b>Ad format.</b> This is the biggest one. Banners earn a fraction of what interstitials and rewarded ads do. If you're running banner-only, the same users can produce several times the revenue once you add a well-placed interstitial (between levels, on natural stopping points) or a rewarded ad (opt-in for a perk). Format is a real, code-side improvement.</li>
     <li><b>Impression opportunities.</b> Are you actually giving users moments to see an ad? A utility they open for four seconds barely has a surface for it. Design natural break points where an ad fits without wrecking the experience.</li>
@@ -101,17 +102,17 @@
   </ul>
 
   <h2>The uncomfortable conclusion</h2>
-  <p>I wanted the answer to be a bug, because a bug is fixable in an afternoon. The real answer was harder: near-zero revenue across a healthy integration is a <b>distribution problem</b>. The lever isn't in the AdMob console at all — it's downloads and active usage. Optimizing store listings, actually getting the apps in front of people, keeping users coming back: that's the work that moves impressions, and impressions are the only thing that moves revenue.</p>
-  <p>So I did two things. I stopped refreshing the earnings dashboard, because watching pennies doesn't change them. And I made one legitimate code change where it applied — adding higher-value ad formats to the apps that only had banners — so that when the traffic does grow, each user is worth more. Everything else is a traffic problem wearing a revenue problem's clothes.</p>
+  <p>A bug would be the easier answer, because a bug is fixable in an afternoon. Near-zero revenue across a healthy integration is a <b>distribution problem</b>. The lever isn't in the AdMob console at all — it's downloads and active usage. Optimizing store listings, actually getting the apps in front of people, keeping users coming back: that's the work that moves impressions, and at a given eCPM impressions are what move revenue.</p>
+  <p>Two actions follow. Stop refreshing the earnings dashboard, because watching pennies doesn't change them. And make the one legitimate code change where it applies — adding higher-value ad formats to apps that only have banners — so that when the traffic does grow, each user is worth more. Everything else is a traffic problem wearing a revenue problem's clothes.</p>
 
   <div class="callout">
     <p>Before you debug an integration that "isn't earning," check requests and match rate first. If both look healthy, close the code editor — the fix you need is users, not a patch.</p>
   </div>
 
-  <p class="note">This is a personal account of reading my own dashboards, not financial or business advice; ad metrics, eCPM ranges, and AdMob policies vary and change, so verify against your own console and the official documentation.</p>
+  <p class="note">This is general information, not financial or business advice; ad metrics, eCPM ranges, and AdMob policies vary and change, so verify against your own console and the official documentation.</p>
 
   <div class="related">
-    <p>Related: <a href="/admob-ecpm-calculator">AdMob eCPM calculator</a> · <a href="/debug-real-admob-ids-in-testing">Real AdMob IDs in testing</a> · <a href="/field-log-target-api-36-ten-apps">Migrating 10 apps to target API 36</a></p>
+    <p>Related: <a href="/admob-ecpm-calculator">AdMob eCPM calculator</a> · <a href="/debug-real-admob-ids-in-testing">Real AdMob IDs in testing</a> · <a href="/field-log-target-api-36-ten-apps">Migrating several apps to target API 36</a></p>
   </div>
 </main>
 

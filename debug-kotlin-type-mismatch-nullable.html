@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Kotlin</p>
   <h1>"Inferred type is String? but String was expected"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-09-15">September 15, 2026</time></p>
 
-  <p>Kotlin stopped my build over a value I was sure held text: <b>inferred type is String? but String was expected</b>. The frustrating first reaction is "but it clearly has a value" — and that's exactly the point Kotlin is making. It doesn't care what the value happens to be at runtime; it cares that the type <i>allows</i> null, and you're using it somewhere null isn't permitted.</p>
+  <p>Kotlin stops the build over a value that looks certain to hold text: <b>inferred type is String? but String was expected</b>. The frustrating first reaction is "but it clearly has a value" — and that's exactly the point Kotlin is making. It doesn't care what the value happens to be at runtime; it cares that the type <i>allows</i> null, and you're using it somewhere null isn't permitted.</p>
 
   <div class="callout">
     <p><b>The short version:</b> the trailing <code>?</code> means "might be null". You're passing a <code>String?</code> where a non-null <code>String</code> is required. Fix it by proving it's not null (a check, <code>?:</code>, or <code>let</code>) rather than forcing it with <code>!!</code>.</p>

@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Play Console</p>
   <h1>"Version code already used" on a Play upload</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-10-12">October 12, 2026</time></p>
 
-  <p>I built a release, went to upload the AAB, and Play Console bounced it immediately: the <b>version code has already been used</b>. The build was fine — I'd just forgotten the one number Play uses to tell two builds apart. It's a thirty-second fix, but it's confusing the first time because the number it complains about isn't the version your users see.</p>
+  <p>Upload an AAB and Play Console may bounce it immediately: the <b>version code has already been used</b>. The build is fine; the one number Play uses to tell two builds apart wasn't increased. It's a quick fix, but it's confusing the first time because the number it complains about isn't the version your users see.</p>
 
   <div class="callout">
     <p><b>The short version:</b> every build you upload must have a <code>versionCode</code> higher than any you've uploaded before — to <b>any</b> track, including ones you deleted. Bump the number and re-upload. Then automate it so you never hit this again.</p>
@@ -89,8 +90,8 @@ code.</pre>
 }</pre>
   <p>Rebuild and re-upload. That's the whole fix for the immediate block.</p>
 
-  <h2>Why "but I deleted that release"</h2>
-  <p>The number that trips people: a version code is burned <b>permanently</b> the moment it's uploaded, even to a closed or internal track, and even if you later delete that release or that track. Play remembers every code it has ever seen for your app and refuses to reuse one. So "I removed that build, why is 7 still taken?" has a simple answer — uploading, not publishing, is what consumes the number. Always move <i>up</i>, never try to reclaim a code.</p>
+  <h2>Why deleting the release doesn't free the number</h2>
+  <p>A version code is burned <b>permanently</b> the moment it's uploaded, even to a closed or internal track, and even if you later delete that release or that track. Play remembers every code it has ever seen for your app and refuses to reuse one. Uploading, not publishing, is what consumes the number. Always move <i>up</i>, never try to reclaim a code.</p>
 
   <h2>Stop hitting it — automate the bump</h2>
   <p>Forgetting to increment is the actual root cause, so remove the manual step. A common approach ties the code to something that always moves, like a CI build number:</p>

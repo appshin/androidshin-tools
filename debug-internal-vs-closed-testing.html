@@ -66,6 +66,7 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Play Console</p>
   <h1>Internal vs closed testing: which one actually counts</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-08-06">August 6, 2026</time></p>
 
   <p>Google Play gives you three testing tracks — internal, closed, and open — and for a new developer they blur together fast. Picking the wrong one is a real mistake, because only one of them satisfies the requirement that gates production access. Here's the plain-English difference and which track does what.</p>
 
@@ -90,17 +91,17 @@
   </table>
 
   <h2>How to actually use them together</h2>
-  <p>The tracks aren't either/or — the sensible flow uses more than one. I keep a signed build on <b>internal testing</b> for fast, private QA while I'm still fixing things, because it's the quickest way to get an install onto my own devices and a couple of trusted people. Then, when the build is stable enough to start the clock, I promote it to <b>closed testing</b> and recruit the 12 opted-in testers there, because that's the track that counts toward production. Internal is your workshop; closed is the phase Google actually watches.</p>
+  <p>The tracks aren't either/or — the sensible flow uses more than one. Keep a signed build on <b>internal testing</b> for fast, private QA while you're still fixing things, because it's the quickest way to get an install onto your own devices and a couple of trusted people. Then, when the build is stable enough to start the clock, promote it to <b>closed testing</b> and recruit the 12 opted-in testers there, because that's the track that counts toward production. Internal is your workshop; closed is the phase Google actually watches.</p>
 
   <h2>The common mistake</h2>
   <p>The trap is running your two weeks on the wrong track. Because internal testing is so much easier to set up — no opt-in link to share, testers added directly — it's tempting to do all your testing there and then wonder why the production requirement never clears. It never clears because internal doesn't count. If your goal is production access, the 14-day, 12-tester clock has to run on the <b>closed</b> track. Set that up first, then use internal alongside it for your own quick iterations.</p>
 
-  <p>Once you're on the right track, the rest is logistics: recruiting and keeping the testers (<a href="/field-log-finding-12-testers-closed-testing">where to find 12</a>), understanding the clock (<a href="/field-log-closed-testing-12-testers-14-days">what resets it</a>), and not panicking when it says "needs more testing" (<a href="/debug-closed-testing-production-access-rejected">why that happens</a>).</p>
+  <p>Once you're on the right track, the rest is logistics: recruiting and keeping the testers (<a href="/field-log-finding-12-testers-closed-testing">where to find 12</a>), understanding the clock (<a href="/field-log-closed-testing-12-testers-14-days">what resets it</a>), and not panicking when it says "needs more testing" (<a href="/field-log-closed-testing-12-testers-14-days">why that happens</a>).</p>
 
   <p class="note">Track limits, review behavior, and the production-access requirement change over time; confirm the current details on the Play Console Help pages before planning your release.</p>
 
   <div class="related">
-    <p>Related: <a href="/field-log-closed-testing-12-testers-14-days">The 12-tester, 14-day gate</a> · <a href="/field-log-finding-12-testers-closed-testing">Where to find 12 testers</a> · <a href="/debug-closed-testing-production-access-rejected">Production access "needs more testing"</a></p>
+    <p>Related: <a href="/field-log-closed-testing-12-testers-14-days">The 12-tester, 14-day gate</a> · <a href="/field-log-finding-12-testers-closed-testing">Where to find 12 testers</a> · <a href="/field-log-closed-testing-12-testers-14-days">Production access "needs more testing"</a></p>
   </div>
 </main>
 

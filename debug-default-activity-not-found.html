@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Manifest</p>
   <h1>"Default Activity not found"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-10-08">October 8, 2026</time></p>
 
-  <p>I hit Run and Android Studio stopped me before anything built: <b>Default Activity not found</b>. The code was fine — the app had a perfectly good main screen. The IDE just couldn't work out <i>which</i> activity to launch, because the one piece of the manifest that marks an entry point wasn't where it expected. This is a configuration problem, not a code one.</p>
+  <p>Press Run and Android Studio stops before anything builds: <b>Default Activity not found</b>. The app may have a perfectly good main screen; the IDE just can't work out <i>which</i> activity to launch, because the one piece of the manifest that marks an entry point isn't where it expects. This is a configuration problem, not a code one.</p>
 
   <div class="callout">
     <p><b>The short version:</b> Android Studio launches the activity flagged as the launcher in the merged manifest. If no activity has the LAUNCHER intent-filter, the manifest failed to merge, or the IDE's model is stale, it can't find an entry point. Restore the launcher filter — or refresh the IDE — and it runs.</p>
@@ -89,7 +90,7 @@
     <li><b>Sync Project with Gradle Files.</b></li>
     <li>If that doesn't help, <b>File → Invalidate Caches / Restart</b>.</li>
   </ul>
-  <p>This is the "I changed nothing and it broke" version, and a sync is usually enough.</p>
+  <p>This is the "nothing changed and it broke" version, and a sync is usually enough.</p>
 
   <h2>The escape hatch — set it manually</h2>
   <p>If you need to run right now (or you intentionally have no launcher activity, as in some library or test setups), tell the run configuration what to launch: <b>Run → Edit Configurations → Launch</b> → choose <b>Specified Activity</b> and pick it, instead of "Default Activity". That bypasses the auto-detection. It's a workaround, though — if a normal app can't auto-detect its launcher, the manifest is still the thing to fix.</p>

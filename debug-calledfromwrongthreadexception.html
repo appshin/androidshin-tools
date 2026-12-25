@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Threading</p>
   <h1>"Only the original thread that created a view hierarchy can touch its views"</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-11-14">November 14, 2026</time></p>
 
-  <p>A network call finished, I set the result on a <code>TextView</code>, and the app crashed with <code>CalledFromWrongThreadException</code> and that long sentence about the original thread. The data was right there; updating the view should have been trivial. The catch: I was still on the background thread the network call ran on, and Android only lets the <b>main thread</b> touch views.</p>
+  <p>A network call finishes, the callback sets the result on a <code>TextView</code>, and the app crashes with <code>CalledFromWrongThreadException</code> and that long sentence about the original thread. The data is fine. The catch is that the code is still running on the background thread the network call used, and Android only lets the <b>main thread</b> touch views.</p>
 
   <div class="callout">
     <p><b>The short version:</b> you updated a view from a background thread. Android's UI toolkit isn't thread-safe, so only the main (UI) thread may touch views. Do the background work off-thread, then switch back to main — with <code>runOnUiThread</code>, a main-thread <code>Handler</code>, or a coroutine on the main dispatcher — before updating the UI.</p>

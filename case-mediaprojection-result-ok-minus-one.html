@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538545944696357" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediaProjection service stops at once: RESULT_OK is -1 | Mr.AndroidShin</title>
+<meta name="description" content="A screen-capture service quit immediately although the user allowed capture. The cause: using -1 as the &quot;missing&quot; default for resultCode, when Activity.RESULT_OK is -1.">
+<meta name="theme-color" content="#0B0E14">
+<link rel="canonical" href="https://androidshin.dev/case-mediaprojection-result-ok-minus-one">
+<meta property="og:title" content="MediaProjection service stops at once: RESULT_OK is -1">
+<meta property="og:description" content="A screen-capture service quit immediately although the user allowed capture. The cause: using -1 as the &quot;missing&quot; default for resultCode, when Activity.RESULT_OK is -1.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E14;--surface:#151A24;--surface2:#1E2531;--line:#2A3444;
+    --text:#E7EAF0;--muted:#8B94A7;--accent:#FFB454;--accent-2:#7CC5FF;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --disp:"Space Grotesk",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.68;font-size:16px}
+  a{color:var(--accent-2);text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,14,20,.85);backdrop-filter:blur(8px);z-index:10}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;font-size:1.05rem;color:var(--text)}
+  .brand span{color:var(--accent)}
+  nav a{color:var(--muted);font-size:.9rem;margin-left:18px}nav a:hover{color:var(--text);text-decoration:none}
+  main{padding:44px 0 20px}
+  .eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+  h1{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.12;margin:0 0 18px}
+  h2{font-family:var(--disp);font-weight:600;font-size:1.35rem;margin:34px 0 8px;letter-spacing:-.01em}
+  h3{font-family:var(--disp);font-weight:600;font-size:1.08rem;margin:22px 0 6px}
+  p,li{color:#C7CDDA;margin:0 0 16px}
+  ul,ol{padding-left:20px}li{margin-bottom:8px}
+  p code,li code,td code{overflow-wrap:anywhere}
+  code{font-family:var(--mono);background:var(--surface);border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-size:.88em;color:var(--accent)}
+  pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-family:var(--mono);font-size:.9rem;color:#D7DCE6;line-height:1.55}
+  .callout{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;background:var(--surface);padding:14px 16px;margin:18px 0}
+  .callout p{margin:0;color:var(--text)}
+  .callout p + p{margin-top:8px}
+  .note{color:var(--muted);font-size:.9rem}
+  .related{border-top:1px solid var(--line);margin-top:30px;padding-top:18px}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.85rem;margin-top:20px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" style="text-decoration:none">Mr<span>.</span>AndroidShin <span style="color:var(--muted);font-weight:500">/ Dev Tools</span></a>
+    <nav><a href="/#tools">Tools</a><a href="/#log">Log</a><a href="/about">About</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">Case file · MediaProjection · Services</p>
+  <h1>The capture service quit although permission was granted</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-12-25">December 25, 2026</time></p>
+  <p>This bug comes from a live-translation app that captures audio from other apps with <code>MediaProjection</code>. The user accepted the capture dialog, the foreground service started, and then it stopped itself. There was no crash, only the app's own error message about invalid parameters.</p>
+  <div class="callout">
+    <p><b>The short version:</b> <code>Activity.RESULT_OK</code> is <code>-1</code>. If your service uses <code>-1</code> as the default for a missing result code, a <i>successful</i> permission looks like a missing one. Use a default that can't be a real result, such as <code>Integer.MIN_VALUE</code>.</p>
+  </div>
+  <h2>The code that looked right</h2>
+<pre>val resultCode = intent?.getIntExtra("RESULT_CODE", -1) ?: -1
+
+if (resultCode == -1 || projectionData == null) {
+    Log.e(TAG, "Invalid parameters, resultCode=$resultCode")
+    stopSelf()
+    return START_NOT_STICKY
+}</pre>
+  <p>Using <code>-1</code> for "not found" is a habit from <code>indexOf()</code> and cursor columns. Here it collides with a real value:</p>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:0 0 16px;font-size:.9rem">
+    <tr><th style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">Constant</th><th style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">Value</th><th style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">Meaning</th></tr>
+    <tr><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA"><code>Activity.RESULT_OK</code></td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA"><code>-1</code></td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">The user allowed capture</td></tr>
+    <tr><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA"><code>Activity.RESULT_CANCELED</code></td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA"><code>0</code></td><td style="border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:#C7CDDA">The user declined</td></tr>
+  </table></div>
+  <p>So the check rejected every success. A log line such as <code>resultCode=-1</code> even seems to confirm that the value is missing, which sends you looking at how the intent is passed instead.</p>
+  <h2>The fix</h2>
+<pre>val resultCode = intent?.getIntExtra("RESULT_CODE", Integer.MIN_VALUE)
+    ?: Integer.MIN_VALUE
+
+if (resultCode != Activity.RESULT_OK || projectionData == null) {
+    stopSelf()
+    return START_NOT_STICKY
+}</pre>
+  <p>Comparing with <code>RESULT_OK</code> by name is the important part. It says what you mean, and the numeric value no longer matters.</p>
+  <h2>Two related changes in the same service</h2>
+  <ul>
+    <li><b><code>START_STICKY</code> became <code>START_NOT_STICKY</code>.</b> When the system restarts a sticky service, it can deliver a null intent. The capture permission data is gone, so the restarted service can't do anything useful.</li>
+    <li><b><code>startForeground()</code> moved into <code>onCreate()</code>.</b> The system expects the notification soon after the service starts, so it now appears before any engine is loaded.</li>
+  </ul>
+  <h2>If capture still doesn't start</h2>
+  <ul>
+    <li>Declare <code>android:foregroundServiceType="mediaProjection"</code> and the matching permission.</li>
+    <li>Ask for capture permission again for each session. From Android 14 a token can't be reused.</li>
+    <li>No sound? The other app may not allow its audio to be captured. Test with a source that does.</li>
+  </ul>
+  <h2>A rule worth keeping</h2>
+  <p>Before choosing a "missing" value, check that the real values can't reach it. For result codes, use <code>Integer.MIN_VALUE</code> or test <code>intent.hasExtra()</code> first.</p>
+
+  <div class="related">
+    <p>Related: <a href="/debug-securityexception-permission-denial">SecurityException: Permission Denial</a> · <a href="/debug-gradle-out-of-memory-heap">Gradle out of memory</a> · <a href="/debug-anr-application-not-responding">ANR</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr"></span> Mr.AndroidShin · Dev Tools</div>
+    <div><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/contact">Contact</a></div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<!-- GoatCounter analytics + total visitor counter -->
+<script data-goatcounter="https://androidshin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  fetch("https://androidshin.goatcounter.com/counter/TOTAL.json")
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if(!d) return;
+      var n = d.count_unique || d.count; if(!n) return;
+      var el=document.createElement('div');
+      el.style.cssText='text-align:center;color:#8B94A7;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;letter-spacing:.04em;padding:4px 0 26px';
+      el.textContent='◉ '+n+' total visitors';
+      document.body.appendChild(el);
+    }).catch(function(){});
+})();
+</script>
+</body>
+</html>

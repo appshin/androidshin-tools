@@ -60,8 +60,9 @@
 <main class="wrap">
   <p class="eyebrow">Debugging log · Runtime</p>
   <h1>ClassNotFoundException: "Didn't find class" at runtime</h1>
+  <p class="byline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 22px">By <a href="/about" rel="author">Mr.AndroidShin</a> · Published <time datetime="2026-10-08">October 8, 2026</time></p>
 
-  <p>The app built without a single warning and then crashed the instant it launched: <code>ClassNotFoundException: Didn't find class</code>, naming a class I could see right there in my source. The contradiction is the clue — it compiled, so the class exists; it crashed looking for it, so the class wasn't <i>on the device</i> when the app ran. Those are two different moments, and something between them dropped the class.</p>
+  <p>The app builds without a warning and then crashes the instant it launches: <code>ClassNotFoundException: Didn't find class</code>, naming a class that is plainly there in the source. The contradiction is the clue — it compiled, so the class exists; it crashed looking for it, so the class wasn't <i>on the device</i> when the app ran. Those are two different moments, and something between them dropped the class.</p>
 
   <div class="callout">
     <p><b>The short version:</b> the class was present at compile time but missing at runtime. The usual reasons: the app exceeded the single-dex limit without multidex, R8 stripped or renamed the class, or the manifest names a class that doesn't match. Match the cause to the symptom below.</p>
